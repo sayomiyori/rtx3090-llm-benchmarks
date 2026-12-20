@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" role="img" aria-label="Dual panel showing 91K-104K realdepth prefill/decode and 9-task tool-calling agent mean latency across 4 models">
+  <title>Long Context Prefill/Decode and 9-Task Agent Loop</title>
+  <desc>Dual panel showing 91K-104K realdepth prefill/decode and 9-task tool-calling agent mean latency across 4 models</desc>
+  <style>
+    .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  </style>
+  <rect width="1080" height="490" rx="10" fill="#0D0A0B"/>
+  <rect x="0.5" y="0.5" width="1079" height="489" rx="9.5" fill="none" stroke="#2C1F23" stroke-width="1"/>
+  <rect x="40" y="0" width="180" height="2.5" fill="#DC2626"/>
+  <text x="40" y="42" class="s" font-size="20" font-weight="700" fill="#F4EEEC">Long Context (~91K–104K) &amp; 9-Task Tool-Calling Agent Loop</text>
+  <text x="40" y="64" class="m" font-size="11.5" fill="#948387">Every model passes 9/9 agent tasks and 2/2 needles · speed gap comes from active params per token (3B → 30B → 18B+offload → 748B)</text>
+  <text x="40" y="106" class="m" font-size="12" font-weight="600" fill="#F4EEEC">Cold Prefill @ ~91K–104K Real Text (tok/s)</text>
+  <text x="540" y="106" class="m" font-size="12" font-weight="600" fill="#F4EEEC">9-Task Agent Loop · Serial Mean Latency (s/task)</text>
+  <text x="182" y="146" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="#F4EEEC">Qwen4 (1× seppia)</text>
+  <text x="182" y="161" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">411.7 dec · 1M OK</text>
+  <rect x="192" y="138" width="284" height="18" rx="3" fill="#21181B"/>
+  <rect x="192" y="138" width="259.4" height="18" rx="3" fill="#EF4444"/>
+  <text x="458.4" y="151" class="m" font-size="10.5" font-weight="600" fill="#F4EEEC">6,851</text>
+  <text x="182" y="198" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="#F4EEEC">GLM-5.3 (3× M MTP)</text>
+  <text x="182" y="213" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">64.5 dec @97.8K</text>
+  <rect x="192" y="190" width="284" height="18" rx="3" fill="#21181B"/>
+  <rect x="192" y="190" width="90.0" height="18" rx="3" fill="#A78BFA"/>
+  <text x="289.0" y="203" class="m" font-size="10.5" font-weight="600" fill="#F4EEEC">2,378</text>
+  <text x="182" y="250" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="#F4EEEC">GLM-5.3 (2× S24 MTP)</text>
+  <text x="182" y="265" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">60.1 dec @97.8K</text>
+  <rect x="192" y="242" width="284" height="18" rx="3" fill="#21181B"/>
+  <rect x="192" y="242" width="79.1" height="18" rx="3" fill="#8B5CF6"/>
+  <text x="278.1" y="255" class="m" font-size="10.5" font-weight="600" fill="#F4EEEC">2,088</text>
+  <text x="182" y="302" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="#F4EEEC">DS4.1 (3× tp1)</text>
+  <text x="182" y="317" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">68.9 dec @102K</text>
+  <rect x="192" y="294" width="284" height="18" rx="3" fill="#21181B"/>
+  <rect x="192" y="294" width="76.9" height="18" rx="3" fill="#F59E0B"/>
+  <text x="275.9" y="307" class="m" font-size="10.5" font-weight="600" fill="#F4EEEC">2,032</text>
+  <text x="182" y="354" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="#F4EEEC">DS4.1 (2× tp2u)</text>
+  <text x="182" y="369" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">63.5 dec · 2/2 @120K</text>
+  <rect x="192" y="346" width="284" height="18" rx="3" fill="#21181B"/>
+  <rect x="192" y="346" width="62.4" height="18" rx="3" fill="#D97706"/>
+  <text x="261.4" y="359" class="m" font-size="10.5" font-weight="600" fill="#F4EEEC">1,649</text>
+  <text x="182" y="406" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="#F4EEEC">Glimmer 1.5 (1× df2)</text>
+  <text x="182" y="421" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">70.3 dec @90.9K</text>
+  <rect x="192" y="398" width="284" height="18" rx="3" fill="#21181B"/>
+  <rect x="192" y="398" width="48.0" height="18" rx="3" fill="#38BDF8"/>
+  <text x="247.0" y="411" class="m" font-size="10.5" font-weight="600" fill="#F4EEEC">1,267</text>
+  <rect x="540" y="130" width="512" height="58" rx="6" fill="#140F11" stroke="#2C1F23"/>
+  <text x="734" y="153" text-anchor="end" class="s" font-size="11.5" font-weight="600" fill="#F4EEEC">Qwen4 (1× seppia)</text>
+  <text x="734" y="171" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">9/9 · p4 331.2 · panel 5/7</text>
+  <rect x="748" y="149" width="250" height="16" rx="3" fill="#21181B"/>
+  <rect x="748" y="149" width="15.5" height="16" rx="3" fill="#EF4444"/>
+  <text x="770.5" y="161" class="m" font-size="11" font-weight="700" fill="#EF4444">3.4s</text>
+  <rect x="540" y="204" width="512" height="58" rx="6" fill="#140F11" stroke="#2C1F23"/>
+  <text x="734" y="227" text-anchor="end" class="s" font-size="11.5" font-weight="600" fill="#F4EEEC">Glimmer 1.5 (1× df2)</text>
+  <text x="734" y="245" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">9/9 · p4 126.8 · panel 7/7</text>
+  <rect x="748" y="223" width="250" height="16" rx="3" fill="#21181B"/>
+  <rect x="748" y="223" width="35.5" height="16" rx="3" fill="#38BDF8"/>
+  <text x="790.5" y="235" class="m" font-size="11" font-weight="700" fill="#38BDF8">7.8s</text>
+  <rect x="540" y="278" width="512" height="58" rx="6" fill="#140F11" stroke="#2C1F23"/>
+  <text x="734" y="301" text-anchor="end" class="s" font-size="11.5" font-weight="600" fill="#F4EEEC">GLM-5.3 (3× M DF2)</text>
+  <text x="734" y="319" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">9/9 · p4 38.2 · panel 3/7</text>
+  <rect x="748" y="297" width="250" height="16" rx="3" fill="#21181B"/>
+  <rect x="748" y="297" width="70.5" height="16" rx="3" fill="#A78BFA"/>
+  <text x="825.5" y="309" class="m" font-size="11" font-weight="700" fill="#A78BFA">15.5s</text>
+  <rect x="540" y="352" width="512" height="58" rx="6" fill="#140F11" stroke="#2C1F23"/>
+  <text x="734" y="375" text-anchor="end" class="s" font-size="11.5" font-weight="600" fill="#F4EEEC">DS4.1 (2× tp2u)</text>
+  <text x="734" y="393" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">9/9 · p4 58.0 · panel 6/7</text>
+  <rect x="748" y="371" width="250" height="16" rx="3" fill="#21181B"/>
+  <rect x="748" y="371" width="216.8" height="16" rx="3" fill="#F59E0B"/>
+  <text x="971.8" y="383" class="m" font-size="11" font-weight="700" fill="#F59E0B">47.7s</text>
+  <text x="40" y="450" class="m" font-size="9.5" fill="#948387">Lower latency is faster. On DS4 serial, task a3 burned 15.8K thinking tokens (212s); the other 8 tasks finished in 13–53s each.</text>
+  <text x="40" y="469" class="m" font-size="9.5" fill="#6F5E62">Qwen4 is the only model verified at 1M context (seal2 KV, 974K–1,021K, 2/2 needles, 136–166 tok/s in 20–23 GiB VRAM).</text>
+</svg>

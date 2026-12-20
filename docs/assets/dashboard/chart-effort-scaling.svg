@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="460" viewBox="0 0 1080 460" role="img" aria-label="Dual panel showing HumanEval pass@1 and total tokens burned across off, low, med, high, and xhigh">
+  <title>Reasoning Effort Scaling: Accuracy vs Token Burn</title>
+  <desc>Dual panel showing HumanEval pass@1 and total tokens burned across off, low, med, high, and xhigh</desc>
+  <style>
+    .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  </style>
+  <rect width="1080" height="460" rx="10" fill="#0D0A0B"/>
+  <rect x="0.5" y="0.5" width="1079" height="459" rx="9.5" fill="none" stroke="#2C1F23" stroke-width="1"/>
+  <rect x="40" y="0" width="180" height="2.5" fill="#DC2626"/>
+  <text x="40" y="42" class="s" font-size="20" font-weight="700" fill="#F4EEEC">Reasoning Effort Scaling: Opposite Behaviors Across 4 Models</text>
+  <text x="40" y="64" class="m" font-size="11.5" fill="#948387">Fair --max-tokens 16384 budget · DS4 off wins (98.8% in 27K tok) · Glimmer saturates at low · Qwen4 climbs to xhigh</text>
+  <circle cx="48" cy="88" r="4.5" fill="#EF4444"/><text x="58" y="92" class="m" font-size="10.5" fill="#C6B8BB">Qwen4-35B-A3B</text>
+  <circle cx="204" cy="88" r="4.5" fill="#38BDF8"/><text x="214" y="92" class="m" font-size="10.5" fill="#C6B8BB">Glimmer 1.5 30B</text>
+  <circle cx="364" cy="88" r="4.5" fill="#A78BFA"/><text x="374" y="92" class="m" font-size="10.5" fill="#C6B8BB">GLM-5.3-Flash (M)</text>
+  <circle cx="534" cy="88" r="4.5" fill="#F59E0B"/><text x="544" y="92" class="m" font-size="10.5" fill="#C6B8BB">DS4.1-1214 (tp2u, high=140*)</text>
+  <text x="84" y="114" class="m" font-size="11.5" font-weight="600" fill="#F4EEEC">HumanEval pass@1 (%)</text>
+  <text x="602" y="114" class="m" font-size="11.5" font-weight="600" fill="#F4EEEC">Total Tokens Burned (K tokens)</text>
+  <line x1="84" y1="392.0" x2="512" y2="392.0" stroke="#21181B"/>
+  <text x="74" y="396.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">92%</text>
+  <line x1="84" y1="326.0" x2="512" y2="326.0" stroke="#21181B"/>
+  <text x="74" y="330.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">94%</text>
+  <line x1="84" y1="260.0" x2="512" y2="260.0" stroke="#21181B"/>
+  <text x="74" y="264.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">96%</text>
+  <line x1="84" y1="194.0" x2="512" y2="194.0" stroke="#21181B"/>
+  <text x="74" y="198.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">98%</text>
+  <line x1="84" y1="128.0" x2="512" y2="128.0" stroke="#21181B"/>
+  <text x="74" y="132.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">100%</text>
+  <line x1="602" y1="392.0" x2="1028" y2="392.0" stroke="#21181B"/>
+  <text x="592" y="396.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">0K</text>
+  <line x1="602" y1="326.0" x2="1028" y2="326.0" stroke="#21181B"/>
+  <text x="592" y="330.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">100K</text>
+  <line x1="602" y1="260.0" x2="1028" y2="260.0" stroke="#21181B"/>
+  <text x="592" y="264.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">200K</text>
+  <line x1="602" y1="194.0" x2="1028" y2="194.0" stroke="#21181B"/>
+  <text x="592" y="198.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">300K</text>
+  <line x1="602" y1="128.0" x2="1028" y2="128.0" stroke="#21181B"/>
+  <text x="592" y="132.0" text-anchor="end" class="m" font-size="10" fill="#6F5E62">400K</text>
+  <text x="84.0" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">off</text>
+  <text x="602.0" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">off</text>
+  <text x="191.0" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">low</text>
+  <text x="708.5" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">low</text>
+  <text x="298.0" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">med</text>
+  <text x="815.0" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">med</text>
+  <text x="405.0" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">high</text>
+  <text x="921.5" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">high</text>
+  <text x="512.0" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">xhigh</text>
+  <text x="1028.0" y="414" text-anchor="middle" class="m" font-size="10.5" fill="#C6B8BB">xhigh</text>
+  <polyline points="84.0,349.1 191.0,329.3 405.0,269.9 512.0,207.2" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="84.0" cy="349.1" r="4.8" fill="#EF4444" stroke="#EF4444" stroke-width="2"/>
+  <circle cx="191.0" cy="329.3" r="4.8" fill="#EF4444" stroke="#EF4444" stroke-width="2"/>
+  <circle cx="405.0" cy="269.9" r="4.8" fill="#EF4444" stroke="#EF4444" stroke-width="2"/>
+  <circle cx="512.0" cy="207.2" r="4.8" fill="#EF4444" stroke="#EF4444" stroke-width="2"/>
+  <polyline points="191.0,187.4 298.0,207.2 405.0,227.0 512.0,227.0" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="191.0" cy="187.4" r="4.8" fill="#38BDF8" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="298.0" cy="207.2" r="4.8" fill="#38BDF8" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="405.0" cy="227.0" r="4.8" fill="#38BDF8" stroke="#38BDF8" stroke-width="2"/>
+  <circle cx="512.0" cy="227.0" r="4.8" fill="#38BDF8" stroke="#38BDF8" stroke-width="2"/>
+  <polyline points="191.0,269.9 405.0,250.1" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="191.0" cy="269.9" r="4.8" fill="#A78BFA" stroke="#A78BFA" stroke-width="2"/>
+  <circle cx="405.0" cy="250.1" r="4.8" fill="#A78BFA" stroke="#A78BFA" stroke-width="2"/>
+  <polyline points="84.0,167.6 191.0,289.7 405.0,197.3" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="84.0" cy="167.6" r="4.8" fill="#F59E0B" stroke="#F59E0B" stroke-width="2"/>
+  <circle cx="191.0" cy="289.7" r="4.8" fill="#F59E0B" stroke="#F59E0B" stroke-width="2"/>
+  <circle cx="405.0" cy="197.3" r="4.8" fill="#0D0A0B" stroke="#F59E0B" stroke-width="2"/>
+  <polyline points="602.0,370.2 708.5,338.9 921.5,292.1 1028.0,319.1" fill="none" stroke="#EF4444" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="602.0" cy="370.2" r="4.8" fill="#EF4444" stroke="#0D0A0B" stroke-width="1.5"/>
+  <circle cx="708.5" cy="338.9" r="4.8" fill="#EF4444" stroke="#0D0A0B" stroke-width="1.5"/>
+  <circle cx="921.5" cy="292.1" r="4.8" fill="#EF4444" stroke="#0D0A0B" stroke-width="1.5"/>
+  <circle cx="1028.0" cy="319.1" r="4.8" fill="#EF4444" stroke="#0D0A0B" stroke-width="1.5"/>
+  <polyline points="708.5,363.0 815.0,295.8 921.5,185.8 1028.0,150.7" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="708.5" cy="363.0" r="4.8" fill="#38BDF8" stroke="#0D0A0B" stroke-width="1.5"/>
+  <circle cx="815.0" cy="295.8" r="4.8" fill="#38BDF8" stroke="#0D0A0B" stroke-width="1.5"/>
+  <circle cx="921.5" cy="185.8" r="4.8" fill="#38BDF8" stroke="#0D0A0B" stroke-width="1.5"/>
+  <circle cx="1028.0" cy="150.7" r="4.8" fill="#38BDF8" stroke="#0D0A0B" stroke-width="1.5"/>
+  <polyline points="708.5,372.8 921.5,337.6" fill="none" stroke="#A78BFA" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="708.5" cy="372.8" r="4.8" fill="#A78BFA" stroke="#0D0A0B" stroke-width="1.5"/>
+  <circle cx="921.5" cy="337.6" r="4.8" fill="#A78BFA" stroke="#0D0A0B" stroke-width="1.5"/>
+  <polyline points="602.0,374.1 708.5,246.7" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="602.0" cy="374.1" r="4.8" fill="#F59E0B" stroke="#0D0A0B" stroke-width="1.5"/>
+  <circle cx="708.5" cy="246.7" r="4.8" fill="#F59E0B" stroke="#0D0A0B" stroke-width="1.5"/>
+  <text x="92.0" y="159.6" class="m" font-size="9.5" font-weight="600" fill="#F59E0B">98.8%</text>
+  <text x="512.0" y="197.2" text-anchor="end" class="m" font-size="9.5" font-weight="600" fill="#EF4444">97.6%</text>
+  <text x="1022.0" y="140.7" text-anchor="end" class="m" font-size="9.5" font-weight="600" fill="#38BDF8">365.6K (8.3× low)</text>
+  <text x="716.5" y="242.7" class="m" font-size="9.5" font-weight="600" fill="#F59E0B">220.1K</text>
+  <text x="608.0" y="392.1" class="m" font-size="9.5" font-weight="600" fill="#F59E0B">27.1K</text>
+  <text x="40" y="438" class="m" font-size="9.6" fill="#6F5E62">*DS4.1-1214 high is partial (137/140 completed in 45 min budget; hollow ring). Glimmer cannot disable thinking (enable_thinking=false ignored).</text>
+</svg>

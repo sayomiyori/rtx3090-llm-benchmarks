@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sayomiyori.github.io/rtx3090-llm-benchmarks/sitemap.xml
