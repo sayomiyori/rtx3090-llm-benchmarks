@@ -158,18 +158,19 @@ Other Dec 2026 engines reviewed via `/last30days` (not benchmarked on this rig y
 - [`StuartRiffle/Flashbang`](https://github.com/StuartRiffle/Flashbang) (v0.17.0) — Windows-only installer currently (`Flashbang-Setup-0.17.0.exe`).
 - [`freriadoc/Avalon`](https://github.com/freriadoc/Avalon) (661★) & [`lxe/dsx`](https://github.com/lxe/dsx) (126★) — RAM-tiering / T16 engines superseded on our 24 GB VRAM-resident / Maya `maya-ds4` setups.
 
-## Extended 1× RTX 3090 Models (Dec 21, `last30days` Picks)
+## Extended 1× RTX 3090 Models (Dec 21, `last30days` Picks & Engine Upgrades)
 
-Full tables, sweeps, and winning launch commands: [`docs/new-models-dec21.md`](docs/new-models-dec21.md) · Raw logs: [`results/new-models-dec21/`](results/new-models-dec21/).
+Full tables, sweeps, before/after engine upgrades, and winning launch commands: [`docs/new-models-dec21.md`](docs/new-models-dec21.md) · Raw logs: [`results/new-models-dec21/`](results/new-models-dec21/).
 
-| Model | Engine & Setup (1× RTX 3090 stock) | `short_code` (honest) | `batch 1/4/8` | `realdepth` | `panel` / `refusal` | `agent_serial` | HumanEval (`max=16384`) |
+| Model | Best Engine & Setup (1× RTX 3090 stock) | `short_code` (honest) | `batch 1/4/8` | `realdepth` | `panel` / `refusal` | `agent_serial` | HumanEval (`max=16384`) |
 | :--- | :--- | ---: | :--- | :--- | :--- | :--- | :--- |
-| **Inkling 2 Mini** (26.4B looping MoE) | `b13559` `UD-Q4_K_XL` + `dspark n_max=3`, `128K q8_0` | **117.0 RU / 146.0 EN** | 102.7 / 181.9 / 249.9 | 1,114 / 67.0 (`@108K`) | 6/7 · **0/10** | **9/9, 15.5s** (0.11 rep) | **162/164 (98.8 %)** `low`, `224.2` wall (`517.9s`) |
-| **Qwen3.8-27B** (dense 27B) | `b13559` `UD-Q5_K_M` + embedded `draft-mtp`, `64K q8_0` | 103.0 (91.1 % MTP) | 82.7 / **227.5 / 299.3** | 1,109 / 72.7 (`@52K`) | 5/7 · **0/10** | 9/9, 18.5s (0.22 rep) | **160/164 (97.6 %)** `off`, **289.0** wall (`358.2s`) |
-| **NemoChonk-Nano-95B** (95.2B MoE) | **`chonk.cpp v1.2.2`** `Q8_0-MXFP4` + `MTP-2`, `16K q8_0` | **102.8 RU / 95.6 EN** (**1.77×**) | 86.0 / 96.3 / 96.3 | **1,607 / 81.2** (`@12K`) | **7/7** · **0/10** | 9/9, 19.7s (0.22 rep) | 156/164 (95.1 %) `low`, `93.2` wall (`1,579s`) |
-| **Qwen3.8-Flash-Next** (125B `qwen4exp`) | `b13559` `UD-IQ4_XS` `--n-cpu-moe 35 -lm none`, `128K q8_0` | 76.3 (`78.6` @64K) | 44.4 / 77.3 / 95.3 | 350 / 45.8 (`@104K`) | 6/7 · **0/10** | 9/9, 34.4s (0.22 rep) | **159/164 (97.0 %)** `off`, `60.7` wall (`1,432s`) |
+| **Gemma 4 26B-A4B-it** (26B MoE) | `b13559` `UD-Q4_K_XL` + `MTP n_max=8`, `128K q8_0` | **284.9 EN / 298.0 RU** | **282.5 / 643.1 / 791.2** | 2,628 / 52.4 (`@108K`) | 4/7 · **0/10** | **9/9, 7.6s** (0.44 rep) | **162/164 (98.8 %)** `off`, **582.9 wall (`82.8s`!)** |
+| **Inkling 2 Mini** (26.4B loop MoE) | **`maya-ik2`** + pinned `dspark` (`302 tok/s`) / `b13559` (`q8_0` HE) | **302.0 EN / 210.7 RU** (`maya`) | 111.4 / 178.6 / 179.9 (`p4`) | **2,140 / 115.8** (`@108K`) | 6/7 · **0/10** | 8/9, **9.1s** (`maya`) · **9/9, 15.5s** (`b13559`) | **162/164 (98.8 %)** `low` (`517.9s`, `b13559`) · `159/164` (`maya`) |
+| **Qwen3.8-27B** (dense 27B) | `b13559` `UD-Q5_K_M` + embedded `draft-mtp`, `64K q8_0` | 103.0 (91.1 % MTP) | 82.7 / 227.5 / 299.3 | 1,109 / 72.7 (`@52K`) | 5/7 · **0/10** | 9/9, 18.5s (0.22 rep) | **160/164 (97.6 %)** `off`, 289.0 wall (`358.2s`) |
+| **NemoChonk-Nano-95B** (95.2B MoE) | **`chonk.cpp v1.2.2`** `Q8_0-MXFP4` + `MTP-2`, `-ub 512` `32K` | **99.4 EN / 107.6 RU** (`16K`) | 77.5 / **125.5 / 134.9** (`-np 4`) | 1,607/81.2 (`-ub 4096`) · 455/78.4 (`-ub 512`) | **7/7** · **0/10** | 9/9, 19.5s (0.22 rep) | 156/164 (95.1 %) `low`, 93.2 wall (`1,579s`) |
+| **Qwen3.8-Flash-Next** (125B `qwen4exp`) | **`Strata qwen4exp`** + **`DFlash2` `c=0.80`**, `128K int8` | **168.2 EN / 178.6 RU** (**2.30×**) | 86.5 / 92.8 / 93.9 (`nodraft`) | **3,652 / 109.1** (**10.4×**) | 6/7 · **0/10** | **9/9, 7.2s** (**4.78×**) | **157/164 (95.7 %)** `off`, **`269.7s` (5.31×)** (`159/164` `b13559`) |
 
-**Headline surprise:** `Inkling 2 Mini` (`dspark n_max=3`, 17.6 GB Apache 2.0) **ties 748B `DeepSeek-V4.1-Flash-1214` at `162/164 (98.8 %)` on a single RTX 3090** (140/140 streak!). Watch the `dspark` cliff: `n_max=4` collapses from `146.0` to `87.5 tok/s`.
+**Headline wins:** **`Gemma 4 26B-A4B-it`** (`MTP n_max=8`, `19.9 GiB`) sets a new 1× RTX 3090 record: **`162/164 (98.8 %)` HumanEval in `82.8 s`** (**`6.25×`** faster than Inkling 2 Mini `b13559`) and **`791.2 tok/s` `@8` batch**. **`maya-ik2`** + pinned 384M `dspark` pushes `Inkling 2 Mini` to **`302.0 tok/s` EN / `452.7` B-tree**, and **`Strata feat/looped-qwen4exp + DFlash2`** turns 88 GB `Qwen3.8-Flash-Next` into **`178.6 tok/s` RU / `3,652 tok/s` prefill @104K (`10.4×` over `llama.cpp b13559`)**.
 
 ## Long Context & 9-Task Tool-Calling Agents
 

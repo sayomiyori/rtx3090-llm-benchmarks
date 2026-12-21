@@ -4,11 +4,13 @@ All notable benchmark refreshes, engine additions, and repository changes are tr
 
 ## 2026-12-21
 
-- **Extended 1× RTX 3090 models (`docs/new-models-dec21.md`, `results/new-models-dec21/`):**
-  - **`Inkling 2 Mini`** (`UD-Q4_K_XL` + `dspark n_max=3`, `128K q8_0`): **162/164 (98.8 %) HE `low`** (`224.2` wall, ties 748B DeepSeek on one 3090), `117.0 RU / 146.0 EN` honest decode, `9/9` agent (`15.5s`, `0.11` repairs), `6/7` panel, `0/10` refusals. Caught `short_code.py` TTFT inflation on `n_max=8` and `n_max=4` acceptance cliff (`87.5 tok/s`).
+- **Extended 1× RTX 3090 models & engine upgrades (`docs/new-models-dec21.md`, `results/new-models-dec21/`):**
+  - **`Gemma 4 26B-A4B-it`** (`UD-Q4_K_XL` + external `MTP n_max=8`, `128K q8_0`, `19.9 GiB`): new 1× RTX 3090 record — **162/164 (98.8 %) HE `off` in `82.8 s`** (**582.9 agg wall**, `6.25×` faster than Inkling 2 Mini `b13559`), **284.9 EN / 298.0 RU** honest decode, **282.5 / 643.1 / 791.2** batch, `255.6` btree (`True`), `9/9` agent (`68.7s`), `0/10` refusals, `4/7` panel.
+  - **`Strata feat/looped-qwen4exp` + `DFlash2` (`Qwen3.8-Flash-Next` 88 GB, `128K int8`, `--ple-io ram`)**: **168.2 EN / 178.6 RU** (`2.20× / 2.30×` vs `b13559`), **172.7** btree (`3.47×`), **3,652 / 109.1** @104K (**10.4× prefill / 2.38× decode**), **9/9** agent (`65.1s`, `4.78×`), **157/164** HE `off` (**`269.7s`, `5.31×`**). Documented `drafting.apply()` stripping pitfall (`negative-results.md` #28).
+  - **`Project Maya maya-ik2` + pinned `dspark` (`Inkling 2 Mini`, `128K FP8`)**: **302.0 EN / 210.7 RU** (`2.07× / 1.80×` vs `b13559`), **452.7** btree (`2.11×`), **2,140 / 115.8** @107.7K, `8/9` agent (`81.8s`), `147/164` HE `none` (`rlen=0`, `145.9s`), `159/164` HE `low` (`557.0s`). Documented `b13559` GGUF `none` template bug (#26) and `unsloth` 481M `dspark` missing `dspark_hidden_out` (#27).
+  - **`NemoChonk-Nano-95B-A7B-Preview` (`chonk.cpp v1.2.2 --ubatch 512`)**: **99.4 EN / 107.6 RU** (`16K`, `+1,166 MiB` expert cache), `97.5 / 104.6` (`32K`), `125.5 / 134.9` batch 4/8 (`-np 4`, `+30–40%`); noted prefill drop `1,607 → 455 tok/s` (#29).
+  - **`Inkling 2 Mini` (`b13559`)**: **162/164 (98.8 %) HE `low`** (`517.9s`), `117.0 RU / 146.0 EN`, `9/9` agent (`15.5s`), `6/7` panel, `0/10` refusals.
   - **`Qwen3.8-27B`** (`UD-Q5_K_M` + embedded `draft-mtp`, `64K q8_0`): **160/164 (97.6 %) HE `off`** (`289.0` wall), `103.0` honest decode (`91.1 %` MTP accept), `82.7 / 227.5 / 299.3` batch, `5/7` panel, `0/10` refusals.
-  - **`NemoChonk-Nano-95B-A7B-Preview`** (`chonk.cpp v1.2.2`, `Q8_0-MXFP4` + `MTP-2`, `16K q8_0`): **102.8 RU / 95.6 EN** (**1.77×** vs `llama.cpp b13559` `54.0`), **`7/7` panel** (`10.53s`), `0/10` refusals, `156/164 (95.1 %)` HE `low`.
-  - **`Qwen3.8-Flash-Next`** (`UD-IQ4_XS`, `b13559` `--n-cpu-moe 35 -lm none`, `128K q8_0`): **159/164 (97.0 %) HE `off`** (`1,432s`), `76.3` (`78.6` @64K) `short_code`, `44.4 / 77.3 / 95.3` batch, `6/7` panel, `0/10` refusals, `9/9` agent (`34.4s`).
 - **GitHub Actions CI (`verify.yml`):** Automated schema check (`benchmarks/results.json`), SVG mirror parity (`assets/` <-> `docs/assets/`), `social-preview.png` dimension check (`1200x640`), and regex leak scan on every push to `main` and pull request.
 - **Documentation:** Added `CONTRIBUTING.md` with reproducibility requirements for RTX 3090 (`sm_86`) benchmark PRs and CI status badges in `README.md` / `README.ru.md`.
 - **New Dec 2026 engines (`results/new-engines-dec21/`):**
