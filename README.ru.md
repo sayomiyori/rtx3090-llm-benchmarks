@@ -5,6 +5,7 @@
 <p>
   <a href="README.md"><img src="https://img.shields.io/badge/LANG-English-3A262B?style=flat-square&labelColor=140F11" alt="English" /></a>
   <img src="https://img.shields.io/badge/LANG-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-DC2626?style=flat-square&labelColor=140F11" alt="Русский" />
+  <a href="https://github.com/sayomiyori/rtx3090-llm-benchmarks/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/sayomiyori/rtx3090-llm-benchmarks/verify.yml?branch=main&style=flat-square&label=CI&labelColor=140F11" alt="Статус CI" /></a>
   <a href="https://sayomiyori.github.io/rtx3090-llm-benchmarks/"><img src="https://img.shields.io/badge/LIVE-Interactive%20Dashboard-DC2626?style=flat-square&logo=githubpages&logoColor=F4EEEC&labelColor=140F11" alt="Интерактивный дашборд" /></a>
   <a href="https://github.com/sayomiyori/rtx3090-llm-benchmarks/stargazers"><img src="https://img.shields.io/github/stars/sayomiyori/rtx3090-llm-benchmarks?style=flat-square&logo=github&logoColor=F4EEEC&color=F59E0B&labelColor=140F11" alt="GitHub Stars" /></a>
   <a href="llms.txt"><img src="https://img.shields.io/badge/AI-llms.txt-3A262B?style=flat-square&labelColor=140F11" alt="llms.txt" /></a>
