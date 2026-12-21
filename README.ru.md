@@ -12,22 +12,22 @@
 </p>
 
 <p>
-  <a href="assets/dashboard/badge-solo-speed.svg"><img src="assets/dashboard/badge-solo-speed.svg" alt="691.2 tok/s solo на 1x RTX 3090 (734.6 TP3 P2P)" width="32%" /></a>
-  <a href="assets/dashboard/badge-fleet-batch.svg"><img src="assets/dashboard/badge-fleet-batch.svg" alt="4,038 tok/s агрегат на 48 потоках (4,441 OC)" width="32%" /></a>
+  <a href="assets/dashboard/badge-solo-speed.svg"><img src="assets/dashboard/badge-solo-speed.svg" alt="915.9 tok/s peak solo на Qwen4 TP3 P2P (691.2 1x)" width="32%" /></a>
+  <a href="assets/dashboard/badge-fleet-batch.svg"><img src="assets/dashboard/badge-fleet-batch.svg" alt="4,729 tok/s агрегат на 48 потоках (QEngine 2.4 stock)" width="32%" /></a>
   <a href="assets/dashboard/badge-humaneval.svg"><img src="assets/dashboard/badge-humaneval.svg" alt="98.8% HumanEval pass@1 (162/164) на DeepSeek-V4.1-Flash-1214" width="32%" /></a>
 </p>
 
 <p>
   <a href="assets/dashboard/badge-giant-moe.svg"><img src="assets/dashboard/badge-giant-moe.svg" alt="748B DeepSeek-V4.1-Flash-1214 на 2x RTX 3090 (97-118 tok/s)" width="32%" /></a>
-  <a href="assets/dashboard/badge-context-1m.svg"><img src="assets/dashboard/badge-context-1m.svg" alt="1M контекст на Qwen4 seal2 KV (2/2 иголки)" width="32%" /></a>
-  <a href="assets/dashboard/badge-speculative.svg"><img src="assets/dashboard/badge-speculative.svg" alt="Ускорение 6.7x от DFlash2 на Glimmer 1.5" width="32%" /></a>
+  <a href="assets/dashboard/badge-context-1m.svg"><img src="assets/dashboard/badge-context-1m.svg" alt="1M контекст на Qwen4 seal2 KV (префилл 10,407 tok/s @104K)" width="32%" /></a>
+  <a href="assets/dashboard/badge-speculative.svg"><img src="assets/dashboard/badge-speculative.svg" alt="Ускорение 6.9x от DFlash2 на Glimmer 1.5 b13559" width="32%" /></a>
 </p>
 
 </div>
 
 ---
 
-**Опорный хаб бенчмарков локальных LLM на RTX 3090 — посмотри сюда до того, как крутить первый флаг.** Четыре открытые модели — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)** и **DeepSeek-V4.1-Flash-1214 (748B)** — замерены в лоб на **1×, 2× и 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, BAR1 P2P 26.37 GB/s, без NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** на шести движках (`seppia`, `QEngine 2.2.0`, `Project Maya v1.2.32`, `llama.cpp b13413`, `Strata`, `vLLM 0.34.0`).
+**Опорный хаб бенчмарков локальных LLM на RTX 3090 — посмотри сюда до того, как крутить первый флаг.** Четыре открытые модели — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)** и **DeepSeek-V4.1-Flash-1214 (748B)** — замерены в лоб на **1×, 2× и 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, BAR1 P2P 26.37 GB/s, без NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** на семи движках (`seppia d1d7b4f & v0.8.2`, `QEngine 2.2.0 / 2.4.0 / 2.5.0`, `Project Maya v1.2.32`, `llama.cpp b13413 & b13559`, `llamAmpere v0.9.0.5 / v0.9.1.2`, `Strata`, `vLLM 0.34.0`).
 
 - **Интерактивный сайт с фильтрами:** [sayomiyori.github.io/rtx3090-llm-benchmarks](https://sayomiyori.github.io/rtx3090-llm-benchmarks/)
 - **Машиночитаемые данные:** [`benchmarks/results.json`](benchmarks/results.json) · **Индекс для AI-агентов:** [`llms.txt`](llms.txt)
@@ -39,13 +39,13 @@
 
 | Задача | Железо | Победитель | Ключевые цифры | Конфиг |
 | :--- | :---: | :--- | :--- | :--- |
-| **Самый быстрый кодинг и агенты** | 1× 3090 | **Qwen4-35B-A3B** | **691,2 tok/s** short (`807,2` hybrid edit), **3,4 с/задача** (9/9) | `seppia` `main` + DFlash2 (`int8` 262K / `seal2` 512K) |
+| **Самый быстрый кодинг и агенты** | 1× 3090 | **Qwen4-35B-A3B** | **691,2 tok/s** (`seppia d1d7b4f`) · **697,1 warm** (`QE 2.5`) · **10 407 префилл** (`v0.8.2`) | `seppia` + DFlash2 или `QEngine 2.5.0` `B` INT4 |
 | **Максимум HumanEval** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **162/164 (98,8 %)** за 424 с, **97,0 tok/s** (`115,9` warm) | `maya-ds4` `tp2 uneven` + DSpark, `enable_thinking=false` |
-| **Лучшее качество + формат на 1 карте** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98,2 %)** HE `low`, **7/7** `panel`, **372,5 tok/s** | `llama.cpp b13413` `UD-IQ4_XS` + `dflash2 n_max=16` `-kvu` |
-| **Контекст 1M на одной карте** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1 021K**, **136–166 tok/s**, 2/2 иголки, 20–23 GiB | `seppia` + **`seal2` KV** (`int8` падает на 1M) |
+| **Лучшее качество + формат на 1 карте** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98,2 %)** HE `low`, **7/7** `panel`, **381,5 tok/s** (`372,0 @8`) | `llama.cpp b13559` `UD-IQ4_XS` + `dflash2 n_max=16` `-kvu` |
+| **Контекст 1M на одной карте** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1 021K**, **136–166 tok/s**, 2/2 иголки, **префилл 9 622** (`v0.8.2`) | `seppia` + **`seal2` KV** (`int8` падает на 1M) |
 | **321B MoE на двух картах** | 2× 3090 | **GLM-5.3-Flash `Maya-S24`** | **69,3 tok/s** (+41 % к `Maya-M` 2×), **153/164** HE, префилл 2 088 | `maya` v1.2.32 MTP `--prefill 32768` |
 | **748B MoE высокий батч** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **117,8 tok/s** @8 (`109,0` с DSpark `tp2u`), **6/7** `panel`, 0/10 отказов | `maya-ds4` `tp1` **`--dspark none`** (или `tp2u` для solo) |
-| **Максимум мультиагентного флота** | 3× 3090 | **Qwen4-35B-A3B** | **4 037,5 tok/s @48** (`4 441,0` OC), **734,6** solo TP3 P2P | `QEngine 2.2.0` `--replicas 3` (`B` INT4, 262K/карта) |
+| **Максимум TP3 и мультиагентного флота** | 3× 3090 | **Qwen4-35B-A3B** | **915,9** TP3 P2P (`953,2` пик) · **4 729,0 tok/s @48 сток** | `QEngine 2.4.0` `--replicas 0` (TP3) или `--replicas 3` (`B`) |
 
 ---
 
@@ -99,10 +99,24 @@
   <img src="assets/dashboard/chart-depth-and-agents.svg" alt="Префилл 91K-104K и задержка агентного цикла на 9 задач" width="100%" />
 </p>
 
+## Обновление движков (20–21 декабря): было → стало
+
+Все прогоны шли на **GPU 1 (сток 0 MHz)**, кроме `QEngine v2.5.0 TP2` на GPU `[1,2]`. Сырые санитизированные логи: [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/).
+
+| Движок | Было → Стало | Модель | Ключевые изменения | Вердикт |
+| :--- | :--- | :--- | :--- | :--- |
+| **`seppia`** | `d1d7b4f` / `v0.7.0` → **`v0.8.2`** (`cu134`) | Qwen4 `UD-IQ4_XS` + DF2 | Solo `int8`: `691,2 → 475,1` (`474,5` `--max-batch 1`); **холодный префилл 104K: `7 688 → 10 407` (+35 %)** / `seal2` **`9 622` (+36 %)**; **`seal2 512K @8`: `791,9 tok/s` (0 ошибок, починен краш `@4`!)**; `agent_serial` `9/9, 5,4 с`; `HE low` `151/164` | Мощный префилл и починка батча; регресс solo-декода |
+| **`QEngine`** | `2.2.0` / `2.4.0` → **`2.5.0`** (`2cfbac7`) | Qwen4 `B` и `A-KF` | `1× B`: `522,7 → 674,3 →` **`680,7` (`697,1` warm)**, `1 198,2 @8`, `1 655,5 @32`, 104K cold **`8 337 / 259,6`**; `1× A-KF`: `571,1 → 576,9` (`586,6` warm), 104K cold **`9 315 / 270,6`** (*171K `17 055–17 199` попал в prefix cache*). Из Stage 32 (`2.4.0`): **`915,9` TP3 B** и **`4 729,0 @48` сток** | **Новый лучший 1× QEngine**; `TP2 [1,2]` поймал ошибку P2P → откат на host-staged (`676,9` / `2 065,5 @32`) |
+| **`llamAmpere`** | `v0.9.0.5` → **`v0.9.1.2`** (`cuda12`) | Qwen4 и Glimmer 1.5 | Qwen4: `369,0 → 375,5` (`384,4` warm), B-tree `351,5 → 360,8`, 104K `3 319 / 208,2`. Glimmer: `311,1` solo, **`367,0 @8` (+13,6 % к `b13413`)**, **префилл 91K `1 343` (+6 %)** | Небольшой плюс на Qwen4; отличный батч и префилл на Glimmer |
+| **`llama.cpp`** | `b13413` (`cu132`) → **`b13559`** (`cu135`) | Glimmer 1.5 `IQ4_XS` + df2 | **`short_code`: `363,1 → 381,5 tok/s`** (**6,9×** к 55,5), B-tree `266,1` (`True`), **`batch 1/4/8`: `159,9 / 338,5 / 372,0` (+15,1 % @8)**, 91K `1 268 / 66,3` | **Новый чемпион Glimmer 1.5 (solo и @8)** |
+
 ## Негативные результаты и ловушки замеров
 
 Подробный разбор: [`docs/negative-results.md`](docs/negative-results.md).
-- Тихий откат на CPU в `llama-server b13413` без CUDA 13 на `LD_LIBRARY_PATH`.
+- Тихий откат на CPU в `llama-server b13413` и `b13559` (папка `cudart` лежит рядом) без CUDA 13 на `LD_LIBRARY_PATH`.
+- На `seppia v0.8.2` solo-декод просел с `691,2` до `475,1` (`--max-batch 1` дал те же `474,5`), зато префилл 104K вырос на +35–36 % и починился `seal2 512K @8`.
+- `QEngine v2.5.0 TP2` на GPU `[1,2]` поймал `[comm] P2P data check FAILED` (27/27 битых трансферов), откатился на `pinned host memory` и завис в `realdepth` 80K (`pp_prefill`). Причина не изолирована от пары `GPU 1↔2` (в Stage 32 `2.4.0` на `[0,1,2]` P2P проходил).
+- `QEngine 2.5.0` `realdepth128k` (171K) попал в prefix cache на первых 104K (`17 055–17 199` warm против честных `8 337–9 315` cold).
 - Буферизация `content` после `reasoning_content` в `maya-ds4` (раздувает `short_code` до ~312, `panel` до 619K, `needle` до 79K tok/s). Честные цифры — `batch[1]`, `club`, `realdepth`, `agg_wall_tps` и `enable_thinking=false` (**97,0 tok/s**).
 - Без `-kvu` при `-np 8` `llama-server` режет 128K на 8×16K слотов и отдаёт HTTP 400 на 80K запросах.
 - `int8` KV на Qwen4 падает на 1M (`qsa_indexer.cu:1409`) — для 1M нужен `seal2`.

@@ -31,7 +31,7 @@ function Set-RepoSeo {
 
 Set-RepoSeo `
   -Repo "sayomiyori/rtx3090-llm-benchmarks" `
-  -Description "RTX 3090 (1x-3x, BAR1 P2P) LLM benchmarks: Qwen4-35B-A3B (691/735 tok/s, 4,038 @48, 1M ctx), Glimmer 1.5 30B (372 tok/s, 7/7 panel, 98.2% HE), GLM-5.3-Flash 321B & DeepSeek-V4.1-Flash-1214 748B (98.8% HE off, 118 @8)." `
+  -Description "RTX 3090 (1x-3x, BAR1 P2P) LLM benchmarks: Qwen4-35B-A3B (916 tok/s TP3, 4,729 @48 stock, 10.4K prefill, 1M ctx), Glimmer 1.5 30B (381.5 tok/s, 372 @8, 98.2% HE), GLM-5.3-Flash 321B & DeepSeek-V4.1-Flash-1214 748B (98.8% HE off)." `
   -Homepage "https://sayomiyori.github.io/rtx3090-llm-benchmarks/" `
   -Topics @(
     "rtx-3090", "rtx3090", "local-llm", "llm-benchmarks", "llm-inference",
@@ -42,7 +42,7 @@ Set-RepoSeo `
 
 Set-RepoSeo `
   -Repo "sayomiyori/glimmer15-lab" `
-  -Description "Muse Glimmer 1.5 30B vs Qwen4-35B-A3B on RTX 3090: 372.5 tok/s (+6.7x DFlash2 n_max=16), 7/7 panel, 161/164 (98.2%) HumanEval (16K budget), 9/9 agent loop, full reasoning-effort sweep & raw logs." `
+  -Description "Muse Glimmer 1.5 30B vs Qwen4-35B-A3B on RTX 3090: 381.5 tok/s (+6.9x DFlash2 on b13559), 372 @8, 7/7 panel, 161/164 (98.2%) HumanEval (16K budget), 9/9 agent loop, full effort sweep & raw logs." `
   -Homepage "https://github.com/sayomiyori/rtx3090-llm-benchmarks" `
   -Topics @(
     "muse-glimmer", "glimmer-1-5", "qwen4", "qwen4-35b-a3b", "rtx-3090",

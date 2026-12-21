@@ -21,22 +21,22 @@
 </p>
 
 <p>
-  <a href="assets/dashboard/badge-solo-speed.svg"><img src="assets/dashboard/badge-solo-speed.svg" alt="691.2 tok/s solo decode on 1x RTX 3090 (734.6 TP3 P2P)" width="32%" /></a>
-  <a href="assets/dashboard/badge-fleet-batch.svg"><img src="assets/dashboard/badge-fleet-batch.svg" alt="4,038 tok/s aggregate across 48 concurrent streams (4,441 w/ OC)" width="32%" /></a>
+  <a href="assets/dashboard/badge-solo-speed.svg"><img src="assets/dashboard/badge-solo-speed.svg" alt="915.9 tok/s peak solo decode on Qwen4 TP3 P2P (691.2 1x)" width="32%" /></a>
+  <a href="assets/dashboard/badge-fleet-batch.svg"><img src="assets/dashboard/badge-fleet-batch.svg" alt="4,729 tok/s aggregate across 48 concurrent streams (QEngine 2.4 stock)" width="32%" /></a>
   <a href="assets/dashboard/badge-humaneval.svg"><img src="assets/dashboard/badge-humaneval.svg" alt="98.8% HumanEval pass@1 (162/164) on DeepSeek-V4.1-Flash-1214" width="32%" /></a>
 </p>
 
 <p>
   <a href="assets/dashboard/badge-giant-moe.svg"><img src="assets/dashboard/badge-giant-moe.svg" alt="748B DeepSeek-V4.1-Flash-1214 running at 97-118 tok/s on 2x RTX 3090" width="32%" /></a>
-  <a href="assets/dashboard/badge-context-1m.svg"><img src="assets/dashboard/badge-context-1m.svg" alt="1M verified context on Qwen4 seal2 KV (2/2 needles)" width="32%" /></a>
-  <a href="assets/dashboard/badge-speculative.svg"><img src="assets/dashboard/badge-speculative.svg" alt="6.7x DFlash2 speedup on Glimmer 1.5 (55.5 to 372.5 tok/s)" width="32%" /></a>
+  <a href="assets/dashboard/badge-context-1m.svg"><img src="assets/dashboard/badge-context-1m.svg" alt="1M verified context on Qwen4 seal2 KV (10,407 tok/s prefill @104K)" width="32%" /></a>
+  <a href="assets/dashboard/badge-speculative.svg"><img src="assets/dashboard/badge-speculative.svg" alt="6.9x DFlash2 speedup on Glimmer 1.5 b13559 (55.5 to 381.5 tok/s)" width="32%" /></a>
 </p>
 
 </div>
 
 ---
 
-**The reference RTX 3090 local LLM benchmark hub before you tune a single flag.** Four frontier open-weight models — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)**, and **DeepSeek-V4.1-Flash-1214 (748B)** — measured head-to-head on **1×, 2×, and 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, BAR1 P2P at 26.37 GB/s, no NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** across six inference engines (`seppia`, `QEngine 2.2.0`, `Project Maya v1.2.32`, `llama.cpp b13413`, `Strata`, `vLLM 0.34.0`).
+**The reference RTX 3090 local LLM benchmark hub before you tune a single flag.** Four frontier open-weight models — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)**, and **DeepSeek-V4.1-Flash-1214 (748B)** — measured head-to-head on **1×, 2×, and 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, BAR1 P2P at 26.37 GB/s, no NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** across seven inference engines (`seppia d1d7b4f & v0.8.2`, `QEngine 2.2.0 / 2.4.0 / 2.5.0`, `Project Maya v1.2.32`, `llama.cpp b13413 & b13559`, `llamAmpere v0.9.0.5 / v0.9.1.2`, `Strata`, `vLLM 0.34.0`).
 
 - **Interactive web dashboard & filterable tables:** [sayomiyori.github.io/rtx3090-llm-benchmarks](https://sayomiyori.github.io/rtx3090-llm-benchmarks/)
 - **Machine-readable dataset:** [`benchmarks/results.json`](benchmarks/results.json) · **AI agent index:** [`llms.txt`](llms.txt)
@@ -48,13 +48,13 @@
 
 | Goal | Hardware | Winner | Key Verified Numbers | Exact Setup |
 | :--- | :---: | :--- | :--- | :--- |
-| **Fastest solo coding & agents** | 1× 3090 | **Qwen4-35B-A3B** | **691.2 tok/s** short (`807.2` hybrid edit), **3.4 s/task** agent (9/9) | `seppia` `main` + DFlash2 (`int8` 262K / `seal2` 512K) |
+| **Fastest solo coding & agents** | 1× 3090 | **Qwen4-35B-A3B** | **691.2 tok/s** (`seppia d1d7b4f`) · **697.1 warm** (`QE 2.5`) · **10,407 prefill** (`v0.8.2`) | `seppia` + DFlash2 or `QEngine 2.5.0` `B` INT4 |
 | **Highest HumanEval accuracy** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **162/164 (98.8 %)** in 424 s, **97.0 tok/s** (`115.9` warm) | `maya-ds4` `tp2 uneven` + DSpark, `enable_thinking=false` |
-| **Best 1× 3090 quality + format** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98.2 %)** HE `low`, **7/7** `panel`, **372.5 tok/s** | `llama.cpp b13413` `UD-IQ4_XS` + `dflash2 n_max=16` `-kvu` |
-| **1M context on one card** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1,021K**, **136–166 tok/s**, 2/2 needles, 20–23 GiB | `seppia` + **`seal2` KV** (`int8` crashes at 1M) |
+| **Best 1× 3090 quality + format** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98.2 %)** HE `low`, **7/7** `panel`, **381.5 tok/s** (`372.0 @8`) | `llama.cpp b13559` `UD-IQ4_XS` + `dflash2 n_max=16` `-kvu` |
+| **1M context on one card** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1,021K**, **136–166 tok/s**, 2/2 needles, **9,622 prefill** (`v0.8.2`) | `seppia` + **`seal2` KV** (`int8` crashes at 1M) |
 | **Giant 321B MoE on 2 cards** | 2× 3090 | **GLM-5.3-Flash `Maya-S24`** | **69.3 tok/s** (+41 % vs `Maya-M` 2×), **153/164** HE, 2,088 prefill | `maya` v1.2.32 MTP `--prefill 32768` |
 | **Giant 748B MoE high batch** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **117.8 tok/s** @8 (`109.0` w/ DSpark `tp2u`), **6/7** `panel`, 0/10 refusals | `maya-ds4` `tp1` **`--dspark none`** (or `tp2u` for solo) |
-| **Max multi-agent fleet** | 3× 3090 | **Qwen4-35B-A3B** | **4,037.5 tok/s @48** (`4,441.0` OC), **734.6** solo TP3 P2P | `QEngine 2.2.0` `--replicas 3` (`B` INT4, 262K/card) |
+| **Max solo TP3 & multi-agent fleet** | 3× 3090 | **Qwen4-35B-A3B** | **915.9** TP3 P2P (`953.2` peak) · **4,729.0 tok/s @48 stock** | `QEngine 2.4.0` `--replicas 0` (TP3) or `--replicas 3` (`B`) |
 
 ---
 
@@ -118,14 +118,26 @@ Three **opposite** behaviors under the exact same 16,384-token budget:
 
 | Optimization | Exact Flag / Env Var | Before | After | Gain |
 | :--- | :--- | ---: | ---: | ---: |
-| Glimmer DFlash2 block size | `--spec-type draft-dflash2 --spec-draft-n-max 16 -kvu` | 55.5 | **372.5 tok/s** | **6.7×** |
-| Qwen4 BAR1 P2P + QEngine TP3 | `gpu-unlock` + `nvidia-open-p2p` + `QEngine --tp 3` | 508.6 | **734.6 tok/s** | **+44 %** |
-| Qwen4 3-card fleet | `QEngine 2.2.0 --replicas 3` (`B` INT4, @48 streams) | 1,134.5 (`1× @8`) | **4,037.5 tok/s** | **4,441 OC** |
+| Glimmer DFlash2 + `b13559` | `--spec-type draft-dflash2 --spec-draft-n-max 16 -kvu` | 55.5 | **381.5 tok/s** (`372.0 @8`) | **6.9×** |
+| Qwen4 BAR1 P2P + QEngine 2.4 TP3 | `gpu-unlock` + `nvidia-open-p2p` + `QEngine --replicas 0` | 508.6 (`1× QE 2.2`) | **915.9 tok/s** (`953.2` peak) | **+80 %** |
+| Qwen4 3-card fleet (stock 0 MHz) | `QEngine 2.4.0 --replicas 3` (`B` INT4, @48 streams) | 4,037.5 (`2.2.0` stock) | **4,729.0 tok/s** | **+17 %** |
+| Qwen4 cold prefill @104K (`seppia`) | `seppia v0.8.2` (`int8` 262K / `seal2` 512K) | 7,688 / 6,851 | **10,407 / 9,622 tok/s** | **+35–36 %** |
 | GLM-5.3 PCIe split tuning | `MAYA_GLM_PCIE_SHARE=0.25` (30 CPU threads) | 40.6 (`0.75`) | **62.2 tok/s** | **+53 %** |
 | GLM-5.3 smaller pack (2×3090) | `Maya-S24` vs `Maya-M` (MTP `--prefill 32768`) | 49.2 | **69.3 tok/s** | **+41 %** |
 | DS4.1 uneven TP2 GGUF split | `MAYA_DS4_TP_GGUF_UNEVEN=1 --tp 2` (2×3090 @8) | 90.5 | **109.0 tok/s** | **+20 %** |
 | DS4.1 disable DSpark at high batch | `--dspark none` (`tp1` 2×3090 @8 streams) | 90.5 | **117.8 tok/s** | **+30 %** |
 | DS4.1 disable thinking for coding | `enable_thinking: false` on HumanEval | 2,387.6 s (95.1 %) | **423.8 s (98.8 %)** | **5.6× faster** |
+
+## Dec 20–21 Engine Refresh: Before → After
+
+All refresh runs ran on **GPU 1 (stock 0 MHz)** except `QEngine v2.5.0 TP2` on GPUs `[1,2]`. Raw sanitized logs live in [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/).
+
+| Engine | Before → After | Model | Key Measured Change | Verdict |
+| :--- | :--- | :--- | :--- | :--- |
+| **`seppia`** | `d1d7b4f` / `v0.7.0` → **`v0.8.2`** (`cu134`) | Qwen4 `UD-IQ4_XS` + DF2 | Solo `int8` `691.2 → 475.1` (`474.5` `--max-batch 1`); **`104K` cold prefill `7,688 → 10,407` (+35 %)** / `seal2` **`9,622` (+36 %)**; **`seal2 512K batch @8`: `791.9 tok/s` (0 err, fixes `@4` crash!)**; `agent_serial` `9/9, 5.4 s`; `HE low` `151/164` | Huge prefill & batch fix; solo decode regressed |
+| **`QEngine`** | `2.2.0` / `2.4.0` → **`2.5.0`** (`2cfbac7`) | Qwen4 `B` & `A-KF` | `1× B`: `522.7 → 674.3 →` **`680.7` (`697.1` warm)**, `1,198.2 @8`, `1,655.5 @32`, `104K` cold **`8,337 / 259.6`**; `1× A-KF`: `571.1 → 576.9` (`586.6` warm), `104K` cold **`9,315 / 270.6`** (*171K `17,055–17,199` hit prefix cache*). Stage 32 `2.4.0` holds **`915.9` TP3 B** & **`4,729.0 @48` stock** | **New 1× QEngine best**; `TP2 [1,2]` hit P2P data-check fail → host-staged (`676.9` / `2,065.5 @32`) |
+| **`llamAmpere`** | `v0.9.0.5` → **`v0.9.1.2`** (`cuda12`) | Qwen4 & Glimmer 1.5 | Qwen4: `369.0 → 375.5` (`384.4` warm), B-tree `351.5 → 360.8`, `104K` `3,319 / 208.2`. Glimmer: `311.1` solo, **`367.0 @8` (+13.6 % vs `b13413`)**, **`91K` prefill `1,343` (+6 %)** | Modest Qwen4 lift; strong Glimmer batch & prefill |
+| **`llama.cpp`** | `b13413` (`cu132`) → **`b13559`** (`cu135`) | Glimmer 1.5 `IQ4_XS` + df2 | **`short_code`: `363.1 → 381.5 tok/s`** (**6.9×** over 55.5), B-tree `266.1` (`True`), **`batch 1/4/8`: `159.9 / 338.5 / 372.0` (+15.1 % @8)**, `91K` `1,268 / 66.3` | **New Glimmer 1.5 solo & batch champion** |
 
 ## Long Context & 9-Task Tool-Calling Agents
 
@@ -175,7 +187,7 @@ MAYA_GLM_PCIE_SHARE=0.25 python maya.py --config maya-glm-m-p32k.json --port 809
 ## Deep-Dive Docs & Sibling Repos
 
 - **Docs:** [`docs/methodology.md`](docs/methodology.md) · [`docs/engines.md`](docs/engines.md) · [`docs/negative-results.md`](docs/negative-results.md) · [`benchmarks/results.json`](benchmarks/results.json) · [`llms.txt`](llms.txt)
-- **Raw Data:** [`results/glimmer15/`](results/glimmer15/) (111 files: Glimmer 1.5 + fair 128K Qwen4) · [`results/moe-flash/`](results/moe-flash/) (94 files: GLM-5.3-Flash + DeepSeek-V4.1-Flash-1214)
+- **Raw Data:** [`results/glimmer15/`](results/glimmer15/) (111 files: Glimmer 1.5 + fair 128K Qwen4) · [`results/moe-flash/`](results/moe-flash/) (94 files: GLM-5.3-Flash + DeepSeek-V4.1-Flash-1214) · [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/) (48 files: Dec 20–21 refresh across `seppia v0.8.2`, `QEngine v2.5.0`, `llamAmpere v0.9.1.2`, `llama.cpp b13559`)
 - **Sibling Labs:**
   - [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) — full 30-stage Qwen4 log, BAR1 P2P DKMS scripts, 1M `seal2`, `QEngine --replicas 3`
   - [`glimmer15-lab`](https://github.com/sayomiyori/glimmer15-lab) — full Muse Glimmer 1.5 sweep (`n_max=3..32`, `Q4_K_XL`, `Q8_0`, reasoning levels)

@@ -121,7 +121,7 @@ def make_hero() -> None:
         out.append(f'    <text x="16" y="{my + 22}" class="s" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(m["name"])}</text>')
         out.append(f'    <text x="16" y="{my + 40}" class="m" font-size="10" fill="{MUTED}">{esc(m["meta"])}</text>')
         out.append(f'    <text x="364" y="{my + 31}" text-anchor="end" class="m" font-size="12" font-weight="600" fill="{m["color"]}">{esc(m["stat"])}</text>')
-    out.append(f'    <text x="189" y="294" text-anchor="middle" class="m" font-size="9.8" fill="{DIM}">seppia · QEngine 2.2 · Maya v1.2.32 · llama.cpp · Strata · vLLM</text>')
+    out.append(f'    <text x="189" y="294" text-anchor="middle" class="m" font-size="8.6" fill="{DIM}">seppia v0.8.2 · QEngine 2.5 · Maya v1.2.32 · llama.cpp b13559 · llamAmpere</text>')
     out.append("  </g>")
     out.append("</svg>")
     (ASSETS / "hero-banner.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -157,10 +157,10 @@ def make_social_preview() -> None:
         f'  <text x="64" y="254" class="m" font-size="16" fill="{MUTED}">1×, 2× &amp; 3× RTX 3090 (sm_86) · BAR1 P2P 26.4 GB/s · EPYC 7543 · 503 GiB RAM</text>',
     ]
     cards = [
-        ("734.6", "tok/s", "PEAK SOLO", "Qwen4 TP3 P2P", "#EF4444"),
-        ("4,038", "tok/s", "FLEET @48", "4,441 w/ mem OC", "#EF4444"),
+        ("915.9", "tok/s", "PEAK SOLO", "Qwen4 TP3 P2P", "#EF4444"),
+        ("4,729", "tok/s", "FLEET @48", "QEngine 2.4 stock", "#EF4444"),
         ("98.8%", "162/164", "BEST HUMANEVAL", "DS4.1-1214 2× off", "#F59E0B"),
-        ("1M", "tokens", "MAX CONTEXT", "Qwen4 seal2 2/2", "#A78BFA"),
+        ("1M", "tokens", "MAX CONTEXT", "seal2 · 10.4K prefill", "#A78BFA"),
     ]
     cw, gap = 256, 16
     for i, (val, unit, lbl, note, col) in enumerate(cards):
@@ -174,8 +174,8 @@ def make_social_preview() -> None:
 
     # Bottom strip of 4 model pills
     pills = [
-        ("Qwen4-35B-A3B", "691 / 807 tok/s", "#EF4444"),
-        ("Glimmer 1.5 30B", "372.5 tok/s · 7/7", "#38BDF8"),
+        ("Qwen4-35B-A3B", "691 / 916 tok/s", "#EF4444"),
+        ("Glimmer 1.5 30B", "381.5 tok/s · 372 @8", "#38BDF8"),
         ("GLM-5.3-Flash 321B", "69.3 S24 · 95.5 @8", "#A78BFA"),
         ("DS4.1-Flash 748B", "98.8% HE · 118 @8", "#F59E0B"),
     ]
@@ -187,7 +187,7 @@ def make_social_preview() -> None:
         out.append(f'  <text x="{px + 36}" y="{py + 25}" class="s" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(name)}</text>')
         out.append(f'  <text x="{px + 36}" y="{py + 44}" class="m" font-size="11.5" fill="{MUTED}">{esc(stat)}</text>')
 
-    out.append(f'  <text x="64" y="606" class="m" font-size="13" fill="{DIM}">seppia · QEngine 2.2 · Project Maya v1.2.32 · llama.cpp b13413 · Strata · vLLM · MIT · Raw logs + stdlib probes</text>')
+    out.append(f'  <text x="64" y="606" class="m" font-size="12.6" fill="{DIM}">seppia v0.8.2 · QEngine 2.4/2.5 · Maya v1.2.32 · llama.cpp b13559 · llamAmpere v0.9.1.2 · MIT · Raw logs</text>')
     out.append("</svg>")
     (ASSETS / "social-preview.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -212,7 +212,7 @@ def make_badges() -> None:
 def chart_frontier() -> None:
     W, H = 1080, 520
     x0, x1, y0, y1 = 96, 1020, 118, 444
-    xmin, xmax = 25.0, 900.0
+    xmin, xmax = 25.0, 1100.0
     ymin, ymax = 92.0, 100.0
 
     def px(v: float) -> float:
@@ -291,10 +291,14 @@ def chart_frontier() -> None:
                 f'fill="{TEXT if is_best else SUB}">{esc(lbl)}</text>'
             )
 
-    # Extra standalone marker: Qwen4 QEngine TP3 P2P (734.6, 93.3)
-    qx, qy = px(734.6), py(93.3)
+    # Extra standalone marker: Qwen4 QEngine 2.4 TP3 P2P (769.6 A-KF, 92.1% HE)
+    qx, qy = px(769.6), py(92.1)
     out.append(f'  <rect x="{qx - 5:.1f}" y="{qy - 5:.1f}" width="10" height="10" rx="2" fill="#EF4444" stroke="{BG}" stroke-width="1.5"/>')
-    out.append(f'  <text x="{qx:.1f}" y="{qy - 12:.1f}" text-anchor="middle" class="m" font-size="9.8" fill="{SUB}">TP3 A-KF · 153</text>')
+    out.append(f'  <text x="{qx:.1f}" y="{qy - 12:.1f}" text-anchor="middle" class="m" font-size="9.5" fill="{SUB}">TP3 A-KF · 151</text>')
+    # Also mark B TP3 solo speed (915.9)
+    qbx, qby = px(915.9), py(92.0)
+    out.append(f'  <line x1="{qbx:.1f}" y1="{y0}" x2="{qbx:.1f}" y2="{y1}" stroke="#EF4444" stroke-opacity="0.28" stroke-dasharray="2 3"/>')
+    out.append(f'  <text x="{qbx - 5:.1f}" y="{y0 + 36}" text-anchor="end" class="m" font-size="9.2" fill="#EF4444">915.9 TP3 B →</text>')
 
     out.append("</svg>")
     (DASH / "chart-4model-frontier.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -310,8 +314,8 @@ def chart_throughput() -> None:
         ("Qwen4-35B-A3B", "1× seppia + DFlash2 (128K)", "#EF4444", [
             ("short_code", 575.8), ("batch @8", 487.8), ("batch @1", 469.2), ("club code T=0", 474.1)
         ]),
-        ("Glimmer 1.5 30B", "1× llama.cpp + dflash2 n=16", "#38BDF8", [
-            ("short_code", 363.1), ("batch @8", 323.2), ("batch @1", 157.3), ("club code T=0", 126.0)
+        ("Glimmer 1.5 30B", "1× llama.cpp b13559 + df2 n=16", "#38BDF8", [
+            ("short_code", 381.5), ("batch @8", 372.0), ("batch @1", 159.9), ("club code T=0", 126.0)
         ]),
         ("DeepSeek-V4.1-1214", "2× Maya-XS tp2u (DSpark off @8*)", "#F59E0B", [
             ("short_code", 97.0), ("batch @8", 117.8), ("batch @1", 91.5), ("club code T=0", 92.3)
@@ -355,7 +359,7 @@ def chart_throughput() -> None:
             out.append(f'  <rect x="{x0}" y="{by}" width="{bw:.1f}" height="11.5" rx="2.5" fill="{bcol}"/>')
             out.append(f'  <text x="{x0 + bw + 7:.1f}" y="{by + 9.5}" class="m" font-size="10" fill="{SUB}">{val:.1f}</text>')
 
-    out.append(f'  <text x="40" y="{y_bot + 38}" class="m" font-size="9.6" fill="{DIM}">Note: Qwen4 QEngine 3×3090 --replicas 3 reaches 4,037.5 tok/s @48 streams (4,441.0 OC) — omitted from scale to keep 1–8 stream bars readable.</text>')
+    out.append(f'  <text x="40" y="{y_bot + 38}" class="m" font-size="9.6" fill="{DIM}">Note: Qwen4 QEngine 2.4.0 --replicas 3 hits 4,729.0 tok/s @48 stock (omitted for scale). Glimmer club code T=0 from b13413 baseline.</text>')
     out.append("</svg>")
     (DASH / "chart-4model-throughput.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -442,8 +446,8 @@ def chart_optimizations() -> None:
     W, H = 1080, 470
     x0, x1 = 352, 916
     opts = [
-        ("Glimmer 1.5 · dflash2 n_max=16", "1×3090 UD-IQ4_XS (short_code)", 55.5, 372.5, "55.5 → 372.5 tok/s", "6.7×", "#38BDF8", 740.0),
-        ("Qwen4 · BAR1 P2P + QEngine TP3", "1× QEngine → TP3 P2P (short_code)", 508.6, 734.6, "508.6 → 734.6 tok/s", "+44%", "#EF4444", 740.0),
+        ("Glimmer 1.5 · b13559 + dflash2 n=16", "1×3090 UD-IQ4_XS (short_code)", 55.5, 381.5, "55.5 → 381.5 tok/s", "6.9×", "#38BDF8", 960.0),
+        ("Qwen4 · BAR1 P2P + QEngine 2.4 TP3", "1× QE 2.2 → TP3 P2P (short_code)", 508.6, 915.9, "508.6 → 915.9 tok/s", "+80%", "#EF4444", 960.0),
         ("GLM-5.3 · Maya-S24 vs Maya-M (2×)", "2×3090 MTP --prefill 32768", 49.2, 69.3, "49.2 → 69.3 tok/s", "+41%", "#A78BFA", 125.0),
         ("GLM-5.3 · PCIe share 0.75 → 0.25", "3×3090 calibration sweep", 40.6, 62.2, "40.6 → 62.2 tok/s", "+53%", "#A78BFA", 125.0),
         ("DS4.1 · MAYA_DS4_TP_GGUF_UNEVEN=1", "2×3090 tp1 → tp2 (batch @8 agg)", 90.5, 109.0, "90.5 → 109.0 tok/s", "+20%", "#F59E0B", 125.0),
@@ -495,17 +499,17 @@ def chart_depth_agents() -> None:
     ]
 
     prefill = [
-        ("Qwen4 (1× seppia)", 6851, "411.7 dec · 1M OK", "#EF4444"),
+        ("Qwen4 (seppia v0.8.2)", 10407, "288.1 dec · +35% cold", "#EF4444"),
+        ("Qwen4 (QE 2.5 A-KF)", 9315, "270.6 dec @104K cold", "#F87171"),
         ("GLM-5.3 (3× M MTP)", 2378, "64.5 dec @97.8K", "#A78BFA"),
         ("GLM-5.3 (2× S24 MTP)", 2088, "60.1 dec @97.8K", "#8B5CF6"),
         ("DS4.1 (3× tp1)", 2032, "68.9 dec @102K", "#F59E0B"),
-        ("DS4.1 (2× tp2u)", 1649, "63.5 dec · 2/2 @120K", "#D97706"),
-        ("Glimmer 1.5 (1× df2)", 1267, "70.3 dec @90.9K", "#38BDF8"),
+        ("Glimmer (1× la v0.9.1.2)", 1343, "49.9 dec (b13559: 1,268)", "#38BDF8"),
     ]
-    lx0, lx1 = 192, 476
+    lx0, lx1 = 192, 470
     for i, (lbl, val, note, col) in enumerate(prefill):
         y = 132 + i * 52
-        bw = (lx1 - lx0) * (val / 7500.0)
+        bw = (lx1 - lx0) * (val / 11500.0)
         out.append(f'  <text x="{lx0 - 10}" y="{y + 14}" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="{TEXT}">{esc(lbl)}</text>')
         out.append(f'  <text x="{lx0 - 10}" y="{y + 29}" text-anchor="end" class="m" font-size="9.2" fill="{DIM}">{esc(note)}</text>')
         out.append(f'  <rect x="{lx0}" y="{y + 6}" width="{lx1 - lx0}" height="18" rx="3" fill="{TRACK}"/>')
