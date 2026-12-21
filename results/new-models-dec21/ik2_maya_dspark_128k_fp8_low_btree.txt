@@ -1,0 +1,1 @@
+ik2_maya_dspark_128k_fp8_low: prompt=198 out=13882 | ttft=20.55с | декод 452.7 tok/s | компилируется=True | классов 10

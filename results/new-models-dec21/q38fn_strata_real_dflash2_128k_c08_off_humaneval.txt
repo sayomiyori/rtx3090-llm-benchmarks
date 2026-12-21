@@ -1,0 +1,10 @@
+[q38fn_strata_real_dflash2_128k_c08_off] 20/164 passed=20 (100.0%) | last=HumanEval/19 199.9 tok/s
+[q38fn_strata_real_dflash2_128k_c08_off] 40/164 passed=38 (95.0%) | last=HumanEval/39 193.4 tok/s
+[q38fn_strata_real_dflash2_128k_c08_off] 60/164 passed=57 (95.0%) | last=HumanEval/59 184.9 tok/s
+[q38fn_strata_real_dflash2_128k_c08_off] 80/164 passed=77 (96.2%) | last=HumanEval/79 192.9 tok/s
+[q38fn_strata_real_dflash2_128k_c08_off] 100/164 passed=96 (96.0%) | last=HumanEval/99 177.3 tok/s
+[q38fn_strata_real_dflash2_128k_c08_off] 120/164 passed=115 (95.8%) | last=HumanEval/119 179.9 tok/s
+[q38fn_strata_real_dflash2_128k_c08_off] 140/164 passed=135 (96.4%) | last=HumanEval/139 175.3 tok/s
+[q38fn_strata_real_dflash2_128k_c08_off] 160/164 passed=153 (95.6%) | last=HumanEval/159 176.7 tok/s
+[q38fn_strata_real_dflash2_128k_c08_off] 164/164 passed=157 (95.7%) | last=HumanEval/163 183.4 tok/s
+HUMANEVAL q38fn_strata_real_dflash2_128k_c08_off: passed=157/164 (95.7%) | total_tok=37899 | wall=269.7s | mean_decode_tps=188.5 | agg_wall_tps=140.5 | avg_ttft=361.4ms

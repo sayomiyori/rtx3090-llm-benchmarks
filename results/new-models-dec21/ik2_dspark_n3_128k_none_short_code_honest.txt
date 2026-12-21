@@ -1,0 +1,8 @@
+ik2_none_en r1: gtps=105.0 wall=5.77s comp=600 rlen=2088 draft=350/747
+ik2_none_en r2: gtps=104.8 wall=5.80s comp=600 rlen=2088 draft=350/747
+ik2_none_en r3: gtps=104.7 wall=5.77s comp=600 rlen=2088 draft=350/747
+HONEST_AVG ik2_none_en: 104.8 tok/s (min 104.7 / max 105.0)
+ik2_none_ru r1: gtps=97.4 wall=6.22s comp=600 rlen=2155 draft=331/804
+ik2_none_ru r2: gtps=97.5 wall=6.23s comp=600 rlen=2155 draft=331/804
+ik2_none_ru r3: gtps=97.5 wall=6.19s comp=600 rlen=2155 draft=331/804
+HONEST_AVG ik2_none_ru: 97.5 tok/s (min 97.4 / max 97.5)

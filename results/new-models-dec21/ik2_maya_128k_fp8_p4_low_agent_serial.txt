@@ -1,0 +1,13 @@
+{
+ "label": "ik2_maya_128k_fp8_p4_low",
+ "parallel": 1,
+ "tasks": 9,
+ "passed": 8,
+ "success_rate": 0.889,
+ "wall_s": 142.2,
+ "total_completion_tokens": 13640,
+ "aggregate_tokens_per_s": 95.9,
+ "mean_e2e_s": 15.8,
+ "mean_repairs": 0.0,
+ "tool_calls": 51
+}

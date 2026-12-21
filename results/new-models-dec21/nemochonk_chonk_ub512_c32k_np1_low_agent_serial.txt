@@ -1,0 +1,13 @@
+{
+ "label": "nemochonk_chonk_ub512_c32k_np1_low",
+ "parallel": 1,
+ "tasks": 9,
+ "passed": 9,
+ "success_rate": 1.0,
+ "wall_s": 175.6,
+ "total_completion_tokens": 13491,
+ "aggregate_tokens_per_s": 76.8,
+ "mean_e2e_s": 19.5,
+ "mean_repairs": 0.22,
+ "tool_calls": 61
+}

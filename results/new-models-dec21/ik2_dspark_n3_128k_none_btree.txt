@@ -1,0 +1,1 @@
+ik2_dspark_n3_128k_none: prompt=196 out=15039 | ttft=48.23с | декод 218.7 tok/s | компилируется=True | классов 10

@@ -1,0 +1,13 @@
+{
+ "label": "gemma4_c128k_mtp_n8_off",
+ "parallel": 1,
+ "tasks": 9,
+ "passed": 9,
+ "success_rate": 1.0,
+ "wall_s": 68.7,
+ "total_completion_tokens": 12580,
+ "aggregate_tokens_per_s": 183.2,
+ "mean_e2e_s": 7.6,
+ "mean_repairs": 0.44,
+ "tool_calls": 57
+}

@@ -1,0 +1,39 @@
+endpoint http://127.0.0.1:8092  model qwen3.8-flash-next-ud-iq4xs
+warmups 3  measured 5
+
+club temp=0.6  narrative  out=  994.4 wall_tps=  123.8 decode_tps=  124.6 fastest_wall=  7.88s
+club temp=0.6  code       out=  668.6 wall_tps=  169.2 decode_tps=  171.1 fastest_wall=  2.20s
+lab greedy T=0 narrative  out= 1000.0 wall_tps=  125.5 decode_tps=  126.3 fastest_wall=  7.90s
+lab greedy T=0 code       out=  767.2 wall_tps=  170.9 decode_tps=  172.5 fastest_wall=  3.98s
+
+json:
+[
+  {
+    "sampler": "club temp=0.6",
+    "prompt": "narrative",
+    "completion_tokens": 994.4,
+    "wall_tps": 123.8,
+    "decode_tps": 124.59
+  },
+  {
+    "sampler": "club temp=0.6",
+    "prompt": "code",
+    "completion_tokens": 668.6,
+    "wall_tps": 169.17,
+    "decode_tps": 171.07
+  },
+  {
+    "sampler": "lab greedy T=0",
+    "prompt": "narrative",
+    "completion_tokens": 1000.0,
+    "wall_tps": 125.52,
+    "decode_tps": 126.28
+  },
+  {
+    "sampler": "lab greedy T=0",
+    "prompt": "code",
+    "completion_tokens": 767.2,
+    "wall_tps": 170.86,
+    "decode_tps": 172.54
+  }
+]

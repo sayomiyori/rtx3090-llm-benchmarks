@@ -1,0 +1,10 @@
+[ik2_dspark_n3_128k_none] 20/164 passed=20 (100.0%)
+[ik2_dspark_n3_128k_none] 40/164 passed=40 (100.0%)
+[ik2_dspark_n3_128k_none] 60/164 passed=60 (100.0%)
+[ik2_dspark_n3_128k_none] 80/164 passed=80 (100.0%)
+[ik2_dspark_n3_128k_none] 100/164 passed=97 (97.0%)
+[ik2_dspark_n3_128k_none] 120/164 passed=117 (97.5%)
+[ik2_dspark_n3_128k_none] 140/164 passed=137 (97.9%)
+[ik2_dspark_n3_128k_none] 160/164 passed=157 (98.1%)
+[ik2_dspark_n3_128k_none] 164/164 passed=159 (97.0%)
+HUMANEVAL ik2_dspark_n3_128k_none: passed=159/164 (97.0%) | total_tok=223864 | wall=921.8s | mean_decode_tps=261.6 | agg_wall_tps=242.9 | avg_ttft=24869.8ms

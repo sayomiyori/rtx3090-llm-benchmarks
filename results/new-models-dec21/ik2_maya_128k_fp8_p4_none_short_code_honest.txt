@@ -1,0 +1,8 @@
+ik2_maya_128k_fp8_p4_none_en r1: tps=116.4 (gtps=116.4 stream=116.6 wall_tps=113.6) ttft=137ms wall=5.28s comp=600 rlen=0 clen=1826 draft=0/0
+ik2_maya_128k_fp8_p4_none_en r2: tps=116.4 (gtps=116.4 stream=116.6 wall_tps=113.6) ttft=137ms wall=5.28s comp=600 rlen=0 clen=1826 draft=0/0
+ik2_maya_128k_fp8_p4_none_en r3: tps=116.4 (gtps=116.4 stream=116.6 wall_tps=113.6) ttft=137ms wall=5.28s comp=600 rlen=0 clen=1826 draft=0/0
+HONEST_AVG ik2_maya_128k_fp8_p4_none_en: 116.4 tok/s (min 116.4 / max 116.4)
+ik2_maya_128k_fp8_p4_none_ru r1: tps=116.4 (gtps=116.4 stream=116.5 wall_tps=112.7) ttft=172ms wall=5.32s comp=600 rlen=0 clen=1835 draft=0/0
+ik2_maya_128k_fp8_p4_none_ru r2: tps=116.4 (gtps=116.4 stream=116.5 wall_tps=112.8) ttft=171ms wall=5.32s comp=600 rlen=0 clen=1835 draft=0/0
+ik2_maya_128k_fp8_p4_none_ru r3: tps=116.4 (gtps=116.4 stream=116.5 wall_tps=112.8) ttft=171ms wall=5.32s comp=600 rlen=0 clen=1835 draft=0/0
+HONEST_AVG ik2_maya_128k_fp8_p4_none_ru: 116.4 tok/s (min 116.4 / max 116.4)

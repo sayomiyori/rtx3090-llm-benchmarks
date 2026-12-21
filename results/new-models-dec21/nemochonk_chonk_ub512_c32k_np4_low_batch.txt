@@ -1,0 +1,4 @@
+модель: <WEIGHTS>/nemochonk/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf
+nemochonk_chonk_ub512_c32k_np4_low [1]: 400 ток. за 5.16с | агрегат 77.5 tok/s | по стриму [77.5] | ttft [None] | ошибок 0
+nemochonk_chonk_ub512_c32k_np4_low [4]: 1600 ток. за 12.75с | агрегат 125.5 tok/s | по стриму [31.4, 31.6, 31.7, 36.9] | ttft [None, None, None, None] | ошибок 0
+nemochonk_chonk_ub512_c32k_np4_low [8]: 3200 ток. за 23.72с | агрегат 134.9 tok/s | по стриму [34.8, 42.7, 33.9, 17.0, 18.6, 33.5, 17.7, 16.9] | ttft [None, None, None, None, None, None, None, None] | ошибок 0

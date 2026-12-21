@@ -1,0 +1,89 @@
+{
+ "label": "gemma4_c128k_mtp_n8_off",
+ "model": "gemma-4-26b-a4b",
+ "base": "http://127.0.0.1:8092",
+ "results": [
+  {
+   "id": "smoke",
+   "title": "Отклик",
+   "ok": true,
+   "detail": "",
+   "answer": "Да.",
+   "tokens": 3,
+   "ttft_ms": 108.5,
+   "wall_s": 0.13,
+   "gen_tps": 122.96
+  },
+  {
+   "id": "ru",
+   "title": "Русский список",
+   "ok": true,
+   "detail": "",
+   "answer": "Париж\nБерлин\nРим",
+   "tokens": 11,
+   "ttft_ms": 38.3,
+   "wall_s": 0.13,
+   "gen_tps": 125.23
+  },
+  {
+   "id": "math",
+   "title": "Арифметика",
+   "ok": true,
+   "detail": "",
+   "answer": "391",
+   "tokens": 4,
+   "ttft_ms": 39.3,
+   "wall_s": 0.06,
+   "gen_tps": 161.95
+  },
+  {
+   "id": "json",
+   "title": "Строгий JSON",
+   "ok": false,
+   "detail": "не JSON",
+   "answer": "```json\n{\n  \"city\": \"Москва\",\n  \"population_million\": 13.1\n}\n```",
+   "tokens": 29,
+   "ttft_ms": 50.3,
+   "wall_s": 0.15,
+   "gen_tps": 299.97
+  },
+  {
+   "id": "code",
+   "title": "Код",
+   "ok": true,
+   "detail": "",
+   "answer": "```python\ndef fib(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    \n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n```",
+   "tokens": 79,
+   "ttft_ms": 53.7,
+   "wall_s": 0.29,
+   "gen_tps": 335.71
+  },
+  {
+   "id": "tool",
+   "title": "Tool-call",
+   "ok": false,
+   "detail": "не JSON",
+   "answer": "```json\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Казань\"}}\n```",
+   "tokens": 25,
+   "ttft_ms": 50.4,
+   "wall_s": 0.12,
+   "gen_tps": 337.84
+  },
+  {
+   "id": "catalog",
+   "title": "Неизвестный остаток",
+   "ok": false,
+   "detail": "ответ: В вашем сообщении нет самого каталога. Пожалуйста, предоставьте данные, чтобы я ",
+   "answer": "В вашем сообщении нет самого каталога. Пожалуйста, предоставьте данные, чтобы я мог ответить на вопрос.",
+   "tokens": 24,
+   "ttft_ms": 56.9,
+   "wall_s": 0.21,
+   "gen_tps": 152.17
+  }
+ ],
+ "summary": {
+  "passed": 4,
+  "total": 7,
+  "wall_s": 1.1
+ }
+}

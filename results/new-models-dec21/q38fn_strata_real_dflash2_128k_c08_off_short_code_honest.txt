@@ -1,0 +1,8 @@
+q38fn_strata_real_dflash2_128k_c08_off_en r1: tps=170.2 (gtps=170.2 stream=170.7 wall_tps=167.9) ttft=58ms wall=3.57s comp=600 rlen=0 clen=2595 draft=431/494
+q38fn_strata_real_dflash2_128k_c08_off_en r2: tps=167.1 (gtps=167.1 stream=167.9 wall_tps=164.9) ttft=64ms wall=3.64s comp=600 rlen=0 clen=2595 draft=431/492
+q38fn_strata_real_dflash2_128k_c08_off_en r3: tps=167.2 (gtps=167.2 stream=167.9 wall_tps=164.8) ttft=68ms wall=3.64s comp=600 rlen=0 clen=2595 draft=429/484
+HONEST_AVG q38fn_strata_real_dflash2_128k_c08_off_en: 168.2 tok/s (min 167.1 / max 170.2)
+q38fn_strata_real_dflash2_128k_c08_off_ru r1: tps=181.7 (gtps=181.7 stream=182.9 wall_tps=178.1) ttft=89ms wall=3.37s comp=600 rlen=0 clen=2554 draft=448/484
+q38fn_strata_real_dflash2_128k_c08_off_ru r2: tps=177.4 (gtps=177.4 stream=178.2 wall_tps=175.1) ttft=61ms wall=3.43s comp=600 rlen=0 clen=2520 draft=445/478
+q38fn_strata_real_dflash2_128k_c08_off_ru r3: tps=176.7 (gtps=176.7 stream=177.5 wall_tps=173.9) ttft=70ms wall=3.45s comp=600 rlen=0 clen=2520 draft=447/486
+HONEST_AVG q38fn_strata_real_dflash2_128k_c08_off_ru: 178.6 tok/s (min 176.7 / max 181.7)

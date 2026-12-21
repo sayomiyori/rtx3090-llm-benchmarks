@@ -1,0 +1,13 @@
+{
+ "label": "q38fn_strata_real_dflash2_128k_c08_off",
+ "parallel": 1,
+ "tasks": 9,
+ "passed": 9,
+ "success_rate": 1.0,
+ "wall_s": 65.1,
+ "total_completion_tokens": 6316,
+ "aggregate_tokens_per_s": 97.0,
+ "mean_e2e_s": 7.2,
+ "mean_repairs": 0.33,
+ "tool_calls": 61
+}

@@ -1,0 +1,8 @@
+nemochonk_chonk_ub512_c32k_np4_en r1: gtps=97.0 wall=6.25s comp=600 draft=305/588
+nemochonk_chonk_ub512_c32k_np4_en r2: gtps=96.1 wall=6.31s comp=600 draft=305/588
+nemochonk_chonk_ub512_c32k_np4_en r3: gtps=96.1 wall=6.32s comp=600 draft=305/588
+HONEST_AVG nemochonk_chonk_ub512_c32k_np4_en: 96.4 tok/s (min 96.1 / max 97.0)
+nemochonk_chonk_ub512_c32k_np4_ru r1: gtps=104.7 wall=5.78s comp=600 draft=325/547
+nemochonk_chonk_ub512_c32k_np4_ru r2: gtps=102.8 wall=5.92s comp=600 draft=325/547
+nemochonk_chonk_ub512_c32k_np4_ru r3: gtps=102.8 wall=5.92s comp=600 draft=325/547
+HONEST_AVG nemochonk_chonk_ub512_c32k_np4_ru: 103.4 tok/s (min 102.8 / max 104.7)

@@ -1,0 +1,8 @@
+ik2_maya_dspark_128k_fp8_low_en r1: tps=301.7 (gtps=301.7 stream=303.7 wall_tps=282.6) ttft=147ms wall=2.12s comp=600 rlen=147 clen=1627 draft=487/549
+ik2_maya_dspark_128k_fp8_low_en r2: tps=300.6 (gtps=300.6 stream=302.4 wall_tps=281.9) ttft=145ms wall=2.13s comp=600 rlen=147 clen=1627 draft=483/535
+ik2_maya_dspark_128k_fp8_low_en r3: tps=303.6 (gtps=303.6 stream=305.6 wall_tps=284.6) ttft=145ms wall=2.11s comp=600 rlen=147 clen=1627 draft=486/538
+HONEST_AVG ik2_maya_dspark_128k_fp8_low_en: 302.0 tok/s (min 300.6 / max 303.6)
+ik2_maya_dspark_128k_fp8_low_ru r1: tps=210.5 (gtps=210.5 stream=211.2 wall_tps=199.0) ttft=175ms wall=3.02s comp=600 rlen=1031 clen=916 draft=405/587
+ik2_maya_dspark_128k_fp8_low_ru r2: tps=210.6 (gtps=210.6 stream=211.6 wall_tps=199.0) ttft=179ms wall=3.01s comp=600 rlen=1031 clen=916 draft=404/575
+ik2_maya_dspark_128k_fp8_low_ru r3: tps=211.0 (gtps=211.0 stream=211.7 wall_tps=199.3) ttft=175ms wall=3.01s comp=600 rlen=1031 clen=916 draft=402/562
+HONEST_AVG ik2_maya_dspark_128k_fp8_low_ru: 210.7 tok/s (min 210.5 / max 211.0)

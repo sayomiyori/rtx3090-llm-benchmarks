@@ -1,0 +1,10 @@
+[ik2_maya_dspark_128k_fp8_none] 20/164 passed=19 (95.0%) | last=HumanEval/19 322.3 tok/s
+[ik2_maya_dspark_128k_fp8_none] 40/164 passed=37 (92.5%) | last=HumanEval/39 296.6 tok/s
+[ik2_maya_dspark_128k_fp8_none] 60/164 passed=55 (91.7%) | last=HumanEval/59 291.1 tok/s
+[ik2_maya_dspark_128k_fp8_none] 80/164 passed=75 (93.8%) | last=HumanEval/79 292.3 tok/s
+[ik2_maya_dspark_128k_fp8_none] 100/164 passed=91 (91.0%) | last=HumanEval/99 297.5 tok/s
+[ik2_maya_dspark_128k_fp8_none] 120/164 passed=109 (90.8%) | last=HumanEval/119 288.9 tok/s
+[ik2_maya_dspark_128k_fp8_none] 140/164 passed=126 (90.0%) | last=HumanEval/139 312.9 tok/s
+[ik2_maya_dspark_128k_fp8_none] 160/164 passed=144 (90.0%) | last=HumanEval/159 221.0 tok/s
+[ik2_maya_dspark_128k_fp8_none] 164/164 passed=147 (89.6%) | last=HumanEval/163 338.2 tok/s
+HUMANEVAL ik2_maya_dspark_128k_fp8_none: passed=147/164 (89.6%) | total_tok=25463 | wall=145.9s | mean_decode_tps=301.2 | agg_wall_tps=174.6 | avg_ttft=341.9ms

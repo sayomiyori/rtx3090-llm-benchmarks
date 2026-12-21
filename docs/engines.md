@@ -11,15 +11,18 @@ Six inference engines were built and benchmarked on `sm_86` (RTX 3090).
 | **`llamAmpere`** | `v0.9.0.5` / **`v0.9.1.2`** (`cuda12`) | Qwen4 (`sjkvarn4`), Glimmer 1.5 | Qwen4: `375.5` (`384.4` warm), `360.8` B-tree; Glimmer: **`367.0 @8`**, **`1,343` prefill @91K** |
 | **`qwen4_fast`** | `v0.4.1` (`qwen4_fast_iq`) | Qwen4-35B-A3B (1×3090) | Pack GGUF via `tools/pack_gguf_iq.py`; `--track ud_iq4_xs --mode hybrid --max-seq 262144 --kv int8` (`666.5` HE `off` wall, `510.7` `club` code) |
 | **`glimmer-turbo`** | patched `llama.cpp` (`e922afc6e`) | Muse Glimmer 1.5 30B (1×3090) | Build on CUDA 12.8 (`sm_86`) + `nvml.h`; requires **BF16 drafter** (`SPEC_TREE_N=32 SPEC_TREE_GROW=0.01,0.5,0.8` `-np 1` → **`404.9` solo, `92.1` @91K**, `-np 8 -kvu` → **`207 / 365.7 / 375.4`**) |
-| **`chonk.cpp`** | `v1.2.2` (`sm_86` CUDA 12.8 prebuilt) | NemoChonk-Nano-95B-A7B (1×3090 + RAM) | `scripts/run_chonk.sh -m ...Q8_0-MXFP4.gguf -md mtp-...gguf --vram-tier 24GB` (`--moe-cache-fit`, `MTP-2`, **95.6–102.8 tok/s**, **1.77×** vs `b13559` `54.0`, **`7/7` panel**) |
+| **`chonk.cpp`** | `v1.2.2` (`sm_86` CUDA 12.8 prebuilt) | NemoChonk-Nano-95B-A7B (1×3090 + RAM) | `scripts/run_chonk.sh -m ...Q8_0-MXFP4.gguf -md mtp-...gguf --vram-tier 24GB` (`-ub 4096`: `95.6/102.8`, **`1,607` prefill**, **`7/7` panel**; `-ub 512`: **`99.4/107.6`** 16K, **`134.9 @8`** w/ `-c 32768 -np 4`, prefill drops to `455`) |
+| **`Project Maya (maya-ik2)`** | `v0.1.27` (`sm_86` CUDA 12.8) | Inkling 2 Mini (1×3090) | Omit `--parallel` + pinned 384M `dspark` (`2ec78510…`) + `IK2_DRAFT_VOCAB` + `IK2_WARM` (`IK2_KV=fp8`): **`302.0 EN / 210.7 RU`** (**2.07×** vs `b13559`), **`452.7` btree**, **`2,140 / 115.8`** @107.7K; `--parallel 4` disables DSpark (`116.7`, `179.9 @8`) |
+| **`Strata`** | `feat/looped-qwen4exp` (`0.1.70`, `sm_86` CUDA 12.8) | Qwen3.8-Flash-Next `UD-IQ4_XS` (1×3090 + RAM) | Lightweight `iq_pack.py --compat-bf16` (1.4 GiB, zero 88G copy) + `--ple-io ram --kv int8` + **`DFlash2` `q4_0-selq4`** (`339.7M`, `conf=0.80`): **`168.2 EN / 178.6 RU`** (**2.30×** vs `b13559`), **`3,652 / 109.1`** @104K (**10.4×** prefill!), **`9/9` agent `65.1s`**, `157/164` HE (`269.7s`) |
 | **`Strata`** | `ead3842` | Qwen4 `IQ3_XXS` | `403.1` B-tree, `487K` needle; superseded by `seppia` / `QEngine` / `qwen4_fast` |
 | **`vLLM`** | `0.34.0` (`W4A16-FP8PLE`) | Qwen4 PP2/TP2 | `1,697.4` @24 (8K); KV caps at 487K (no 1M) |
 
-## Additional Dec 21 Model Notes (`llama.cpp b13559`)
+## Additional Dec 21 Model Notes
 
-- **Inkling 2 Mini (`UD-Q4_K_XL`):** Use `--spec-type draft-dspark -md dspark-Inkling-2-Mini-Q8_0.gguf -ngld 99 --spec-draft-n-max 3` (**146.0 EN / 117.0 RU** honest decode, **162/164 = 98.8 % HE**). `n_max=4` falls off a cliff to `87.5 tok/s` (`32.9 %` accept); `--spec-draft-p-min 0.5` disables drafting (`0/0`). Use `reasoning_effort: "low"|"none"` (`"off"` returns HTTP 500).
+- **Gemma 4 26B-A4B-it (`UD-Q4_K_XL`, `llama.cpp b13559`):** Fits `128K q8_0` (`-np 8 -kvu`, **`19.9 GiB`**) with external **`-md mtp-gemma-4-26B-A4B-it.gguf -ngld 99 --spec-draft-n-max 8`** (**284.9 EN / 298.0 RU**, **`282.5 / 643.1 / 791.2`** batch, **`162/164 = 98.8 %` HE in `82.8 s`**!). Use `chat_template_kwargs: {"enable_thinking": false}` for true `rlen=0`.
+- **Inkling 2 Mini (`UD-Q4_K_XL`):** Best speed on **`maya-ik2`** (**302.0 EN / 210.7 RU**, `452.7` btree, requires pinned 384M `dspark` SHA `2ec78510…` & `IK2_DRAFT_VOCAB`); best HE accuracy on **`b13559` `q8_0`** (`--spec-type draft-dspark -ngld 99 --spec-draft-n-max 3`, **`162/164 = 98.8 %`**, `low`). On `b13559`, `n_max=4` falls to `87.5 tok/s` and `reasoning_effort: "none"` triggers verbose thinking (`1.93×` tokens).
 - **Qwen3.8-27B (`UD-Q5_K_M`):** Fits `64K q8_0` (`-np 8 -kvu`, `22.8 GiB`) with embedded **`--spec-type draft-mtp`** (**91.1 % accept**, **103.0 tok/s**, **160/164 = 97.6 % HE** at `289.0` wall). `128K` OOMs on 24 GiB.
-- **Qwen3.8-Flash-Next (`UD-IQ4_XS`):** Pin `per_layer_token_embd.weight=CPU`, set `--n-cpu-moe 35 --load-mode none` for `128K q8_0` (`77.7 tok/s`, **159/164 = 97.0 % HE**). Leave `-t` unset (forcing `-t 32` drops speed to `73.2 tok/s`).
+- **Qwen3.8-Flash-Next (`UD-IQ4_XS`):** Best engine is **`Strata feat/looped-qwen4exp + DFlash2`** (`168.2/178.6`, **`3,652`** prefill @104K, `157/164` HE in `269.7 s`). Fallback `llama.cpp b13559`: pin `per_layer_token_embd.weight=CPU`, `--n-cpu-moe 35 --load-mode none` (`128K q8_0`, `77.7 tok/s`, **159/164 HE** in `1,432 s`). Leave `-t` unset.
 
 ## Build Notes
 

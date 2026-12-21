@@ -1,0 +1,10 @@
+[ik2_maya_128k_fp8_p4_none] 20/164 passed=19 (95.0%)
+[ik2_maya_128k_fp8_p4_none] 40/164 passed=38 (95.0%)
+[ik2_maya_128k_fp8_p4_none] 60/164 passed=55 (91.7%)
+[ik2_maya_128k_fp8_p4_none] 80/164 passed=75 (93.8%)
+[ik2_maya_128k_fp8_p4_none] 100/164 passed=91 (91.0%)
+[ik2_maya_128k_fp8_p4_none] 120/164 passed=109 (90.8%)
+[ik2_maya_128k_fp8_p4_none] 140/164 passed=125 (89.3%)
+[ik2_maya_128k_fp8_p4_none] 160/164 passed=144 (90.0%)
+[ik2_maya_128k_fp8_p4_none] 164/164 passed=147 (89.6%)
+HUMANEVAL ik2_maya_128k_fp8_p4_none: passed=147/164 (89.6%) | total_tok=25463 | wall=187.5s | mean_decode_tps=38.3 | agg_wall_tps=135.8 | avg_ttft=398.9ms

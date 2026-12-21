@@ -1,0 +1,8 @@
+gemma4_c128k_mtp_n3_en r1: gtps=258.6 wall=2.36s comp=600 rlen=0 draft=438/482
+gemma4_c128k_mtp_n3_en r2: gtps=258.1 wall=2.39s comp=600 rlen=0 draft=438/482
+gemma4_c128k_mtp_n3_en r3: gtps=259.2 wall=2.34s comp=600 rlen=0 draft=438/482
+HONEST_AVG gemma4_c128k_mtp_n3_en: 258.6 tok/s (min 258.1 / max 259.2)
+gemma4_c128k_mtp_n3_ru r1: gtps=261.6 wall=2.34s comp=600 rlen=0 draft=440/475
+gemma4_c128k_mtp_n3_ru r2: gtps=261.2 wall=2.37s comp=600 rlen=0 draft=440/475
+gemma4_c128k_mtp_n3_ru r3: gtps=260.8 wall=2.32s comp=600 rlen=0 draft=440/475
+HONEST_AVG gemma4_c128k_mtp_n3_ru: 261.2 tok/s (min 260.8 / max 261.6)

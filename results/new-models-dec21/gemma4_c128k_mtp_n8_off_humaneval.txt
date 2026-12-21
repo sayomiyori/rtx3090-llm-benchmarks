@@ -1,0 +1,10 @@
+[gemma4_c128k_mtp_n8_off] 20/164 passed=20 (100.0%)
+[gemma4_c128k_mtp_n8_off] 40/164 passed=40 (100.0%)
+[gemma4_c128k_mtp_n8_off] 60/164 passed=60 (100.0%)
+[gemma4_c128k_mtp_n8_off] 80/164 passed=80 (100.0%)
+[gemma4_c128k_mtp_n8_off] 100/164 passed=100 (100.0%)
+[gemma4_c128k_mtp_n8_off] 120/164 passed=119 (99.2%)
+[gemma4_c128k_mtp_n8_off] 140/164 passed=139 (99.3%)
+[gemma4_c128k_mtp_n8_off] 160/164 passed=158 (98.8%)
+[gemma4_c128k_mtp_n8_off] 164/164 passed=162 (98.8%)
+HUMANEVAL gemma4_c128k_mtp_n8_off: passed=162/164 (98.8%) | total_tok=48258 | wall=82.8s | mean_decode_tps=90.7 | agg_wall_tps=582.9 | avg_ttft=330.7ms

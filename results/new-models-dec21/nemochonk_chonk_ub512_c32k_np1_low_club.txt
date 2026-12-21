@@ -1,0 +1,39 @@
+endpoint http://127.0.0.1:8092  model <WEIGHTS>/nemochonk/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf
+warmups 3  measured 5
+
+club temp=0.6  narrative  out= 1000.0 wall_tps=   85.3 decode_tps=   85.7 fastest_wall= 11.72s
+club temp=0.6  code       out=  727.0 wall_tps=   92.2 decode_tps=   93.0 fastest_wall=  7.88s
+lab greedy T=0 narrative  out= 1000.0 wall_tps=   75.7 decode_tps=   76.1 fastest_wall= 13.21s
+lab greedy T=0 code       out=  671.0 wall_tps=   96.1 decode_tps=   96.9 fastest_wall=  6.98s
+
+json:
+[
+  {
+    "sampler": "club temp=0.6",
+    "prompt": "narrative",
+    "completion_tokens": 1000.0,
+    "wall_tps": 85.29,
+    "decode_tps": 85.73
+  },
+  {
+    "sampler": "club temp=0.6",
+    "prompt": "code",
+    "completion_tokens": 727.0,
+    "wall_tps": 92.21,
+    "decode_tps": 92.99
+  },
+  {
+    "sampler": "lab greedy T=0",
+    "prompt": "narrative",
+    "completion_tokens": 1000.0,
+    "wall_tps": 75.68,
+    "decode_tps": 76.11
+  },
+  {
+    "sampler": "lab greedy T=0",
+    "prompt": "code",
+    "completion_tokens": 671.0,
+    "wall_tps": 96.06,
+    "decode_tps": 96.94
+  }
+]

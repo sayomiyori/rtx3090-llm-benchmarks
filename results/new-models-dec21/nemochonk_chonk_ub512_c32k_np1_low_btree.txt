@@ -1,0 +1,1 @@
+nemochonk_chonk_ub512_c32k_np1_low: prompt=178 out=10461 | ttft=70.1с | декод 327.9 tok/s | компилируется=True | классов 10

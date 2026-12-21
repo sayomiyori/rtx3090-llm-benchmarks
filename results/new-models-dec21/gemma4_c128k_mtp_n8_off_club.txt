@@ -1,0 +1,39 @@
+endpoint http://127.0.0.1:8092  model gemma-4-26b-a4b
+warmups 3  measured 5
+
+club temp=0.6  narrative  out= 1000.0 wall_tps=  141.6 decode_tps=  142.1 fastest_wall=  6.82s
+club temp=0.6  code       out=  800.0 wall_tps=  210.9 decode_tps=  212.5 fastest_wall=  3.60s
+lab greedy T=0 narrative  out= 1000.0 wall_tps=  134.9 decode_tps=  135.3 fastest_wall=  7.41s
+lab greedy T=0 code       out=  800.0 wall_tps=  192.0 decode_tps=  193.0 fastest_wall=  4.17s
+
+json:
+[
+  {
+    "sampler": "club temp=0.6",
+    "prompt": "narrative",
+    "completion_tokens": 1000.0,
+    "wall_tps": 141.58,
+    "decode_tps": 142.14
+  },
+  {
+    "sampler": "club temp=0.6",
+    "prompt": "code",
+    "completion_tokens": 800.0,
+    "wall_tps": 210.88,
+    "decode_tps": 212.48
+  },
+  {
+    "sampler": "lab greedy T=0",
+    "prompt": "narrative",
+    "completion_tokens": 1000.0,
+    "wall_tps": 134.88,
+    "decode_tps": 135.3
+  },
+  {
+    "sampler": "lab greedy T=0",
+    "prompt": "code",
+    "completion_tokens": 800.0,
+    "wall_tps": 191.96,
+    "decode_tps": 193.03
+  }
+]

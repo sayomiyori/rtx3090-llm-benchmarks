@@ -1,0 +1,5 @@
+prompt=107667 tok  out=300 tok  prefill=50.3s (2140 tok/s)  decode=115.8 tok/s  wall=52.9s
+--- начало ответа ---
+# Резюме: 3x3090 AI Lab
+
+Документ — инженерный логбук и набор инструментов для локального сервера на 3× RTX 3090 (72 ГиБ, sm_86, без NVLink): Ubuntu 24.04, AMD EPYC 7543, Supermicro H12SSL-i, 503 ГиБ RAM. Описаны сборка, бенчмарки Qwen4-35B-A3B и Qwen3.8-27B, PCIe P2P/NCCL, менеджер каталога 1С и по

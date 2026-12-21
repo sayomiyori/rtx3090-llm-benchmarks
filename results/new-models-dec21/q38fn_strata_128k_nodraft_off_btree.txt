@@ -1,0 +1,1 @@
+q38fn_strata_128k_nodraft_off: prompt=173 out=10132 | ttft=0.38с | декод 113.4 tok/s | компилируется=True | классов 10

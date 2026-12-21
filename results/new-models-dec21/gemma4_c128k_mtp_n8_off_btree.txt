@@ -1,0 +1,1 @@
+gemma4_c128k_mtp_n8_off: prompt=184 out=6531 | ttft=0.21с | декод 255.6 tok/s | компилируется=True | классов 10
