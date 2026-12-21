@@ -1,0 +1,21 @@
+# Changelog
+
+All notable benchmark refreshes, engine additions, and repository changes are tracked here. Every headline metric links to sanitized raw probe output under `results/`.
+
+## 2026-12-21
+
+- **GitHub Actions CI (`verify.yml`):** Automated schema check (`benchmarks/results.json`), SVG mirror parity (`assets/` <-> `docs/assets/`), `social-preview.png` dimension check (`1200x640`), and regex leak scan on every push to `main` and pull request.
+- **Documentation:** Added `CONTRIBUTING.md` with reproducibility requirements for RTX 3090 (`sm_86`) benchmark PRs and CI status badges in `README.md` / `README.ru.md`.
+- **New Dec 2026 engines (`results/new-engines-dec21/`):**
+  - **`qwen4_fast v0.4.1`** (`UD-IQ4_XS` `.q4iq`, `hybrid`, `262K int8`, 1× RTX 3090 stock): new 1× Qwen4 `HumanEval off` wall record (**155/164 = 94.5 %, `666.5` agg wall / `981.8` mean decode** in `50.3 s`), `club` `wall_tps` **308.3/505.2** (T=0.6) & **299.5/510.7** (T=0), `batch 1/4/8` **564.9/563.8/564.2** (1-slot serialized, 0 errors), `btree` **466.8** (`compiles=True`), `realdepth @104,056` **5,096 / 280.8**, `agent_loop serial` `low` **9/9, 6.0 s/task**.
+  - **`glimmer-turbo`** (`dflash-BF16`, CUDA 12.8 `sm_86`, 1× RTX 3090 stock): new Glimmer 1.5 1× records across every probe — tree `N=32` (`-np 1`) **404.9 avg / 426.9 warm** `short_code` (**7.3×** vs `55.5` no-drafter), **301.9** `btree`, **90.8/171.2** & **97.7/154.1** `club`, **1,233 / 92.1** @90,909 (+39% vs `b13559`), **9/9, 6.8 s/task** agent; `df2` (`-np 8 -kvu`) **207.0 / 365.7 / 375.4** `batch 1/4/8`.
+- **Visuals & dataset:** Updated `benchmarks/results.json`, regenerated all 13 SVGs and `social-preview.png` (`1200x640`), updated `llms.txt`, `docs/index.html`, `docs/engines.md`, and `docs/negative-results.md` (items 20–22).
+
+## 2026-12-20
+
+- **Engine refresh (`results/engine-refresh-dec20/`):** Benchmarked `seppia v0.8.2` (`10,407` prefill @104K, `791.9 @8` `seal2` fix), `QEngine v2.5.0` (1× `B` **680.7 / 697.1 warm**, `1,198.2 @8`, `1,655.5 @32`; noted `TP2` `[1,2]` P2P host-staged fallback), `llama.cpp b13559` (Glimmer **381.5** solo, **372.0 @8**), and `llamAmpere v0.9.1.2` (Qwen4 **375.5** / **360.8** B-tree; Glimmer **367.0 @8**, **1,343** prefill @91K).
+- **Stage 32 sync:** Updated Qwen4 3× RTX 3090 fleet records to `QEngine 2.4.0` **`915.9` TP3 B P2P** and **`4,729.0 @48` stock** (`--replicas 3`).
+
+## 2026-12-19
+
+- **Initial launch:** Published `rtx3090-llm-benchmarks` flagship hub comparing **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)**, and **DeepSeek-V4.1-Flash-1214 (748B)** across 1×–3× RTX 3090 with 13 SVG charts, interactive GitHub Pages dashboard, `benchmarks/results.json`, and `llms.txt`.
