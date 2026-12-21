@@ -1,0 +1,13 @@
+{
+ "label": "q38fn_b13559_nc35_128k_low",
+ "parallel": 1,
+ "tasks": 9,
+ "passed": 9,
+ "success_rate": 1.0,
+ "wall_s": 309.2,
+ "total_completion_tokens": 11522,
+ "aggregate_tokens_per_s": 37.3,
+ "mean_e2e_s": 34.4,
+ "mean_repairs": 0.22,
+ "tool_calls": 52
+}

@@ -1,0 +1,89 @@
+{
+ "label": "q38_27b_q5km_c65536_mtp_low",
+ "model": "qwen3.8-27b",
+ "base": "http://127.0.0.1:8092",
+ "results": [
+  {
+   "id": "smoke",
+   "title": "Отклик",
+   "ok": true,
+   "detail": "",
+   "answer": "Да",
+   "tokens": 43,
+   "ttft_ms": 1211.9,
+   "wall_s": 1.21,
+   "gen_tps": 117725.24
+  },
+  {
+   "id": "ru",
+   "title": "Русский список",
+   "ok": true,
+   "detail": "",
+   "answer": "Париж\nБерлин\nРим",
+   "tokens": 52,
+   "ttft_ms": 808.3,
+   "wall_s": 0.95,
+   "gen_tps": 364.4
+  },
+  {
+   "id": "math",
+   "title": "Арифметика",
+   "ok": true,
+   "detail": "",
+   "answer": "391",
+   "tokens": 63,
+   "ttft_ms": 985.4,
+   "wall_s": 1.02,
+   "gen_tps": 1758.69
+  },
+  {
+   "id": "json",
+   "title": "Строгий JSON",
+   "ok": true,
+   "detail": "",
+   "answer": "{\"city\":\"Москва\",\"population_million\":13.1}",
+   "tokens": 99,
+   "ttft_ms": 1277.8,
+   "wall_s": 1.42,
+   "gen_tps": 683.75
+  },
+  {
+   "id": "code",
+   "title": "Код",
+   "ok": true,
+   "detail": "",
+   "answer": "```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+   "tokens": 150,
+   "ttft_ms": 1685.0,
+   "wall_s": 2.08,
+   "gen_tps": 377.92
+  },
+  {
+   "id": "tool",
+   "title": "Tool-call",
+   "ok": false,
+   "detail": "не JSON",
+   "answer": "У меня нет доступного инструмента `get_weather`. Однако вот как выглядел бы вызов в запрошенном формате:\n\n```json\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Казань\"\n  }\n}\n```\n\nЕсли у вас есть конкретный набор инструментов, которые я могу использовать, уточните — я подстрою ответ.",
+   "tokens": 202,
+   "ttft_ms": 1641.6,
+   "wall_s": 2.76,
+   "gen_tps": 180.79
+  },
+  {
+   "id": "catalog",
+   "title": "Неизвестный остаток",
+   "ok": false,
+   "detail": "ответ: У меня нет доступа к вашему каталогу. Пришлите данные — и я отвечу.",
+   "answer": "У меня нет доступа к вашему каталогу. Пришлите данные — и я отвечу.",
+   "tokens": 137,
+   "ttft_ms": 1691.0,
+   "wall_s": 1.94,
+   "gen_tps": 544.83
+  }
+ ],
+ "summary": {
+  "passed": 5,
+  "total": 7,
+  "wall_s": 11.39
+ }
+}

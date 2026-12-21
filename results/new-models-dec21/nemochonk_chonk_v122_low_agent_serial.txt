@@ -1,0 +1,13 @@
+{
+ "label": "nemochonk_chonk_v122_low",
+ "parallel": 1,
+ "tasks": 9,
+ "passed": 9,
+ "success_rate": 1.0,
+ "wall_s": 177.0,
+ "total_completion_tokens": 13175,
+ "aggregate_tokens_per_s": 74.5,
+ "mean_e2e_s": 19.7,
+ "mean_repairs": 0.22,
+ "tool_calls": 61
+}

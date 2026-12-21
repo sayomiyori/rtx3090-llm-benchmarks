@@ -1,0 +1,1 @@
+nemochonk_chonk_v122_low: prompt=178 out=10537 | ttft=71.55с | декод 318.8 tok/s | компилируется=True | классов 10

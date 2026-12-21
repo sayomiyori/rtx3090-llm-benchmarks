@@ -1,0 +1,13 @@
+{
+ "label": "ik2_dspark_n3_128k_low",
+ "parallel": 1,
+ "tasks": 9,
+ "passed": 9,
+ "success_rate": 1.0,
+ "wall_s": 139.1,
+ "total_completion_tokens": 15051,
+ "aggregate_tokens_per_s": 108.2,
+ "mean_e2e_s": 15.5,
+ "mean_repairs": 0.11,
+ "tool_calls": 57
+}

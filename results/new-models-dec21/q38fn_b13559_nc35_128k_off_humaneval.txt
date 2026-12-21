@@ -1,0 +1,10 @@
+[q38fn_b13559_nc35_128k_off] 20/164 passed=20 (100.0%)
+[q38fn_b13559_nc35_128k_off] 40/164 passed=39 (97.5%)
+[q38fn_b13559_nc35_128k_off] 60/164 passed=57 (95.0%)
+[q38fn_b13559_nc35_128k_off] 80/164 passed=77 (96.2%)
+[q38fn_b13559_nc35_128k_off] 100/164 passed=96 (96.0%)
+[q38fn_b13559_nc35_128k_off] 120/164 passed=116 (96.7%)
+[q38fn_b13559_nc35_128k_off] 140/164 passed=136 (97.1%)
+[q38fn_b13559_nc35_128k_off] 160/164 passed=156 (97.5%)
+[q38fn_b13559_nc35_128k_off] 164/164 passed=159 (97.0%)
+HUMANEVAL q38fn_b13559_nc35_128k_off: passed=159/164 (97.0%) | total_tok=86876 | wall=1432.0s | mean_decode_tps=59.2 | agg_wall_tps=60.7 | avg_ttft=23761.2ms

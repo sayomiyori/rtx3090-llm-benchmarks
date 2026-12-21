@@ -1,0 +1,13 @@
+{
+ "label": "q38_27b_q5km_c65536_mtp_low",
+ "parallel": 1,
+ "tasks": 9,
+ "passed": 9,
+ "success_rate": 1.0,
+ "wall_s": 166.3,
+ "total_completion_tokens": 12905,
+ "aggregate_tokens_per_s": 77.6,
+ "mean_e2e_s": 18.5,
+ "mean_repairs": 0.22,
+ "tool_calls": 60
+}

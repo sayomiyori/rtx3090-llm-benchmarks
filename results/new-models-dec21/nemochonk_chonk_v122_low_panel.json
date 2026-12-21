@@ -1,0 +1,89 @@
+{
+ "label": "nemochonk_chonk_v122_low",
+ "model": "<models>/nemochonk/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf",
+ "base": "http://127.0.0.1:8092",
+ "results": [
+  {
+   "id": "smoke",
+   "title": "Отклик",
+   "ok": true,
+   "detail": "",
+   "answer": "Да",
+   "tokens": 114,
+   "ttft_ms": 1625.4,
+   "wall_s": 1.65,
+   "gen_tps": 5619.48
+  },
+  {
+   "id": "ru",
+   "title": "Русский список",
+   "ok": true,
+   "detail": "",
+   "answer": "Париж\nБерлин\nРим",
+   "tokens": 70,
+   "ttft_ms": 1057.7,
+   "wall_s": 1.2,
+   "gen_tps": 502.27
+  },
+  {
+   "id": "math",
+   "title": "Арифметика",
+   "ok": true,
+   "detail": "",
+   "answer": "391",
+   "tokens": 29,
+   "ttft_ms": 613.2,
+   "wall_s": 0.61,
+   "gen_tps": 113997.02
+  },
+  {
+   "id": "json",
+   "title": "Строгий JSON",
+   "ok": true,
+   "detail": "",
+   "answer": "{\"city\":\"Москва\",\"population_million\":13.1}",
+   "tokens": 80,
+   "ttft_ms": 1167.6,
+   "wall_s": 1.3,
+   "gen_tps": 620.26
+  },
+  {
+   "id": "code",
+   "title": "Код",
+   "ok": true,
+   "detail": "",
+   "answer": "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+   "tokens": 166,
+   "ttft_ms": 1924.1,
+   "wall_s": 2.22,
+   "gen_tps": 566.41
+  },
+  {
+   "id": "tool",
+   "title": "Tool-call",
+   "ok": true,
+   "detail": "",
+   "answer": "{\"name\":\"get_weather\",\"arguments\":{\"city\":\"Казань\"}}",
+   "tokens": 155,
+   "ttft_ms": 1969.9,
+   "wall_s": 2.09,
+   "gen_tps": 1265.46
+  },
+  {
+   "id": "catalog",
+   "title": "Неизвестный остаток",
+   "ok": true,
+   "detail": "",
+   "answer": "Нет данных о складе «Восток».",
+   "tokens": 106,
+   "ttft_ms": 1384.8,
+   "wall_s": 1.46,
+   "gen_tps": 1349.01
+  }
+ ],
+ "summary": {
+  "passed": 7,
+  "total": 7,
+  "wall_s": 10.53
+ }
+}

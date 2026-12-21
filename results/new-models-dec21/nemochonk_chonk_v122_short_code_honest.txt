@@ -1,0 +1,8 @@
+nemochonk_chonk_en r1: gtps=96.3 wall=6.28s comp=600 draft=305/588
+nemochonk_chonk_en r2: gtps=95.2 wall=6.38s comp=600 draft=305/588
+nemochonk_chonk_en r3: gtps=95.3 wall=6.37s comp=600 draft=305/588
+HONEST_AVG nemochonk_chonk_en: 95.6 tok/s (min 95.2 / max 96.3)
+nemochonk_chonk_ru r1: gtps=104.3 wall=5.81s comp=600 draft=325/547
+nemochonk_chonk_ru r2: gtps=102.2 wall=5.95s comp=600 draft=325/547
+nemochonk_chonk_ru r3: gtps=102.0 wall=5.97s comp=600 draft=325/547
+HONEST_AVG nemochonk_chonk_ru: 102.8 tok/s (min 102.0 / max 104.3)

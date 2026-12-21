@@ -1,0 +1,10 @@
+[nemochonk_chonk_v122_low] 20/164 passed=20 (100.0%) | last=HumanEval/19 220.6 tok/s
+[nemochonk_chonk_v122_low] 40/164 passed=38 (95.0%) | last=HumanEval/39 633.2 tok/s
+[nemochonk_chonk_v122_low] 60/164 passed=56 (93.3%) | last=HumanEval/59 248.2 tok/s
+[nemochonk_chonk_v122_low] 80/164 passed=76 (95.0%) | last=HumanEval/79 951.5 tok/s
+[nemochonk_chonk_v122_low] 100/164 passed=96 (96.0%) | last=HumanEval/99 298.1 tok/s
+[nemochonk_chonk_v122_low] 120/164 passed=115 (95.8%) | last=HumanEval/119 217.5 tok/s
+[nemochonk_chonk_v122_low] 140/164 passed=135 (96.4%) | last=HumanEval/139 270.2 tok/s
+[nemochonk_chonk_v122_low] 160/164 passed=153 (95.6%) | last=HumanEval/159 127.2 tok/s
+[nemochonk_chonk_v122_low] 164/164 passed=156 (95.1%) | last=HumanEval/163 178.9 tok/s
+HUMANEVAL nemochonk_chonk_v122_low: passed=156/164 (95.1%) | total_tok=147153 | wall=1579.0s | mean_decode_tps=397.4 | agg_wall_tps=93.2 | avg_ttft=4727.3ms

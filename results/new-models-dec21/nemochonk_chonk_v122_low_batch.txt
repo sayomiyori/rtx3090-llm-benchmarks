@@ -1,0 +1,4 @@
+модель: <models>/nemochonk/NemoChonk-Nano-95B-A7B-Preview-Q8_0-MXFP4.gguf
+nemochonk_chonk_v122_low [1]: 400 ток. за 4.65с | агрегат 86.0 tok/s | по стриму [86.0] | ttft [None] | ошибок 0
+nemochonk_chonk_v122_low [4]: 1600 ток. за 16.61с | агрегат 96.3 tok/s | по стриму [96.3, 48.2, 32.1, 24.1] | ttft [None, None, None, None] | ошибок 0
+nemochonk_chonk_v122_low [8]: 3200 ток. за 33.22с | агрегат 96.3 tok/s | по стриму [96.2, 48.2, 32.1, 16.1, 19.3, 24.1, 12.0, 13.8] | ttft [None, None, None, None, None, None, None, None] | ошибок 0

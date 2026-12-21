@@ -1,0 +1,10 @@
+[q38_27b_q5km_c65536_mtp_off] 20/164 passed=20 (100.0%)
+[q38_27b_q5km_c65536_mtp_off] 40/164 passed=39 (97.5%)
+[q38_27b_q5km_c65536_mtp_off] 60/164 passed=57 (95.0%)
+[q38_27b_q5km_c65536_mtp_off] 80/164 passed=77 (96.2%)
+[q38_27b_q5km_c65536_mtp_off] 100/164 passed=97 (97.0%)
+[q38_27b_q5km_c65536_mtp_off] 120/164 passed=117 (97.5%)
+[q38_27b_q5km_c65536_mtp_off] 140/164 passed=137 (97.9%)
+[q38_27b_q5km_c65536_mtp_off] 160/164 passed=157 (98.1%)
+[q38_27b_q5km_c65536_mtp_off] 164/164 passed=160 (97.6%)
+HUMANEVAL q38_27b_q5km_c65536_mtp_off: passed=160/164 (97.6%) | total_tok=103532 | wall=358.2s | mean_decode_tps=284.2 | agg_wall_tps=289.0 | avg_ttft=12945.1ms

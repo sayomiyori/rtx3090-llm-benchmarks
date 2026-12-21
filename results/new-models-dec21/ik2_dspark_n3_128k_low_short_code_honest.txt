@@ -1,0 +1,4 @@
+ik2_dspark_n3_128k_low r1: gtps=117.2 wall=5.18s comp=600 draft=377/663
+ik2_dspark_n3_128k_low r2: gtps=116.9 wall=5.21s comp=600 draft=377/663
+ik2_dspark_n3_128k_low r3: gtps=116.8 wall=5.17s comp=600 draft=377/663
+HONEST_AVG ik2_dspark_n3_128k_low: 117.0 tok/s (min 116.8 / max 117.2)

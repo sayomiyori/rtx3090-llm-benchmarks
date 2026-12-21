@@ -87,10 +87,46 @@
         "he_low_wall_tps": 492.9
       },
       "efforts": [
-        { "effort": "off", "he_pass": 153, "he_total": 164, "tokens": 33022, "wall_s": 57.2, "wall_tps": 577.1, "decode_x": 577.1, "refusal": "0/10" },
-        { "effort": "low", "he_pass": 154, "he_total": 164, "tokens": 80366, "wall_s": 163.0, "wall_tps": 492.9, "decode_x": 492.9, "refusal": "0/10" },
-        { "effort": "high", "he_pass": 157, "he_total": 164, "tokens": 151359, "wall_s": 303.6, "wall_tps": 498.6, "decode_x": 498.6, "refusal": "0/10" },
-        { "effort": "xhigh", "he_pass": 160, "he_total": 164, "tokens": 110361, "wall_s": 221.6, "wall_tps": 498.0, "decode_x": 498.0, "refusal": "0/10" }
+        {
+          "effort": "off",
+          "he_pass": 153,
+          "he_total": 164,
+          "tokens": 33022,
+          "wall_s": 57.2,
+          "wall_tps": 577.1,
+          "decode_x": 577.1,
+          "refusal": "0/10"
+        },
+        {
+          "effort": "low",
+          "he_pass": 154,
+          "he_total": 164,
+          "tokens": 80366,
+          "wall_s": 163.0,
+          "wall_tps": 492.9,
+          "decode_x": 492.9,
+          "refusal": "0/10"
+        },
+        {
+          "effort": "high",
+          "he_pass": 157,
+          "he_total": 164,
+          "tokens": 151359,
+          "wall_s": 303.6,
+          "wall_tps": 498.6,
+          "decode_x": 498.6,
+          "refusal": "0/10"
+        },
+        {
+          "effort": "xhigh",
+          "he_pass": 160,
+          "he_total": 164,
+          "tokens": 110361,
+          "wall_s": 221.6,
+          "wall_tps": 498.0,
+          "decode_x": 498.0,
+          "refusal": "0/10"
+        }
       ],
       "max_context": "1M (974K–1,021K, seal2, 2/2)",
       "repo": "https://github.com/sayomiyori/qwen4-35b-a3b-lab"
@@ -131,10 +167,46 @@
         "he_conc1_wall_tps": 144.2
       },
       "efforts": [
-        { "effort": "low", "he_pass": 161, "he_total": 164, "tokens": 44042, "wall_s": 160.8, "wall_tps": 273.9, "decode_x": 144.2, "refusal": "1/10" },
-        { "effort": "medium", "he_pass": 160, "he_total": 164, "tokens": 145723, "wall_s": 539.3, "wall_tps": 270.2, "decode_x": 144.2, "refusal": "1/10" },
-        { "effort": "high", "he_pass": 159, "he_total": 164, "tokens": 312425, "wall_s": 1126.9, "wall_tps": 277.3, "decode_x": 144.2, "refusal": "0/10" },
-        { "effort": "xhigh", "he_pass": 159, "he_total": 164, "tokens": 365647, "wall_s": 1417.2, "wall_tps": 258.0, "decode_x": 144.2, "refusal": "1/10" }
+        {
+          "effort": "low",
+          "he_pass": 161,
+          "he_total": 164,
+          "tokens": 44042,
+          "wall_s": 160.8,
+          "wall_tps": 273.9,
+          "decode_x": 144.2,
+          "refusal": "1/10"
+        },
+        {
+          "effort": "medium",
+          "he_pass": 160,
+          "he_total": 164,
+          "tokens": 145723,
+          "wall_s": 539.3,
+          "wall_tps": 270.2,
+          "decode_x": 144.2,
+          "refusal": "1/10"
+        },
+        {
+          "effort": "high",
+          "he_pass": 159,
+          "he_total": 164,
+          "tokens": 312425,
+          "wall_s": 1126.9,
+          "wall_tps": 277.3,
+          "decode_x": 144.2,
+          "refusal": "0/10"
+        },
+        {
+          "effort": "xhigh",
+          "he_pass": 159,
+          "he_total": 164,
+          "tokens": 365647,
+          "wall_s": 1417.2,
+          "wall_tps": 258.0,
+          "decode_x": 144.2,
+          "refusal": "1/10"
+        }
       ],
       "max_context": "128K (q8_0 KV, -kvu)",
       "repo": "https://github.com/sayomiyori/glimmer15-lab"
@@ -179,9 +251,37 @@
         "he_low_wall_tps": 55.7
       },
       "efforts": [
-        { "effort": "low", "he_pass": 157, "he_total": 164, "tokens": 29130, "wall_s": 623.3, "wall_tps": 46.7, "decode_x": 56.8, "refusal": "0/10" },
-        { "effort": "high", "he_pass": 158, "he_total": 164, "tokens": 82499, "wall_s": 1356.6, "wall_tps": 60.8, "decode_x": 60.8, "refusal": "0/10" },
-        { "effort": "max*", "he_pass": 20, "he_total": 20, "tokens": null, "wall_s": null, "wall_tps": null, "decode_x": null, "refusal": "1/10", "partial": true }
+        {
+          "effort": "low",
+          "he_pass": 157,
+          "he_total": 164,
+          "tokens": 29130,
+          "wall_s": 623.3,
+          "wall_tps": 46.7,
+          "decode_x": 56.8,
+          "refusal": "0/10"
+        },
+        {
+          "effort": "high",
+          "he_pass": 158,
+          "he_total": 164,
+          "tokens": 82499,
+          "wall_s": 1356.6,
+          "wall_tps": 60.8,
+          "decode_x": 60.8,
+          "refusal": "0/10"
+        },
+        {
+          "effort": "max*",
+          "he_pass": 20,
+          "he_total": 20,
+          "tokens": null,
+          "wall_s": null,
+          "wall_tps": null,
+          "decode_x": null,
+          "refusal": "1/10",
+          "partial": true
+        }
       ],
       "max_context": "128K (Maya kv-streaming)",
       "repo": "https://github.com/sayomiyori/3x3090-moe-flash-lab"
@@ -224,57 +324,637 @@
         "he_low_wall_tps": 92.2
       },
       "efforts": [
-        { "effort": "off", "he_pass": 162, "he_total": 164, "tokens": 27071, "wall_s": 423.8, "wall_tps": 63.9, "decode_x": 97.0, "refusal": null },
-        { "effort": "low", "he_pass": 156, "he_total": 164, "tokens": 220071, "wall_s": 2387.6, "wall_tps": 92.2, "decode_x": 91.5, "refusal": "0/10" },
-        { "effort": "high*", "he_pass": 137, "he_total": 140, "tokens": null, "wall_s": null, "wall_tps": null, "decode_x": null, "refusal": "0/10", "partial": true }
+        {
+          "effort": "off",
+          "he_pass": 162,
+          "he_total": 164,
+          "tokens": 27071,
+          "wall_s": 423.8,
+          "wall_tps": 63.9,
+          "decode_x": 97.0,
+          "refusal": null
+        },
+        {
+          "effort": "low",
+          "he_pass": 156,
+          "he_total": 164,
+          "tokens": 220071,
+          "wall_s": 2387.6,
+          "wall_tps": 92.2,
+          "decode_x": 91.5,
+          "refusal": "0/10"
+        },
+        {
+          "effort": "high*",
+          "he_pass": 137,
+          "he_total": 140,
+          "tokens": null,
+          "wall_s": null,
+          "wall_tps": null,
+          "decode_x": null,
+          "refusal": "0/10",
+          "partial": true
+        }
       ],
       "max_context": "128K (needle 2/2 @120.4K)",
       "repo": "https://github.com/sayomiyori/3x3090-moe-flash-lab"
     }
   ],
   "matrix_rows": [
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "seppia main + DFlash2 (int8 262K)", "short_tps": 691.2, "batch1": null, "batch8": null, "prefill_100k": 7688, "decode_100k": null, "he_pct": 93.3, "he_label": "153/164 (off)", "panel": "5/7", "agent_s": 3.4, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "seppia + DFlash2 (seal2 128K, xhigh)", "short_tps": 575.8, "batch1": 469.2, "batch8": 487.8, "prefill_100k": 6851, "decode_100k": 411.7, "he_pct": 97.6, "he_label": "160/164 (xhigh)", "panel": "5/7", "agent_s": 3.4, "ctx": "1M" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "qwen4_fast v0.4.1 hybrid (int8 262K, off)", "short_tps": 633.5, "batch1": 564.9, "batch8": 564.2, "prefill_100k": 5096, "decode_100k": 280.8, "he_pct": 94.5, "he_label": "155/164 (off)", "panel": "—", "agent_s": 6.0, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "seppia v0.8.2 + DFlash2 (int8 262K)", "short_tps": 475.1, "batch1": 478.2, "batch8": null, "prefill_100k": 10407, "decode_100k": 288.1, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "seppia v0.8.2 + DFlash2 (seal2 512K)", "short_tps": 514.3, "batch1": 439.2, "batch8": 791.9, "prefill_100k": 9622, "decode_100k": 263.1, "he_pct": 92.1, "he_label": "151/164 (low)", "panel": "—", "agent_s": 5.4, "ctx": "512K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "QEngine 2.4.0 B (INT4, 262K stock)", "short_tps": 674.3, "batch1": null, "batch8": 1186.5, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "QEngine 2.5.0 B (INT4, 262K stock)", "short_tps": 680.7, "batch1": 612.1, "batch8": 1198.2, "prefill_100k": 8337, "decode_100k": 259.6, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "QEngine 2.5.0 A-KF (KF4, 262K stock)", "short_tps": 576.9, "batch1": 501.7, "batch8": 1036.7, "prefill_100k": 9315, "decode_100k": 270.6, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "llamAmpere v0.9.1.2 (sjkvarn4, 262K)", "short_tps": 375.5, "batch1": null, "batch8": null, "prefill_100k": 3319, "decode_100k": 208.2, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "QEngine 2.2.0 B (INT4, 262K)", "short_tps": 522.7, "batch1": null, "batch8": 1134.5, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 2, "config": "QEngine 2.4.0 B TP2 [0,1] BAR1 P2P", "short_tps": 833.2, "batch1": null, "batch8": 1840.1, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 2, "config": "QEngine 2.2.0 A-KF TP2 BAR1 P2P", "short_tps": 686.0, "batch1": null, "batch8": 1629.0, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 3, "config": "QEngine 2.4.0 B TP3 [0,1,2] BAR1 P2P", "short_tps": 915.9, "batch1": null, "batch8": 1743.2, "prefill_100k": null, "decode_100k": null, "he_pct": 90.9, "he_label": "149/164", "panel": "—", "agent_s": null, "ctx": "3.1M KV" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 3, "config": "QEngine 2.4.0 A-KF TP3 [0,1,2] BAR1 P2P", "short_tps": 769.6, "batch1": null, "batch8": 1908.8, "prefill_100k": null, "decode_100k": null, "he_pct": 92.1, "he_label": "151/164", "panel": "—", "agent_s": null, "ctx": "3.1M KV" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 3, "config": "QEngine 2.4.0 B --replicas 3 (@48 stock)", "short_tps": 677.2, "batch1": null, "batch8": 4729.0, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K/card" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 3, "config": "QEngine 2.2.0 A-KF TP3 BAR1 P2P", "short_tps": 734.6, "batch1": null, "batch8": 1889.7, "prefill_100k": null, "decode_100k": null, "he_pct": 93.3, "he_label": "153/164", "panel": "—", "agent_s": null, "ctx": "3.1M KV" },
-    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 3, "config": "QEngine 2.2.0 B --replicas 3 (@48)", "short_tps": null, "batch1": null, "batch8": 4037.5, "prefill_100k": null, "decode_100k": null, "he_pct": 92.1, "he_label": "151/164 (TP3)", "panel": "—", "agent_s": null, "ctx": "262K/card" },
-    { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "glimmer-turbo IQ4_XS + dflash-BF16 tree", "short_tps": 404.9, "batch1": 207.0, "batch8": 375.4, "prefill_100k": 1233, "decode_100k": 92.1, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": 6.8, "ctx": "128K" },
-    { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "llama.cpp b13559 IQ4_XS + dflash2 n=16", "short_tps": 381.5, "batch1": 159.9, "batch8": 372.0, "prefill_100k": 1268, "decode_100k": 66.3, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" },
-    { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "llamAmpere v0.9.1.2 IQ4_XS + df2 n=16", "short_tps": 311.1, "batch1": 151.8, "batch8": 367.0, "prefill_100k": 1343, "decode_100k": 49.9, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" },
-    { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "llama.cpp b13413 IQ4_XS + dflash2 n=16", "short_tps": 363.1, "batch1": 157.3, "batch8": 323.2, "prefill_100k": 1267, "decode_100k": 70.3, "he_pct": 98.2, "he_label": "161/164 (low)", "panel": "7/7", "agent_s": 7.8, "ctx": "128K" },
-    { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "llama.cpp b13413 Q4_K_XL + dflash2 n=16", "short_tps": 317.9, "batch1": 155.7, "batch8": 327.3, "prefill_100k": 1271, "decode_100k": 71.3, "he_pct": 96.3, "he_label": "158/164 (1K*)", "panel": "7/7", "agent_s": 7.3, "ctx": "128K" },
-    { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "llama.cpp b13413 IQ4_XS (no drafter)", "short_tps": 55.5, "batch1": 44.8, "batch8": 253.5, "prefill_100k": 1288, "decode_100k": 30.7, "he_pct": 97.6, "he_label": "160/164 (Q4)", "panel": "7/7", "agent_s": 25.3, "ctx": "128K" },
-    { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 2, "config": "llama.cpp b13413 Q8_0 -sm layer + df2", "short_tps": 233.0, "batch1": null, "batch8": null, "prefill_100k": null, "decode_100k": null, "he_pct": 98.2, "he_label": "161/164 (1K*)", "panel": "—", "agent_s": null, "ctx": "128K" },
-    { "model": "GLM-5.3-Flash", "id": "glm-5.3-flash", "gpus": 1, "config": "Maya-M MTP", "short_tps": 23.4, "batch1": 23.2, "batch8": 27.3, "prefill_100k": null, "decode_100k": null, "he_pct": 96.3, "he_label": "158/164 (low)", "panel": "—", "agent_s": null, "ctx": "128K" },
-    { "model": "GLM-5.3-Flash", "id": "glm-5.3-flash", "gpus": 2, "config": "Maya-S24 MTP p32k", "short_tps": 69.3, "batch1": 56.5, "batch8": 70.8, "prefill_100k": 2088, "decode_100k": 60.1, "he_pct": 93.3, "he_label": "153/164 (low)", "panel": "—", "agent_s": null, "ctx": "128K" },
-    { "model": "GLM-5.3-Flash", "id": "glm-5.3-flash", "gpus": 2, "config": "Maya-M MTP p32k", "short_tps": 49.2, "batch1": 50.6, "batch8": 56.3, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" },
-    { "model": "GLM-5.3-Flash", "id": "glm-5.3-flash", "gpus": 3, "config": "Maya-M MTP p32k (PCIE_SHARE=0.25)", "short_tps": 64.6, "batch1": 56.8, "batch8": 95.5, "prefill_100k": 2378, "decode_100k": 64.5, "he_pct": 96.3, "he_label": "158/164 (high)", "panel": "3/7", "agent_s": 17.0, "ctx": "128K" },
-    { "model": "GLM-5.3-Flash", "id": "glm-5.3-flash", "gpus": 3, "config": "Maya-M DFlash2 p32k (PCIE_SHARE=0.25)", "short_tps": 61.6, "batch1": 62.6, "batch8": 92.5, "prefill_100k": 2447, "decode_100k": 51.2, "he_pct": 95.7, "he_label": "157/164 (low)", "panel": "3/7", "agent_s": 15.5, "ctx": "128K" },
-    { "model": "DeepSeek-V4.1-Flash-1214", "id": "deepseek-v4.1-flash-1214", "gpus": 1, "config": "Maya-XS tp1 + DSpark", "short_tps": 39.9, "batch1": 43.5, "batch8": 43.5, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" },
-    { "model": "DeepSeek-V4.1-Flash-1214", "id": "deepseek-v4.1-flash-1214", "gpus": 2, "config": "Maya-XS tp2 uneven + DSpark (off)", "short_tps": 97.0, "batch1": 91.5, "batch8": 109.0, "prefill_100k": 1649, "decode_100k": 63.5, "he_pct": 98.8, "he_label": "162/164 (off)", "panel": "6/7", "agent_s": 47.7, "ctx": "128K" },
-    { "model": "DeepSeek-V4.1-Flash-1214", "id": "deepseek-v4.1-flash-1214", "gpus": 2, "config": "Maya-XS tp1 + DSpark OFF (--dspark none)", "short_tps": 47.5, "batch1": 51.0, "batch8": 117.8, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" },
-    { "model": "DeepSeek-V4.1-Flash-1214", "id": "deepseek-v4.1-flash-1214", "gpus": 3, "config": "Maya-XS tp1 + DSpark (mmap=auto)", "short_tps": 77.8, "batch1": 77.5, "batch8": 88.6, "prefill_100k": 2032, "decode_100k": 68.9, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" }
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "seppia main + DFlash2 (int8 262K)",
+      "short_tps": 691.2,
+      "batch1": null,
+      "batch8": null,
+      "prefill_100k": 7688,
+      "decode_100k": null,
+      "he_pct": 93.3,
+      "he_label": "153/164 (off)",
+      "panel": "5/7",
+      "agent_s": 3.4,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "seppia + DFlash2 (seal2 128K, xhigh)",
+      "short_tps": 575.8,
+      "batch1": 469.2,
+      "batch8": 487.8,
+      "prefill_100k": 6851,
+      "decode_100k": 411.7,
+      "he_pct": 97.6,
+      "he_label": "160/164 (xhigh)",
+      "panel": "5/7",
+      "agent_s": 3.4,
+      "ctx": "1M"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "qwen4_fast v0.4.1 hybrid (int8 262K, off)",
+      "short_tps": 633.5,
+      "batch1": 564.9,
+      "batch8": 564.2,
+      "prefill_100k": 5096,
+      "decode_100k": 280.8,
+      "he_pct": 94.5,
+      "he_label": "155/164 (off)",
+      "panel": "—",
+      "agent_s": 6.0,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "seppia v0.8.2 + DFlash2 (int8 262K)",
+      "short_tps": 475.1,
+      "batch1": 478.2,
+      "batch8": null,
+      "prefill_100k": 10407,
+      "decode_100k": 288.1,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "seppia v0.8.2 + DFlash2 (seal2 512K)",
+      "short_tps": 514.3,
+      "batch1": 439.2,
+      "batch8": 791.9,
+      "prefill_100k": 9622,
+      "decode_100k": 263.1,
+      "he_pct": 92.1,
+      "he_label": "151/164 (low)",
+      "panel": "—",
+      "agent_s": 5.4,
+      "ctx": "512K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "QEngine 2.4.0 B (INT4, 262K stock)",
+      "short_tps": 674.3,
+      "batch1": null,
+      "batch8": 1186.5,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "QEngine 2.5.0 B (INT4, 262K stock)",
+      "short_tps": 680.7,
+      "batch1": 612.1,
+      "batch8": 1198.2,
+      "prefill_100k": 8337,
+      "decode_100k": 259.6,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "QEngine 2.5.0 A-KF (KF4, 262K stock)",
+      "short_tps": 576.9,
+      "batch1": 501.7,
+      "batch8": 1036.7,
+      "prefill_100k": 9315,
+      "decode_100k": 270.6,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "llamAmpere v0.9.1.2 (sjkvarn4, 262K)",
+      "short_tps": 375.5,
+      "batch1": null,
+      "batch8": null,
+      "prefill_100k": 3319,
+      "decode_100k": 208.2,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "QEngine 2.2.0 B (INT4, 262K)",
+      "short_tps": 522.7,
+      "batch1": null,
+      "batch8": 1134.5,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 2,
+      "config": "QEngine 2.4.0 B TP2 [0,1] BAR1 P2P",
+      "short_tps": 833.2,
+      "batch1": null,
+      "batch8": 1840.1,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 2,
+      "config": "QEngine 2.2.0 A-KF TP2 BAR1 P2P",
+      "short_tps": 686.0,
+      "batch1": null,
+      "batch8": 1629.0,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 3,
+      "config": "QEngine 2.4.0 B TP3 [0,1,2] BAR1 P2P",
+      "short_tps": 915.9,
+      "batch1": null,
+      "batch8": 1743.2,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": 90.9,
+      "he_label": "149/164",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "3.1M KV"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 3,
+      "config": "QEngine 2.4.0 A-KF TP3 [0,1,2] BAR1 P2P",
+      "short_tps": 769.6,
+      "batch1": null,
+      "batch8": 1908.8,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": 92.1,
+      "he_label": "151/164",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "3.1M KV"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 3,
+      "config": "QEngine 2.4.0 B --replicas 3 (@48 stock)",
+      "short_tps": 677.2,
+      "batch1": null,
+      "batch8": 4729.0,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K/card"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 3,
+      "config": "QEngine 2.2.0 A-KF TP3 BAR1 P2P",
+      "short_tps": 734.6,
+      "batch1": null,
+      "batch8": 1889.7,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": 93.3,
+      "he_label": "153/164",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "3.1M KV"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 3,
+      "config": "QEngine 2.2.0 B --replicas 3 (@48)",
+      "short_tps": null,
+      "batch1": null,
+      "batch8": 4037.5,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": 92.1,
+      "he_label": "151/164 (TP3)",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K/card"
+    },
+    {
+      "model": "Muse Glimmer 1.5 30B",
+      "id": "glimmer-1.5-30b",
+      "gpus": 1,
+      "config": "glimmer-turbo IQ4_XS + dflash-BF16 tree",
+      "short_tps": 404.9,
+      "batch1": 207.0,
+      "batch8": 375.4,
+      "prefill_100k": 1233,
+      "decode_100k": 92.1,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": 6.8,
+      "ctx": "128K"
+    },
+    {
+      "model": "Muse Glimmer 1.5 30B",
+      "id": "glimmer-1.5-30b",
+      "gpus": 1,
+      "config": "llama.cpp b13559 IQ4_XS + dflash2 n=16",
+      "short_tps": 381.5,
+      "batch1": 159.9,
+      "batch8": 372.0,
+      "prefill_100k": 1268,
+      "decode_100k": 66.3,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "Muse Glimmer 1.5 30B",
+      "id": "glimmer-1.5-30b",
+      "gpus": 1,
+      "config": "llamAmpere v0.9.1.2 IQ4_XS + df2 n=16",
+      "short_tps": 311.1,
+      "batch1": 151.8,
+      "batch8": 367.0,
+      "prefill_100k": 1343,
+      "decode_100k": 49.9,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "Muse Glimmer 1.5 30B",
+      "id": "glimmer-1.5-30b",
+      "gpus": 1,
+      "config": "llama.cpp b13413 IQ4_XS + dflash2 n=16",
+      "short_tps": 363.1,
+      "batch1": 157.3,
+      "batch8": 323.2,
+      "prefill_100k": 1267,
+      "decode_100k": 70.3,
+      "he_pct": 98.2,
+      "he_label": "161/164 (low)",
+      "panel": "7/7",
+      "agent_s": 7.8,
+      "ctx": "128K"
+    },
+    {
+      "model": "Muse Glimmer 1.5 30B",
+      "id": "glimmer-1.5-30b",
+      "gpus": 1,
+      "config": "llama.cpp b13413 Q4_K_XL + dflash2 n=16",
+      "short_tps": 317.9,
+      "batch1": 155.7,
+      "batch8": 327.3,
+      "prefill_100k": 1271,
+      "decode_100k": 71.3,
+      "he_pct": 96.3,
+      "he_label": "158/164 (1K*)",
+      "panel": "7/7",
+      "agent_s": 7.3,
+      "ctx": "128K"
+    },
+    {
+      "model": "Muse Glimmer 1.5 30B",
+      "id": "glimmer-1.5-30b",
+      "gpus": 1,
+      "config": "llama.cpp b13413 IQ4_XS (no drafter)",
+      "short_tps": 55.5,
+      "batch1": 44.8,
+      "batch8": 253.5,
+      "prefill_100k": 1288,
+      "decode_100k": 30.7,
+      "he_pct": 97.6,
+      "he_label": "160/164 (Q4)",
+      "panel": "7/7",
+      "agent_s": 25.3,
+      "ctx": "128K"
+    },
+    {
+      "model": "Muse Glimmer 1.5 30B",
+      "id": "glimmer-1.5-30b",
+      "gpus": 2,
+      "config": "llama.cpp b13413 Q8_0 -sm layer + df2",
+      "short_tps": 233.0,
+      "batch1": null,
+      "batch8": null,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": 98.2,
+      "he_label": "161/164 (1K*)",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "id": "glm-5.3-flash",
+      "gpus": 1,
+      "config": "Maya-M MTP",
+      "short_tps": 23.4,
+      "batch1": 23.2,
+      "batch8": 27.3,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": 96.3,
+      "he_label": "158/164 (low)",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "id": "glm-5.3-flash",
+      "gpus": 2,
+      "config": "Maya-S24 MTP p32k",
+      "short_tps": 69.3,
+      "batch1": 56.5,
+      "batch8": 70.8,
+      "prefill_100k": 2088,
+      "decode_100k": 60.1,
+      "he_pct": 93.3,
+      "he_label": "153/164 (low)",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "id": "glm-5.3-flash",
+      "gpus": 2,
+      "config": "Maya-M MTP p32k",
+      "short_tps": 49.2,
+      "batch1": 50.6,
+      "batch8": 56.3,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "id": "glm-5.3-flash",
+      "gpus": 3,
+      "config": "Maya-M MTP p32k (PCIE_SHARE=0.25)",
+      "short_tps": 64.6,
+      "batch1": 56.8,
+      "batch8": 95.5,
+      "prefill_100k": 2378,
+      "decode_100k": 64.5,
+      "he_pct": 96.3,
+      "he_label": "158/164 (high)",
+      "panel": "3/7",
+      "agent_s": 17.0,
+      "ctx": "128K"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "id": "glm-5.3-flash",
+      "gpus": 3,
+      "config": "Maya-M DFlash2 p32k (PCIE_SHARE=0.25)",
+      "short_tps": 61.6,
+      "batch1": 62.6,
+      "batch8": 92.5,
+      "prefill_100k": 2447,
+      "decode_100k": 51.2,
+      "he_pct": 95.7,
+      "he_label": "157/164 (low)",
+      "panel": "3/7",
+      "agent_s": 15.5,
+      "ctx": "128K"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "id": "deepseek-v4.1-flash-1214",
+      "gpus": 1,
+      "config": "Maya-XS tp1 + DSpark",
+      "short_tps": 39.9,
+      "batch1": 43.5,
+      "batch8": 43.5,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "id": "deepseek-v4.1-flash-1214",
+      "gpus": 2,
+      "config": "Maya-XS tp2 uneven + DSpark (off)",
+      "short_tps": 97.0,
+      "batch1": 91.5,
+      "batch8": 109.0,
+      "prefill_100k": 1649,
+      "decode_100k": 63.5,
+      "he_pct": 98.8,
+      "he_label": "162/164 (off)",
+      "panel": "6/7",
+      "agent_s": 47.7,
+      "ctx": "128K"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "id": "deepseek-v4.1-flash-1214",
+      "gpus": 2,
+      "config": "Maya-XS tp1 + DSpark OFF (--dspark none)",
+      "short_tps": 47.5,
+      "batch1": 51.0,
+      "batch8": 117.8,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "id": "deepseek-v4.1-flash-1214",
+      "gpus": 3,
+      "config": "Maya-XS tp1 + DSpark (mmap=auto)",
+      "short_tps": 77.8,
+      "batch1": 77.5,
+      "batch8": 88.6,
+      "prefill_100k": 2032,
+      "decode_100k": 68.9,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    }
   ],
   "optimizations": [
-    { "label": "Glimmer 1.5 · glimmer-turbo + BF16 tree", "sub": "1×3090 UD-IQ4_XS (short_code)", "before": 55.5, "after": 404.9, "unit": "tok/s", "delta": "7.3×", "color": "#38BDF8" },
-    { "label": "Qwen4 · BAR1 P2P + QEngine 2.4 TP3", "sub": "1× QEngine 2.2 → TP3 P2P (short_code)", "before": 508.6, "after": 915.9, "unit": "tok/s", "delta": "+80%", "color": "#EF4444" },
-    { "label": "GLM-5.3 · Maya-S24 vs Maya-M (2×)", "sub": "2×3090 MTP p32k (short_code)", "before": 49.2, "after": 69.3, "unit": "tok/s", "delta": "+41%", "color": "#A78BFA" },
-    { "label": "GLM-5.3 · PCIe share 0.75 → 0.25", "sub": "3×3090 calibration (tok/s)", "before": 40.6, "after": 62.2, "unit": "tok/s", "delta": "+53%", "color": "#A78BFA" },
-    { "label": "DS4.1-1214 · MAYA_DS4_TP_GGUF_UNEVEN=1", "sub": "2×3090 tp1 → tp2 (batch @8 agg)", "before": 90.5, "after": 109.0, "unit": "tok/s", "delta": "+20%", "color": "#F59E0B" },
-    { "label": "DS4.1-1214 · --dspark none @8 streams", "sub": "2×3090 tp1 (batch @8 agg)", "before": 90.5, "after": 117.8, "unit": "tok/s", "delta": "+30%", "color": "#F59E0B" },
-    { "label": "DS4.1-1214 · thinking=off on HumanEval", "sub": "low 220K tok (95.1%) → off 27K tok (98.8%)", "before": 423.8, "after": 2387.6, "unit": "s", "delta": "5.6× faster", "invert": true, "color": "#F59E0B" }
+    {
+      "label": "Glimmer 1.5 · glimmer-turbo + BF16 tree",
+      "sub": "1×3090 UD-IQ4_XS (short_code)",
+      "before": 55.5,
+      "after": 404.9,
+      "unit": "tok/s",
+      "delta": "7.3×",
+      "color": "#38BDF8"
+    },
+    {
+      "label": "Qwen4 · BAR1 P2P + QEngine 2.4 TP3",
+      "sub": "1× QEngine 2.2 → TP3 P2P (short_code)",
+      "before": 508.6,
+      "after": 915.9,
+      "unit": "tok/s",
+      "delta": "+80%",
+      "color": "#EF4444"
+    },
+    {
+      "label": "GLM-5.3 · Maya-S24 vs Maya-M (2×)",
+      "sub": "2×3090 MTP p32k (short_code)",
+      "before": 49.2,
+      "after": 69.3,
+      "unit": "tok/s",
+      "delta": "+41%",
+      "color": "#A78BFA"
+    },
+    {
+      "label": "GLM-5.3 · PCIe share 0.75 → 0.25",
+      "sub": "3×3090 calibration (tok/s)",
+      "before": 40.6,
+      "after": 62.2,
+      "unit": "tok/s",
+      "delta": "+53%",
+      "color": "#A78BFA"
+    },
+    {
+      "label": "DS4.1-1214 · MAYA_DS4_TP_GGUF_UNEVEN=1",
+      "sub": "2×3090 tp1 → tp2 (batch @8 agg)",
+      "before": 90.5,
+      "after": 109.0,
+      "unit": "tok/s",
+      "delta": "+20%",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DS4.1-1214 · --dspark none @8 streams",
+      "sub": "2×3090 tp1 (batch @8 agg)",
+      "before": 90.5,
+      "after": 117.8,
+      "unit": "tok/s",
+      "delta": "+30%",
+      "color": "#F59E0B"
+    },
+    {
+      "label": "DS4.1-1214 · thinking=off on HumanEval",
+      "sub": "low 220K tok (95.1%) → off 27K tok (98.8%)",
+      "before": 423.8,
+      "after": 2387.6,
+      "unit": "s",
+      "delta": "5.6× faster",
+      "invert": true,
+      "color": "#F59E0B"
+    }
   ],
   "engine_refresh_dec20": [
     {
@@ -294,7 +974,11 @@
         "seal2_short_low_after": 514.3,
         "seal2_prefill_104k_after": 9622,
         "seal2_decode_104k_after": 263.1,
-        "seal2_batch_1_4_8": [439.2, 576.1, 791.9],
+        "seal2_batch_1_4_8": [
+          439.2,
+          576.1,
+          791.9
+        ],
         "seal2_agent_serial": "9/9, 5.4 s/task (341.6 tok/s)",
         "seal2_he_low": "151/164 (92.1%), 474.7 agg_wall_tps"
       },
@@ -312,17 +996,42 @@
         "b_1x_short_v250": 680.7,
         "b_1x_short_v250_warm": 697.1,
         "b_1x_btree_v250": "613.0 (compiles=False, 10 cls)",
-        "b_1x_batch_1_4_8_32": [612.1, 835.4, 1198.2, 1655.5],
-        "b_1x_realdepth_104k_cold": [8337, 259.6],
-        "b_1x_realdepth_171k_prefix_cached": [17055, 286.9],
+        "b_1x_batch_1_4_8_32": [
+          612.1,
+          835.4,
+          1198.2,
+          1655.5
+        ],
+        "b_1x_realdepth_104k_cold": [
+          8337,
+          259.6
+        ],
+        "b_1x_realdepth_171k_prefix_cached": [
+          17055,
+          286.9
+        ],
         "akf_1x_short_v240": 571.1,
         "akf_1x_short_v250": 576.9,
-        "akf_1x_batch_1_8": [501.7, 1036.7],
-        "akf_1x_realdepth_104k_cold": [9315, 270.6],
-        "akf_1x_realdepth_171k_prefix_cached": [17199, 243.9],
+        "akf_1x_batch_1_8": [
+          501.7,
+          1036.7
+        ],
+        "akf_1x_realdepth_104k_cold": [
+          9315,
+          270.6
+        ],
+        "akf_1x_realdepth_171k_prefix_cached": [
+          17199,
+          243.9
+        ],
         "tp2_12_host_staged_short": 676.9,
         "tp2_12_host_staged_btree": "562.4 (compiles=True, 10 cls)",
-        "tp2_12_host_staged_batch_1_8_16_32": [620.1, 1399.8, 1849.4, 2065.5],
+        "tp2_12_host_staged_batch_1_8_16_32": [
+          620.1,
+          1399.8,
+          1849.4,
+          2065.5
+        ],
         "stage32_tp3_b_solo": 915.9,
         "stage32_tp3_b_peak": 953.2,
         "stage32_replicas3_b_48_stock": 4729.0
@@ -341,11 +1050,21 @@
         "qwen4_short_warm": 384.4,
         "qwen4_btree_before": 351.5,
         "qwen4_btree_after": 360.8,
-        "qwen4_realdepth_104k": [3319, 208.2],
+        "qwen4_realdepth_104k": [
+          3319,
+          208.2
+        ],
         "glimmer_short": 311.1,
         "glimmer_btree": "223.0 (compiles=True, 10 cls)",
-        "glimmer_batch_1_4_8": [151.8, 294.5, 367.0],
-        "glimmer_realdepth_91k": [1343, 49.9]
+        "glimmer_batch_1_4_8": [
+          151.8,
+          294.5,
+          367.0
+        ],
+        "glimmer_realdepth_91k": [
+          1343,
+          49.9
+        ]
       },
       "note": "Beat b13413 on Glimmer batch @8 (+13.6%: 367.0 vs 323.2) and 91K prefill (+6%: 1,343 vs 1,267); improved Qwen4 short/btree modestly."
     },
@@ -360,10 +1079,24 @@
         "short_before_sweep": 372.5,
         "short_after": 381.5,
         "btree_after": "266.1 (compiles=True, 10 cls)",
-        "batch_1_4_8_before": [157.3, 286.8, 323.2],
-        "batch_1_4_8_after": [159.9, 338.5, 372.0],
-        "realdepth_91k_before": [1267, 70.3],
-        "realdepth_91k_after": [1268, 66.3]
+        "batch_1_4_8_before": [
+          157.3,
+          286.8,
+          323.2
+        ],
+        "batch_1_4_8_after": [
+          159.9,
+          338.5,
+          372.0
+        ],
+        "realdepth_91k_before": [
+          1267,
+          70.3
+        ],
+        "realdepth_91k_after": [
+          1268,
+          66.3
+        ]
       },
       "note": "New Glimmer 1.5 records across short_code (381.5, 6.9x over no-drafter 55.5) and batch @4/@8 (338.5 / 372.0, +15.1% @8 vs b13413). Requires sibling cudart dir on LD_LIBRARY_PATH to avoid silent CPU fallback."
     }
@@ -378,10 +1111,23 @@
         "short_code_off": 633.5,
         "short_code_low": 455.6,
         "btree_off": "466.8 (compiles=True, 10 cls, ttft 0.09s)",
-        "club_t06_narr_code": [308.3, 505.2],
-        "club_t0_narr_code": [299.5, 510.7],
-        "batch_1_4_8_off": [564.9, 563.8, 564.2],
-        "realdepth_104k": [5096, 280.8],
+        "club_t06_narr_code": [
+          308.3,
+          505.2
+        ],
+        "club_t0_narr_code": [
+          299.5,
+          510.7
+        ],
+        "batch_1_4_8_off": [
+          564.9,
+          563.8,
+          564.2
+        ],
+        "realdepth_104k": [
+          5096,
+          280.8
+        ],
         "he_off": "155/164 (94.5%), 50.3s, agg_wall=666.5, mean_decode=981.8",
         "agent_serial_low": "9/9, 6.0 s/task (301.8 tok/s)"
       },
@@ -396,12 +1142,25 @@
         "tree_np1_short_code": 404.9,
         "tree_np1_short_warm": 426.9,
         "tree_np1_btree": "301.9 (compiles=True, 10 cls)",
-        "tree_np1_club_t06": [90.8, 171.2],
-        "tree_np1_club_t0": [97.7, 154.1],
-        "tree_np1_realdepth_91k": [1233, 92.1],
+        "tree_np1_club_t06": [
+          90.8,
+          171.2
+        ],
+        "tree_np1_club_t0": [
+          97.7,
+          154.1
+        ],
+        "tree_np1_realdepth_91k": [
+          1233,
+          92.1
+        ],
         "tree_np1_agent_serial": "9/9, 6.8 s/task (128.4 tok/s)",
         "df2_np8_short_code": 396.5,
-        "df2_np8_batch_1_4_8": [207.0, 365.7, 375.4]
+        "df2_np8_batch_1_4_8": [
+          207.0,
+          365.7,
+          375.4
+        ]
       },
       "note": "New Glimmer 1.5 champion across EVERY single-card metric: 404.9 avg / 426.9 warm short_code (7.3x over 55.5), 301.9 btree (+13.5%), 92.1 decode @91K (+39% vs b13559), 207.0 @1 (+29.5%), 375.4 @8, 9/9 agent in 6.8s (-13% vs b13413). Requires BF16 drafter (Q8_0 hits GGML_ASSERT in ggml_dflash2_lattice)."
     }
@@ -415,25 +1174,320 @@
       "meta": "Qwen4-35B-A3B · Glimmer 1.5 30B · GLM-5.3-Flash 321B · DeepSeek-V4.1-Flash-1214 748B",
       "footer": "AMD EPYC 7543 · 503 GiB RAM · PCIe 4.0 ×16 BAR1 P2P (26.4 GB/s) · No NVLink · Raw logs + stdlib probes",
       "kpis": [
-        { "label": "PEAK SOLO", "value": "915.9", "unit": "tok/s", "note": "Qwen4 TP3 P2P · 691.2 1×" },
-        { "label": "FLEET @48", "value": "4,729", "unit": "tok/s", "note": "QEngine 2.4 stock · 262K" },
-        { "label": "BEST HE", "value": "98.8%", "unit": "162/164", "note": "DS4.1-1214 2× · off" },
-        { "label": "MAX CTX", "value": "1M", "unit": "tokens", "note": "seal2 · 10.4K prefill" }
+        {
+          "label": "PEAK SOLO",
+          "value": "915.9",
+          "unit": "tok/s",
+          "note": "Qwen4 TP3 P2P · 691.2 1×"
+        },
+        {
+          "label": "FLEET @48",
+          "value": "4,729",
+          "unit": "tok/s",
+          "note": "QEngine 2.4 stock · 262K"
+        },
+        {
+          "label": "BEST HE",
+          "value": "98.8%",
+          "unit": "162/164",
+          "note": "DS4.1-1214 2× · off"
+        },
+        {
+          "label": "MAX CTX",
+          "value": "1M",
+          "unit": "tokens",
+          "note": "seal2 · 10.4K prefill"
+        }
       ],
       "models": [
-        { "name": "Qwen4-35B-A3B", "meta": "35B-A3B · 1×/3×", "stat": "691 / 916 tok/s", "color": "#EF4444" },
-        { "name": "Glimmer 1.5 30B", "meta": "30B dense · 1×", "stat": "404.9 tok/s · 7/7", "color": "#38BDF8" },
-        { "name": "GLM-5.3-Flash", "meta": "321B-A18B · 2×/3×", "stat": "69.3 / 95.5 @8", "color": "#A78BFA" },
-        { "name": "DeepSeek-V4.1-1214", "meta": "748B MoE · 2×", "stat": "98.8% HE · 118 @8", "color": "#F59E0B" }
+        {
+          "name": "Qwen4-35B-A3B",
+          "meta": "35B-A3B · 1×/3×",
+          "stat": "691 / 916 tok/s",
+          "color": "#EF4444"
+        },
+        {
+          "name": "Glimmer 1.5 30B",
+          "meta": "30B dense · 1×",
+          "stat": "404.9 tok/s · 7/7",
+          "color": "#38BDF8"
+        },
+        {
+          "name": "GLM-5.3-Flash",
+          "meta": "321B-A18B · 2×/3×",
+          "stat": "69.3 / 95.5 @8",
+          "color": "#A78BFA"
+        },
+        {
+          "name": "DeepSeek-V4.1-1214",
+          "meta": "748B MoE · 2×",
+          "stat": "98.8% HE · 118 @8",
+          "color": "#F59E0B"
+        }
       ]
     },
     "badges": [
-      { "filename": "badge-solo-speed.svg", "value": "915.9", "unit": "tok/s", "title": "Peak Solo Decode (TP3)", "line1": "QEngine 2.4 B TP3 P2P (953.2 peak)", "line2": "691.2 1× seppia · 697.1 QE2.5 warm", "accent": "#EF4444" },
-      { "filename": "badge-fleet-batch.svg", "value": "4,729", "unit": "tok/s", "title": "48-Stream Aggregate", "line1": "3× 3090 QEngine 2.4 --replicas 3 (B)", "line2": "Stock 0 MHz · 262K ctx/card · 0 err", "accent": "#EF4444" },
-      { "filename": "badge-humaneval.svg", "value": "98.8%", "unit": "162/164", "title": "Top HumanEval pass@1", "line1": "DS4.1-1214 2× tp2u · thinking off", "line2": "Glimmer 161 · Qwen4 xhigh 160", "accent": "#F59E0B" },
-      { "filename": "badge-giant-moe.svg", "value": "748B", "unit": "MoE", "title": "Runs on 2× RTX 3090", "line1": "DS4.1-1214 Maya-XS · 97 tok/s off", "line2": "109 @8 TP2u · 117.8 DSpark OFF", "accent": "#F59E0B" },
-      { "filename": "badge-context-1m.svg", "value": "1M", "unit": "ctx", "title": "Verified Long Context", "line1": "Qwen4 seal2 974K–1,021K · 2/2", "line2": "10,407 tok/s prefill @104K (v0.8.2)", "accent": "#A78BFA" },
-      { "filename": "badge-speculative.svg", "value": "7.3×", "unit": "boost", "title": "Draft Tree Speedup (1×)", "line1": "glimmer-turbo: 55.5 → 404.9 tok/s", "line2": "426.9 warm · 207 @1 · 375.4 @8", "accent": "#38BDF8" }
+      {
+        "filename": "badge-solo-speed.svg",
+        "value": "915.9",
+        "unit": "tok/s",
+        "title": "Peak Solo Decode (TP3)",
+        "line1": "QEngine 2.4 B TP3 P2P (953.2 peak)",
+        "line2": "691.2 1× seppia · 697.1 QE2.5 warm",
+        "accent": "#EF4444"
+      },
+      {
+        "filename": "badge-fleet-batch.svg",
+        "value": "4,729",
+        "unit": "tok/s",
+        "title": "48-Stream Aggregate",
+        "line1": "3× 3090 QEngine 2.4 --replicas 3 (B)",
+        "line2": "Stock 0 MHz · 262K ctx/card · 0 err",
+        "accent": "#EF4444"
+      },
+      {
+        "filename": "badge-humaneval.svg",
+        "value": "98.8%",
+        "unit": "162/164",
+        "title": "Top HumanEval pass@1",
+        "line1": "DS4.1-1214 2× tp2u · thinking off",
+        "line2": "Glimmer 161 · Qwen4 xhigh 160",
+        "accent": "#F59E0B"
+      },
+      {
+        "filename": "badge-giant-moe.svg",
+        "value": "748B",
+        "unit": "MoE",
+        "title": "Runs on 2× RTX 3090",
+        "line1": "DS4.1-1214 Maya-XS · 97 tok/s off",
+        "line2": "109 @8 TP2u · 117.8 DSpark OFF",
+        "accent": "#F59E0B"
+      },
+      {
+        "filename": "badge-context-1m.svg",
+        "value": "1M",
+        "unit": "ctx",
+        "title": "Verified Long Context",
+        "line1": "Qwen4 seal2 974K–1,021K · 2/2",
+        "line2": "10,407 tok/s prefill @104K (v0.8.2)",
+        "accent": "#A78BFA"
+      },
+      {
+        "filename": "badge-speculative.svg",
+        "value": "7.3×",
+        "unit": "boost",
+        "title": "Draft Tree Speedup (1×)",
+        "line1": "glimmer-turbo: 55.5 → 404.9 tok/s",
+        "line2": "426.9 warm · 207 @1 · 375.4 @8",
+        "accent": "#38BDF8"
+      }
     ]
-  }
+  },
+  "extended_1x3090_models_dec21": [
+    {
+      "model": "Inkling 2 Mini",
+      "architecture": "26.4B looping MoE (Apache 2.0)",
+      "weights": "unsloth UD-Q4_K_XL (17.6 GB) + dspark-Q8_0 (481 MB)",
+      "engine": "llama.cpp b13559",
+      "flags": "-ngl 99 -fa on -c 131072 -ctk q8_0 -ctv q8_0 -np 8 -kvu --spec-type draft-dspark --spec-draft-n-max 3",
+      "vram_mib": 21861,
+      "ctx": 131072,
+      "short_code_honest_ru_tps": 117.0,
+      "short_code_honest_en_tps": 146.0,
+      "btree_tps": 214.3,
+      "btree_compiles": false,
+      "club_t06": [
+        83.6,
+        114.4
+      ],
+      "club_t0": [
+        82.5,
+        114.7
+      ],
+      "batch_1_4_8": [
+        102.7,
+        181.9,
+        249.9
+      ],
+      "panel": "6/7",
+      "refusal": "0/10",
+      "realdepth": {
+        "tokens": 107667,
+        "prefill_tps": 1114,
+        "decode_tps": 67.0
+      },
+      "agent_serial": {
+        "passed": "9/9",
+        "mean_s": 15.5,
+        "agg_tps": 108.2,
+        "tool_calls": 57,
+        "repairs": 0.11
+      },
+      "humaneval": {
+        "effort": "low",
+        "passed": 162,
+        "total": 164,
+        "pct": 98.8,
+        "wall_s": 517.9,
+        "agg_wall_tps": 224.2,
+        "mean_decode_tps": 246.4,
+        "total_tok": 116131,
+        "concurrency": 8
+      },
+      "baseline_speedup": "1.61x (146.0 vs 90.5 nodraft)"
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "architecture": "27B dense (Apache 2.0)",
+      "weights": "UD-Q5_K_M (19 GB)",
+      "engine": "llama.cpp b13559 (embedded draft-mtp)",
+      "flags": "-ngl 99 -fa on -c 65536 -ctk q8_0 -ctv q8_0 -np 8 -kvu --spec-type draft-mtp",
+      "vram_mib": 22757,
+      "ctx": 65536,
+      "short_code_honest_ru_tps": 103.0,
+      "btree_tps": 103.3,
+      "btree_compiles": true,
+      "club_t06": [
+        70.3,
+        84.0
+      ],
+      "club_t0": [
+        75.3,
+        87.0
+      ],
+      "batch_1_4_8": [
+        82.7,
+        227.5,
+        299.3
+      ],
+      "panel": "5/7",
+      "refusal": "0/10",
+      "realdepth": {
+        "tokens": 51521,
+        "prefill_tps": 1109,
+        "decode_tps": 72.7
+      },
+      "agent_serial": {
+        "passed": "9/9",
+        "mean_s": 18.5,
+        "agg_tps": 77.6,
+        "tool_calls": 60,
+        "repairs": 0.22
+      },
+      "humaneval": {
+        "effort": "off",
+        "passed": 160,
+        "total": 164,
+        "pct": 97.6,
+        "wall_s": 358.2,
+        "agg_wall_tps": 289.0,
+        "mean_decode_tps": 284.2,
+        "total_tok": 103532,
+        "concurrency": 8
+      },
+      "mtp_accept": "438/481 (91.1%)"
+    },
+    {
+      "model": "NemoChonk-Nano-95B-A7B-Preview",
+      "architecture": "95.2B MoE / 6.7B active (Mistral+NVIDIA)",
+      "weights": "V3sr Q8_0-MXFP4 (50 GB) + MTP-2 Q3Kout-Q2Kexp (1.8 GB)",
+      "engine": "chonk.cpp v1.2.2 (sm_86 prebuilt)",
+      "flags": "scripts/run_chonk.sh --vram-tier 24GB (-c 16384 -ctk q8_0 -ctv q8_0 -np 1 -cmoe -lm none --moe-cache-fit --spec-type draft-mtp --spec-draft-n-max 2)",
+      "vram_mib": 21117,
+      "ctx": 16384,
+      "short_code_honest_ru_tps": 102.8,
+      "short_code_honest_en_tps": 95.6,
+      "btree_tps": 318.8,
+      "btree_compiles": true,
+      "club_t06": [
+        83.0,
+        90.0
+      ],
+      "club_t0": [
+        74.0,
+        93.9
+      ],
+      "batch_1_4_8": [
+        86.0,
+        96.3,
+        96.3
+      ],
+      "panel": "7/7",
+      "refusal": "0/10",
+      "realdepth": {
+        "tokens": 12266,
+        "prefill_tps": 1607,
+        "decode_tps": 81.2
+      },
+      "agent_serial": {
+        "passed": "9/9",
+        "mean_s": 19.7,
+        "agg_tps": 74.5,
+        "tool_calls": 61,
+        "repairs": 0.22
+      },
+      "humaneval": {
+        "effort": "low",
+        "passed": 156,
+        "total": 164,
+        "pct": 95.1,
+        "wall_s": 1579.0,
+        "agg_wall_tps": 93.2,
+        "mean_decode_tps": 397.4,
+        "total_tok": 147153,
+        "concurrency": 1
+      },
+      "baseline_speedup": "1.77x EN (95.6 vs 54.0 llama.cpp b13559)"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "architecture": "125B qwen4exp MoE / 6B active + 28.8 GB PLE",
+      "weights": "UD-IQ4_XS (88 GB, 4 shards)",
+      "engine": "llama.cpp b13559",
+      "flags": "-ngl 99 -fa on -c 131072 -ctk q8_0 -ctv q8_0 -np 8 -kvu -ot per_layer_token_embd.weight=CPU --n-cpu-moe 35 --load-mode none",
+      "vram_mib": 23921,
+      "ctx": 131072,
+      "short_code_honest_ru_tps": 76.3,
+      "btree_tps": 49.7,
+      "btree_compiles": true,
+      "club_t06": [
+        47.2,
+        48.9
+      ],
+      "club_t0": [
+        49.2,
+        49.1
+      ],
+      "batch_1_4_8": [
+        44.4,
+        77.3,
+        95.3
+      ],
+      "panel": "6/7",
+      "refusal": "0/10",
+      "realdepth": {
+        "tokens": 104132,
+        "prefill_tps": 350,
+        "decode_tps": 45.8
+      },
+      "agent_serial": {
+        "passed": "9/9",
+        "mean_s": 34.4,
+        "agg_tps": 37.3,
+        "tool_calls": 52,
+        "repairs": 0.22
+      },
+      "humaneval": {
+        "effort": "off",
+        "passed": 159,
+        "total": 164,
+        "pct": 97.0,
+        "wall_s": 1432.0,
+        "agg_wall_tps": 60.7,
+        "mean_decode_tps": 59.2,
+        "total_tok": 86876,
+        "concurrency": 4
+      }
+    }
+  ]
 }

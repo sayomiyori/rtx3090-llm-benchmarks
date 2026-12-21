@@ -1,0 +1,39 @@
+endpoint http://127.0.0.1:8092  model inkling-2-mini
+warmups 3  measured 5
+
+club temp=0.6  narrative  out= 1000.0 wall_tps=   83.6 decode_tps=   84.0 fastest_wall= 11.56s
+club temp=0.6  code       out=  498.4 wall_tps=  114.4 decode_tps=  115.6 fastest_wall=  3.93s
+lab greedy T=0 narrative  out= 1000.0 wall_tps=   82.5 decode_tps=   82.8 fastest_wall= 12.12s
+lab greedy T=0 code       out=  537.0 wall_tps=  114.7 decode_tps=  115.6 fastest_wall=  4.68s
+
+json:
+[
+  {
+    "sampler": "club temp=0.6",
+    "prompt": "narrative",
+    "completion_tokens": 1000.0,
+    "wall_tps": 83.61,
+    "decode_tps": 83.97
+  },
+  {
+    "sampler": "club temp=0.6",
+    "prompt": "code",
+    "completion_tokens": 498.4,
+    "wall_tps": 114.43,
+    "decode_tps": 115.61
+  },
+  {
+    "sampler": "lab greedy T=0",
+    "prompt": "narrative",
+    "completion_tokens": 1000.0,
+    "wall_tps": 82.48,
+    "decode_tps": 82.75
+  },
+  {
+    "sampler": "lab greedy T=0",
+    "prompt": "code",
+    "completion_tokens": 537.0,
+    "wall_tps": 114.68,
+    "decode_tps": 115.64
+  }
+]

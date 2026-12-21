@@ -1,0 +1,7 @@
+smoke    PASS   1859.0 tok/s  ttft 1517.6 ms  
+ru       PASS   2316.4 tok/s  ttft 1204.3 ms  
+math     PASS  242293.9 tok/s  ttft  744.7 ms  
+json     PASS   1220.0 tok/s  ttft 1451.2 ms  
+code     PASS    567.6 tok/s  ttft 1401.0 ms  
+tool     PASS   1493.7 tok/s  ttft 2437.1 ms  
+catalog  FAIL   1815.8 tok/s  ttft 1544.8 ms  ответ: Недостаточно данных.

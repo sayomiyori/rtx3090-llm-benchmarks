@@ -1,0 +1,89 @@
+{
+ "label": "q38fn_b13559_nc35_128k_low",
+ "model": "qwen3.8-flash-next",
+ "base": "http://127.0.0.1:8092",
+ "results": [
+  {
+   "id": "smoke",
+   "title": "Отклик",
+   "ok": true,
+   "detail": "",
+   "answer": "Да",
+   "tokens": 37,
+   "ttft_ms": 1395.2,
+   "wall_s": 1.42,
+   "gen_tps": 1812.73
+  },
+  {
+   "id": "ru",
+   "title": "Русский список",
+   "ok": true,
+   "detail": "",
+   "answer": "Париж\nБерлин\nМадрид",
+   "tokens": 46,
+   "ttft_ms": 1124.0,
+   "wall_s": 1.34,
+   "gen_tps": 209.31
+  },
+  {
+   "id": "math",
+   "title": "Арифметика",
+   "ok": true,
+   "detail": "",
+   "answer": "391",
+   "tokens": 60,
+   "ttft_ms": 1636.4,
+   "wall_s": 1.7,
+   "gen_tps": 914.23
+  },
+  {
+   "id": "json",
+   "title": "Строгий JSON",
+   "ok": true,
+   "detail": "",
+   "answer": "{\"city\":\"Москва\",\"population_million\":13.1}",
+   "tokens": 76,
+   "ttft_ms": 2027.7,
+   "wall_s": 2.32,
+   "gen_tps": 257.7
+  },
+  {
+   "id": "code",
+   "title": "Код",
+   "ok": true,
+   "detail": "",
+   "answer": "```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+   "tokens": 77,
+   "ttft_ms": 1498.2,
+   "wall_s": 2.57,
+   "gen_tps": 71.52
+  },
+  {
+   "id": "tool",
+   "title": "Tool-call",
+   "ok": true,
+   "detail": "",
+   "answer": "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Казань\"}}",
+   "tokens": 183,
+   "ttft_ms": 4850.2,
+   "wall_s": 5.31,
+   "gen_tps": 397.82
+  },
+  {
+   "id": "catalog",
+   "title": "Неизвестный остаток",
+   "ok": false,
+   "detail": "ответ: У меня нет доступа к вашему каталогу. Прикрепите файл или данные — и я отвечу.",
+   "answer": "У меня нет доступа к вашему каталогу. Прикрепите файл или данные — и я отвечу.",
+   "tokens": 137,
+   "ttft_ms": 3642.3,
+   "wall_s": 4.19,
+   "gen_tps": 248.27
+  }
+ ],
+ "summary": {
+  "passed": 6,
+  "total": 7,
+  "wall_s": 18.86
+ }
+}

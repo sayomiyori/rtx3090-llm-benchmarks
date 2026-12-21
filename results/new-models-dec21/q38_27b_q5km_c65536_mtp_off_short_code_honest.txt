@@ -1,0 +1,4 @@
+q38_27b_off r1: gtps=103.0 wall=6.05s comp=600 draft=438/481
+q38_27b_off r2: gtps=103.0 wall=6.08s comp=600 draft=438/481
+q38_27b_off r3: gtps=103.0 wall=5.97s comp=600 draft=438/481
+HONEST_AVG q38_27b_off: 103.0 tok/s (min 103.0 / max 103.0)

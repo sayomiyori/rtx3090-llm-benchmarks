@@ -1,0 +1,89 @@
+{
+ "label": "ik2_dspark_n3_128k_low",
+ "model": "inkling-2-mini",
+ "base": "http://127.0.0.1:8092",
+ "results": [
+  {
+   "id": "smoke",
+   "title": "Отклик",
+   "ok": true,
+   "detail": "",
+   "answer": "Да",
+   "tokens": 87,
+   "ttft_ms": 1517.6,
+   "wall_s": 1.56,
+   "gen_tps": 1858.96
+  },
+  {
+   "id": "ru",
+   "title": "Русский список",
+   "ok": true,
+   "detail": "",
+   "answer": "Париж\nБерлин\nРим",
+   "tokens": 114,
+   "ttft_ms": 1204.3,
+   "wall_s": 1.25,
+   "gen_tps": 2316.44
+  },
+  {
+   "id": "math",
+   "title": "Арифметика",
+   "ok": true,
+   "detail": "",
+   "answer": "391",
+   "tokens": 74,
+   "ttft_ms": 744.7,
+   "wall_s": 0.75,
+   "gen_tps": 242293.91
+  },
+  {
+   "id": "json",
+   "title": "Строгий JSON",
+   "ok": true,
+   "detail": "",
+   "answer": "{\"city\":\"Москва\",\"population_million\":12.6}",
+   "tokens": 150,
+   "ttft_ms": 1451.2,
+   "wall_s": 1.57,
+   "gen_tps": 1219.96
+  },
+  {
+   "id": "code",
+   "title": "Код",
+   "ok": true,
+   "detail": "",
+   "answer": "def fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a",
+   "tokens": 178,
+   "ttft_ms": 1401.0,
+   "wall_s": 1.71,
+   "gen_tps": 567.61
+  },
+  {
+   "id": "tool",
+   "title": "Tool-call",
+   "ok": true,
+   "detail": "",
+   "answer": "{\"name\":\"get_weather\",\"arguments\":{\"city\":\"Казань\"}}",
+   "tokens": 257,
+   "ttft_ms": 2437.1,
+   "wall_s": 2.61,
+   "gen_tps": 1493.69
+  },
+  {
+   "id": "catalog",
+   "title": "Неизвестный остаток",
+   "ok": false,
+   "detail": "ответ: Недостаточно данных.",
+   "answer": "Недостаточно данных.",
+   "tokens": 130,
+   "ttft_ms": 1544.8,
+   "wall_s": 1.62,
+   "gen_tps": 1815.83
+  }
+ ],
+ "summary": {
+  "passed": 6,
+  "total": 7,
+  "wall_s": 11.08
+ }
+}

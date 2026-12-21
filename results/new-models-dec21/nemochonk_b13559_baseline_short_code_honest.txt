@@ -1,0 +1,4 @@
+nemochonk_b13559_en r1: gtps=54.0 wall=11.19s comp=600
+nemochonk_b13559_en r2: gtps=54.0 wall=11.20s comp=600
+nemochonk_b13559_en r3: gtps=54.0 wall=11.18s comp=600
+HONEST_AVG nemochonk_b13559_en: 54.0 tok/s
