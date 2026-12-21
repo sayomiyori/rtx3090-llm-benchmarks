@@ -14,6 +14,14 @@ License: MIT
 - **GLM-5.3-Flash (321B-A18B MoE, Project Maya v1.2.32)**: `Maya-M` 3×3090 MTP `--prefill 32768` + `MAYA_GLM_PCIE_SHARE=0.25` (**66.6** short_code, **56.8 / 89.5 / 95.5** batch, **2,378 / 64.5** realdepth @97.8K, **158/164** HE `high`, **0/10** refusals, **3/7** panel). `Maya-S24` 2×3090 `[1,2]` MTP (**69.3 tok/s** short_code, +41 % vs `Maya-M` 2×, **56.5 / 63.4 / 70.8** batch, **2,088 / 60.1** realdepth, **153/164** HE `low`).
 - **DeepSeek-V4.1-Flash-1214 (748B MoE, Project Maya v1.2.32 `maya-ds4`)**: 2×3090 `[1,2]` `tp2 uneven` (`MAYA_DS4_TP_GGUF_UNEVEN=1`) + DSpark hits **162/164 (98.8 %)** HumanEval in **423.8 s** with `enable_thinking=false` (**97.0 tok/s** honest `short_code`, **106.9–115.9** warm), **91.5 / 99.7 / 109.0** batch 1/4/8 (**117.8 @8** with `--dspark none` `tp1`), **6/7** panel, **2/2 needle @120,425 tok**, **0/10** refusals (`low`/`high`), **9/9 agent** (47.7 s serial / 58.0 p4).
 
+## Extended 1× RTX 3090 Models (Dec 21, 2026)
+
+- **Inkling 2 Mini (26.4B looping MoE, Apache 2.0, `llama.cpp b13559` + `dspark n_max=3`, `128K q8_0`)**: **162/164 (98.8 %) HE `low`** (`224.2` wall, `517.9s` — **ties 748B DeepSeek on 1× 3090**), `117.0 RU / 146.0 EN` honest `short_code`, `102.7 / 181.9 / 249.9` batch, `6/7` panel, `0/10` refusals, `9/9` agent (`15.5s`, `0.11` repairs).
+- **Qwen3.8-27B (dense 27B, `UD-Q5_K_M`, `llama.cpp b13559` + embedded `draft-mtp`, `64K q8_0`)**: **160/164 (97.6 %) HE `off`** (`289.0` wall, `358.2s`), `103.0` honest `short_code` (`91.1%` MTP accept), `82.7 / 227.5 / 299.3` batch, `5/7` panel, `0/10` refusals, `9/9` agent (`18.5s`).
+- **NemoChonk-Nano-95B-A7B-Preview (95.2B MoE, `chonk.cpp v1.2.2` + `MTP-2`, `16K q8_0`)**: **102.8 RU / 95.6 EN** (**1.77×** vs `b13559` `54.0`), **`7/7` panel** (`10.53s`), `0/10` refusals, `1,607 / 81.2` @12.3K, `9/9` agent (`19.7s`), `156/164 (95.1 %)` HE `low` (`1,579s`).
+- **Qwen3.8-Flash-Next (125B `qwen4exp`, `UD-IQ4_XS`, `llama.cpp b13559` `--n-cpu-moe 35 -lm none`, `128K q8_0`)**: **159/164 (97.0 %) HE `off`** (`1,432s`), `76.3` (`78.6` @64K) `short_code`, `44.4 / 77.3 / 95.3` batch, `6/7` panel, `0/10` refusals, `350 / 45.8` @104K, `9/9` agent (`34.4s`).
+- Full extended details: [docs/new-models-dec21.md](docs/new-models-dec21.md) · Raw logs: `results/new-models-dec21/`.
+
 ## Explicit Non-Claims & Measurement Traps
 
 - No public benchmarks beyond 164-task OpenAI HumanEval (`SWE-bench`/`MMLU`/`GPQA` not run).

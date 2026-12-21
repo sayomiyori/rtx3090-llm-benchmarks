@@ -4,6 +4,11 @@ All notable benchmark refreshes, engine additions, and repository changes are tr
 
 ## 2026-12-21
 
+- **Extended 1× RTX 3090 models (`docs/new-models-dec21.md`, `results/new-models-dec21/`):**
+  - **`Inkling 2 Mini`** (`UD-Q4_K_XL` + `dspark n_max=3`, `128K q8_0`): **162/164 (98.8 %) HE `low`** (`224.2` wall, ties 748B DeepSeek on one 3090), `117.0 RU / 146.0 EN` honest decode, `9/9` agent (`15.5s`, `0.11` repairs), `6/7` panel, `0/10` refusals. Caught `short_code.py` TTFT inflation on `n_max=8` and `n_max=4` acceptance cliff (`87.5 tok/s`).
+  - **`Qwen3.8-27B`** (`UD-Q5_K_M` + embedded `draft-mtp`, `64K q8_0`): **160/164 (97.6 %) HE `off`** (`289.0` wall), `103.0` honest decode (`91.1 %` MTP accept), `82.7 / 227.5 / 299.3` batch, `5/7` panel, `0/10` refusals.
+  - **`NemoChonk-Nano-95B-A7B-Preview`** (`chonk.cpp v1.2.2`, `Q8_0-MXFP4` + `MTP-2`, `16K q8_0`): **102.8 RU / 95.6 EN** (**1.77×** vs `llama.cpp b13559` `54.0`), **`7/7` panel** (`10.53s`), `0/10` refusals, `156/164 (95.1 %)` HE `low`.
+  - **`Qwen3.8-Flash-Next`** (`UD-IQ4_XS`, `b13559` `--n-cpu-moe 35 -lm none`, `128K q8_0`): **159/164 (97.0 %) HE `off`** (`1,432s`), `76.3` (`78.6` @64K) `short_code`, `44.4 / 77.3 / 95.3` batch, `6/7` panel, `0/10` refusals, `9/9` agent (`34.4s`).
 - **GitHub Actions CI (`verify.yml`):** Automated schema check (`benchmarks/results.json`), SVG mirror parity (`assets/` <-> `docs/assets/`), `social-preview.png` dimension check (`1200x640`), and regex leak scan on every push to `main` and pull request.
 - **Documentation:** Added `CONTRIBUTING.md` with reproducibility requirements for RTX 3090 (`sm_86`) benchmark PRs and CI status badges in `README.md` / `README.ru.md`.
 - **New Dec 2026 engines (`results/new-engines-dec21/`):**
