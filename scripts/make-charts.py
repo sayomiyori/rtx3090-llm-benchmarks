@@ -121,7 +121,7 @@ def make_hero() -> None:
         out.append(f'    <text x="16" y="{my + 22}" class="s" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(m["name"])}</text>')
         out.append(f'    <text x="16" y="{my + 40}" class="m" font-size="10" fill="{MUTED}">{esc(m["meta"])}</text>')
         out.append(f'    <text x="364" y="{my + 31}" text-anchor="end" class="m" font-size="12" font-weight="600" fill="{m["color"]}">{esc(m["stat"])}</text>')
-    out.append(f'    <text x="189" y="294" text-anchor="middle" class="m" font-size="8.6" fill="{DIM}">seppia v0.8.2 · QEngine 2.5 · Maya v1.2.32 · llama.cpp b13559 · llamAmpere</text>')
+    out.append(f'    <text x="189" y="294" text-anchor="middle" class="m" font-size="8.4" fill="{DIM}">seppia · QEngine 2.5 · qwen4_fast · glimmer-turbo · Maya</text>')
     out.append("  </g>")
     out.append("</svg>")
     (ASSETS / "hero-banner.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -175,7 +175,7 @@ def make_social_preview() -> None:
     # Bottom strip of 4 model pills
     pills = [
         ("Qwen4-35B-A3B", "691 / 916 tok/s", "#EF4444"),
-        ("Glimmer 1.5 30B", "381.5 tok/s · 372 @8", "#38BDF8"),
+        ("Glimmer 1.5 30B", "404.9 tok/s · 375 @8", "#38BDF8"),
         ("GLM-5.3-Flash 321B", "69.3 S24 · 95.5 @8", "#A78BFA"),
         ("DS4.1-Flash 748B", "98.8% HE · 118 @8", "#F59E0B"),
     ]
@@ -187,7 +187,7 @@ def make_social_preview() -> None:
         out.append(f'  <text x="{px + 36}" y="{py + 25}" class="s" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(name)}</text>')
         out.append(f'  <text x="{px + 36}" y="{py + 44}" class="m" font-size="11.5" fill="{MUTED}">{esc(stat)}</text>')
 
-    out.append(f'  <text x="64" y="606" class="m" font-size="12.6" fill="{DIM}">seppia v0.8.2 · QEngine 2.4/2.5 · Maya v1.2.32 · llama.cpp b13559 · llamAmpere v0.9.1.2 · MIT · Raw logs</text>')
+    out.append(f'  <text x="64" y="606" class="m" font-size="12.2" fill="{DIM}">seppia · QEngine 2.4/2.5 · qwen4_fast v0.4.1 · glimmer-turbo · Maya v1.2.32 · llama.cpp b13559 · MIT</text>')
     out.append("</svg>")
     (ASSETS / "social-preview.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -314,8 +314,8 @@ def chart_throughput() -> None:
         ("Qwen4-35B-A3B", "1× seppia + DFlash2 (128K)", "#EF4444", [
             ("short_code", 575.8), ("batch @8", 487.8), ("batch @1", 469.2), ("club code T=0", 474.1)
         ]),
-        ("Glimmer 1.5 30B", "1× llama.cpp b13559 + df2 n=16", "#38BDF8", [
-            ("short_code", 381.5), ("batch @8", 372.0), ("batch @1", 159.9), ("club code T=0", 126.0)
+        ("Glimmer 1.5 30B", "1× glimmer-turbo + BF16 tree/df2", "#38BDF8", [
+            ("short_code", 404.9), ("batch @8", 375.4), ("batch @1", 207.0), ("club code T=0", 154.1)
         ]),
         ("DeepSeek-V4.1-1214", "2× Maya-XS tp2u (DSpark off @8*)", "#F59E0B", [
             ("short_code", 97.0), ("batch @8", 117.8), ("batch @1", 91.5), ("club code T=0", 92.3)
@@ -359,7 +359,7 @@ def chart_throughput() -> None:
             out.append(f'  <rect x="{x0}" y="{by}" width="{bw:.1f}" height="11.5" rx="2.5" fill="{bcol}"/>')
             out.append(f'  <text x="{x0 + bw + 7:.1f}" y="{by + 9.5}" class="m" font-size="10" fill="{SUB}">{val:.1f}</text>')
 
-    out.append(f'  <text x="40" y="{y_bot + 38}" class="m" font-size="9.6" fill="{DIM}">Note: Qwen4 QEngine 2.4.0 --replicas 3 hits 4,729.0 tok/s @48 stock (omitted for scale). Glimmer club code T=0 from b13413 baseline.</text>')
+    out.append(f'  <text x="40" y="{y_bot + 38}" class="m" font-size="9.6" fill="{DIM}">Note: Qwen4 QEngine 2.4 --replicas 3 hits 4,729 tok/s @48 stock (omitted for scale). qwen4_fast v0.4.1 hits 666.5 HE wall &amp; 510.7 club code.</text>')
     out.append("</svg>")
     (DASH / "chart-4model-throughput.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -446,7 +446,7 @@ def chart_optimizations() -> None:
     W, H = 1080, 470
     x0, x1 = 352, 916
     opts = [
-        ("Glimmer 1.5 · b13559 + dflash2 n=16", "1×3090 UD-IQ4_XS (short_code)", 55.5, 381.5, "55.5 → 381.5 tok/s", "6.9×", "#38BDF8", 960.0),
+        ("Glimmer 1.5 · glimmer-turbo + BF16", "1×3090 UD-IQ4_XS (short_code)", 55.5, 404.9, "55.5 → 404.9 tok/s", "7.3×", "#38BDF8", 960.0),
         ("Qwen4 · BAR1 P2P + QEngine 2.4 TP3", "1× QE 2.2 → TP3 P2P (short_code)", 508.6, 915.9, "508.6 → 915.9 tok/s", "+80%", "#EF4444", 960.0),
         ("GLM-5.3 · Maya-S24 vs Maya-M (2×)", "2×3090 MTP --prefill 32768", 49.2, 69.3, "49.2 → 69.3 tok/s", "+41%", "#A78BFA", 125.0),
         ("GLM-5.3 · PCIe share 0.75 → 0.25", "3×3090 calibration sweep", 40.6, 62.2, "40.6 → 62.2 tok/s", "+53%", "#A78BFA", 125.0),
@@ -504,7 +504,7 @@ def chart_depth_agents() -> None:
         ("GLM-5.3 (3× M MTP)", 2378, "64.5 dec @97.8K", "#A78BFA"),
         ("GLM-5.3 (2× S24 MTP)", 2088, "60.1 dec @97.8K", "#8B5CF6"),
         ("DS4.1 (3× tp1)", 2032, "68.9 dec @102K", "#F59E0B"),
-        ("Glimmer (1× la v0.9.1.2)", 1343, "49.9 dec (b13559: 1,268)", "#38BDF8"),
+        ("Glimmer (1× la v0.9.1.2)", 1343, "49.9 dec (turbo: 92.1 dec)", "#38BDF8"),
     ]
     lx0, lx1 = 192, 470
     for i, (lbl, val, note, col) in enumerate(prefill):
@@ -518,7 +518,7 @@ def chart_depth_agents() -> None:
 
     agents = [
         ("Qwen4 (1× seppia)", 3.4, "9/9 · p4 331.2 · panel 5/7", "#EF4444"),
-        ("Glimmer 1.5 (1× df2)", 7.8, "9/9 · p4 126.8 · panel 7/7", "#38BDF8"),
+        ("Glimmer 1.5 (1× turbo)", 6.8, "9/9 · 92.1 dec @91K · 7/7", "#38BDF8"),
         ("GLM-5.3 (3× M DF2)", 15.5, "9/9 · p4 38.2 · panel 3/7", "#A78BFA"),
         ("DS4.1 (2× tp2u)", 47.7, "9/9 · p4 58.0 · panel 6/7", "#F59E0B"),
     ]

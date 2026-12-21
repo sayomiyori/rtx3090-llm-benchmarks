@@ -35,6 +35,8 @@
       "Project Maya v1.2.32 (maya + maya-ds4 + maya-vision)",
       "llama.cpp b13413 (b8d32bd4f, CUDA 13.2) & b13559 (cu135)",
       "llamAmpere v0.9.0.5 / v0.9.1.2 (cuda12)",
+      "qwen4_fast v0.4.1 (qwen4_fast_iq, UD-IQ4_XS + DFlash2 + SamLookup)",
+      "glimmer-turbo (patched llama.cpp, dflash-BF16 + draft tree)",
       "Strata (ead3842)",
       "vLLM 0.34.0 (W4A16-FP8PLE)"
     ]
@@ -99,8 +101,8 @@
       "short": "Glimmer 1.5",
       "color": "#38BDF8",
       "arch": "30B dense (multimodal)",
-      "peak_single_gpu_short": 381.5,
-      "peak_single_gpu_note": "llama.cpp b13559 UD-IQ4_XS + dflash2 n_max=16 (6.9x over 55.5; 372.0 @8)",
+      "peak_single_gpu_short": 404.9,
+      "peak_single_gpu_note": "glimmer-turbo dflash-BF16 SPEC_TREE_N=32 (426.9 warm, 7.3x over 55.5; 207 @1 / 375.4 @8)",
       "fair_128k_low": {
         "gpus": 1,
         "engine": "llama.cpp b13413 + dflash2 n=16",
@@ -233,6 +235,7 @@
   "matrix_rows": [
     { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "seppia main + DFlash2 (int8 262K)", "short_tps": 691.2, "batch1": null, "batch8": null, "prefill_100k": 7688, "decode_100k": null, "he_pct": 93.3, "he_label": "153/164 (off)", "panel": "5/7", "agent_s": 3.4, "ctx": "262K" },
     { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "seppia + DFlash2 (seal2 128K, xhigh)", "short_tps": 575.8, "batch1": 469.2, "batch8": 487.8, "prefill_100k": 6851, "decode_100k": 411.7, "he_pct": 97.6, "he_label": "160/164 (xhigh)", "panel": "5/7", "agent_s": 3.4, "ctx": "1M" },
+    { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "qwen4_fast v0.4.1 hybrid (int8 262K, off)", "short_tps": 633.5, "batch1": 564.9, "batch8": 564.2, "prefill_100k": 5096, "decode_100k": 280.8, "he_pct": 94.5, "he_label": "155/164 (off)", "panel": "—", "agent_s": 6.0, "ctx": "262K" },
     { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "seppia v0.8.2 + DFlash2 (int8 262K)", "short_tps": 475.1, "batch1": 478.2, "batch8": null, "prefill_100k": 10407, "decode_100k": 288.1, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
     { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "seppia v0.8.2 + DFlash2 (seal2 512K)", "short_tps": 514.3, "batch1": 439.2, "batch8": 791.9, "prefill_100k": 9622, "decode_100k": 263.1, "he_pct": 92.1, "he_label": "151/164 (low)", "panel": "—", "agent_s": 5.4, "ctx": "512K" },
     { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 1, "config": "QEngine 2.4.0 B (INT4, 262K stock)", "short_tps": 674.3, "batch1": null, "batch8": 1186.5, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K" },
@@ -247,6 +250,7 @@
     { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 3, "config": "QEngine 2.4.0 B --replicas 3 (@48 stock)", "short_tps": 677.2, "batch1": null, "batch8": 4729.0, "prefill_100k": null, "decode_100k": null, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "262K/card" },
     { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 3, "config": "QEngine 2.2.0 A-KF TP3 BAR1 P2P", "short_tps": 734.6, "batch1": null, "batch8": 1889.7, "prefill_100k": null, "decode_100k": null, "he_pct": 93.3, "he_label": "153/164", "panel": "—", "agent_s": null, "ctx": "3.1M KV" },
     { "model": "Qwen4-35B-A3B", "id": "qwen4-35b-a3b", "gpus": 3, "config": "QEngine 2.2.0 B --replicas 3 (@48)", "short_tps": null, "batch1": null, "batch8": 4037.5, "prefill_100k": null, "decode_100k": null, "he_pct": 92.1, "he_label": "151/164 (TP3)", "panel": "—", "agent_s": null, "ctx": "262K/card" },
+    { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "glimmer-turbo IQ4_XS + dflash-BF16 tree", "short_tps": 404.9, "batch1": 207.0, "batch8": 375.4, "prefill_100k": 1233, "decode_100k": 92.1, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": 6.8, "ctx": "128K" },
     { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "llama.cpp b13559 IQ4_XS + dflash2 n=16", "short_tps": 381.5, "batch1": 159.9, "batch8": 372.0, "prefill_100k": 1268, "decode_100k": 66.3, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" },
     { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "llamAmpere v0.9.1.2 IQ4_XS + df2 n=16", "short_tps": 311.1, "batch1": 151.8, "batch8": 367.0, "prefill_100k": 1343, "decode_100k": 49.9, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" },
     { "model": "Muse Glimmer 1.5 30B", "id": "glimmer-1.5-30b", "gpus": 1, "config": "llama.cpp b13413 IQ4_XS + dflash2 n=16", "short_tps": 363.1, "batch1": 157.3, "batch8": 323.2, "prefill_100k": 1267, "decode_100k": 70.3, "he_pct": 98.2, "he_label": "161/164 (low)", "panel": "7/7", "agent_s": 7.8, "ctx": "128K" },
@@ -264,7 +268,7 @@
     { "model": "DeepSeek-V4.1-Flash-1214", "id": "deepseek-v4.1-flash-1214", "gpus": 3, "config": "Maya-XS tp1 + DSpark (mmap=auto)", "short_tps": 77.8, "batch1": 77.5, "batch8": 88.6, "prefill_100k": 2032, "decode_100k": 68.9, "he_pct": null, "he_label": "—", "panel": "—", "agent_s": null, "ctx": "128K" }
   ],
   "optimizations": [
-    { "label": "Glimmer 1.5 · b13559 + dflash2 n=16", "sub": "llama.cpp 1×3090 UD-IQ4_XS (short_code)", "before": 55.5, "after": 381.5, "unit": "tok/s", "delta": "6.9×", "color": "#38BDF8" },
+    { "label": "Glimmer 1.5 · glimmer-turbo + BF16 tree", "sub": "1×3090 UD-IQ4_XS (short_code)", "before": 55.5, "after": 404.9, "unit": "tok/s", "delta": "7.3×", "color": "#38BDF8" },
     { "label": "Qwen4 · BAR1 P2P + QEngine 2.4 TP3", "sub": "1× QEngine 2.2 → TP3 P2P (short_code)", "before": 508.6, "after": 915.9, "unit": "tok/s", "delta": "+80%", "color": "#EF4444" },
     { "label": "GLM-5.3 · Maya-S24 vs Maya-M (2×)", "sub": "2×3090 MTP p32k (short_code)", "before": 49.2, "after": 69.3, "unit": "tok/s", "delta": "+41%", "color": "#A78BFA" },
     { "label": "GLM-5.3 · PCIe share 0.75 → 0.25", "sub": "3×3090 calibration (tok/s)", "before": 40.6, "after": 62.2, "unit": "tok/s", "delta": "+53%", "color": "#A78BFA" },
@@ -364,6 +368,44 @@
       "note": "New Glimmer 1.5 records across short_code (381.5, 6.9x over no-drafter 55.5) and batch @4/@8 (338.5 / 372.0, +15.1% @8 vs b13413). Requires sibling cudart dir on LD_LIBRARY_PATH to avoid silent CPU fallback."
     }
   ],
+  "new_engines_dec21": [
+    {
+      "engine": "qwen4_fast v0.4.1",
+      "repo": "https://github.com/chenwainuo/qwen4_fast",
+      "model": "Qwen4-35B-A3B UD-IQ4_XS (.q4iq, 262K int8, hybrid)",
+      "gpus": "1× (GPU 1, stock 0 MHz)",
+      "highlights": {
+        "short_code_off": 633.5,
+        "short_code_low": 455.6,
+        "btree_off": "466.8 (compiles=True, 10 cls, ttft 0.09s)",
+        "club_t06_narr_code": [308.3, 505.2],
+        "club_t0_narr_code": [299.5, 510.7],
+        "batch_1_4_8_off": [564.9, 563.8, 564.2],
+        "realdepth_104k": [5096, 280.8],
+        "he_off": "155/164 (94.5%), 50.3s, agg_wall=666.5, mean_decode=981.8",
+        "agent_serial_low": "9/9, 6.0 s/task (301.8 tok/s)"
+      },
+      "note": "New 1x3090 HumanEval off wall_tps record (+15.5% vs seppia off 577.1) and club code/T=0.6 narrative records (+19-25% vs seppia). Single-slot serialized batch (564.9 @1 = +20% vs seppia). Cold 104K prefill (5,096) trails seppia v0.8.2 (10,407). Local pack_gguf_iq.py converted existing UD-IQ4_XS in 23.2s."
+    },
+    {
+      "engine": "glimmer-turbo",
+      "repo": "https://github.com/NevermindNilas/glimmer-turbo",
+      "model": "Muse Glimmer 1.5 30B UD-IQ4_XS + Unsloth dflash-BF16 (128K q8_0)",
+      "gpus": "1× (GPU 1, stock 0 MHz)",
+      "highlights": {
+        "tree_np1_short_code": 404.9,
+        "tree_np1_short_warm": 426.9,
+        "tree_np1_btree": "301.9 (compiles=True, 10 cls)",
+        "tree_np1_club_t06": [90.8, 171.2],
+        "tree_np1_club_t0": [97.7, 154.1],
+        "tree_np1_realdepth_91k": [1233, 92.1],
+        "tree_np1_agent_serial": "9/9, 6.8 s/task (128.4 tok/s)",
+        "df2_np8_short_code": 396.5,
+        "df2_np8_batch_1_4_8": [207.0, 365.7, 375.4]
+      },
+      "note": "New Glimmer 1.5 champion across EVERY single-card metric: 404.9 avg / 426.9 warm short_code (7.3x over 55.5), 301.9 btree (+13.5%), 92.1 decode @91K (+39% vs b13559), 207.0 @1 (+29.5%), 375.4 @8, 9/9 agent in 6.8s (-13% vs b13413). Requires BF16 drafter (Q8_0 hits GGML_ASSERT in ggml_dflash2_lattice)."
+    }
+  ],
   "dashboard": {
     "hero": {
       "title": "rtx3090-llm-benchmarks — 4 frontier models on 1×–3× RTX 3090",
@@ -380,7 +422,7 @@
       ],
       "models": [
         { "name": "Qwen4-35B-A3B", "meta": "35B-A3B · 1×/3×", "stat": "691 / 916 tok/s", "color": "#EF4444" },
-        { "name": "Glimmer 1.5 30B", "meta": "30B dense · 1×", "stat": "381.5 tok/s · 7/7", "color": "#38BDF8" },
+        { "name": "Glimmer 1.5 30B", "meta": "30B dense · 1×", "stat": "404.9 tok/s · 7/7", "color": "#38BDF8" },
         { "name": "GLM-5.3-Flash", "meta": "321B-A18B · 2×/3×", "stat": "69.3 / 95.5 @8", "color": "#A78BFA" },
         { "name": "DeepSeek-V4.1-1214", "meta": "748B MoE · 2×", "stat": "98.8% HE · 118 @8", "color": "#F59E0B" }
       ]
@@ -391,7 +433,7 @@
       { "filename": "badge-humaneval.svg", "value": "98.8%", "unit": "162/164", "title": "Top HumanEval pass@1", "line1": "DS4.1-1214 2× tp2u · thinking off", "line2": "Glimmer 161 · Qwen4 xhigh 160", "accent": "#F59E0B" },
       { "filename": "badge-giant-moe.svg", "value": "748B", "unit": "MoE", "title": "Runs on 2× RTX 3090", "line1": "DS4.1-1214 Maya-XS · 97 tok/s off", "line2": "109 @8 TP2u · 117.8 DSpark OFF", "accent": "#F59E0B" },
       { "filename": "badge-context-1m.svg", "value": "1M", "unit": "ctx", "title": "Verified Long Context", "line1": "Qwen4 seal2 974K–1,021K · 2/2", "line2": "10,407 tok/s prefill @104K (v0.8.2)", "accent": "#A78BFA" },
-      { "filename": "badge-speculative.svg", "value": "6.9×", "unit": "boost", "title": "DFlash2 Speedup (1×)", "line1": "Glimmer b13559: 55.5 → 381.5 tok/s", "line2": "n_max=16 · 372.0 @8 · 98.2% HE", "accent": "#38BDF8" }
+      { "filename": "badge-speculative.svg", "value": "7.3×", "unit": "boost", "title": "Draft Tree Speedup (1×)", "line1": "glimmer-turbo: 55.5 → 404.9 tok/s", "line2": "426.9 warm · 207 @1 · 375.4 @8", "accent": "#38BDF8" }
     ]
   }
 }

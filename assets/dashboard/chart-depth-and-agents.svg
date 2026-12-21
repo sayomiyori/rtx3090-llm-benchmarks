@@ -38,7 +38,7 @@
   <rect x="192" y="346" width="49.1" height="18" rx="3" fill="#F59E0B"/>
   <text x="248.1" y="359" class="m" font-size="10.5" font-weight="600" fill="#F4EEEC">2,032</text>
   <text x="182" y="406" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="#F4EEEC">Glimmer (1× la v0.9.1.2)</text>
-  <text x="182" y="421" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">49.9 dec (b13559: 1,268)</text>
+  <text x="182" y="421" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">49.9 dec (turbo: 92.1 dec)</text>
   <rect x="192" y="398" width="278" height="18" rx="3" fill="#21181B"/>
   <rect x="192" y="398" width="32.5" height="18" rx="3" fill="#38BDF8"/>
   <text x="231.5" y="411" class="m" font-size="10.5" font-weight="600" fill="#F4EEEC">1,343</text>
@@ -49,11 +49,11 @@
   <rect x="748" y="149" width="15.5" height="16" rx="3" fill="#EF4444"/>
   <text x="770.5" y="161" class="m" font-size="11" font-weight="700" fill="#EF4444">3.4s</text>
   <rect x="540" y="204" width="512" height="58" rx="6" fill="#140F11" stroke="#2C1F23"/>
-  <text x="734" y="227" text-anchor="end" class="s" font-size="11.5" font-weight="600" fill="#F4EEEC">Glimmer 1.5 (1× df2)</text>
-  <text x="734" y="245" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">9/9 · p4 126.8 · panel 7/7</text>
+  <text x="734" y="227" text-anchor="end" class="s" font-size="11.5" font-weight="600" fill="#F4EEEC">Glimmer 1.5 (1× turbo)</text>
+  <text x="734" y="245" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">9/9 · 92.1 dec @91K · 7/7</text>
   <rect x="748" y="223" width="250" height="16" rx="3" fill="#21181B"/>
-  <rect x="748" y="223" width="35.5" height="16" rx="3" fill="#38BDF8"/>
-  <text x="790.5" y="235" class="m" font-size="11" font-weight="700" fill="#38BDF8">7.8s</text>
+  <rect x="748" y="223" width="30.9" height="16" rx="3" fill="#38BDF8"/>
+  <text x="785.9" y="235" class="m" font-size="11" font-weight="700" fill="#38BDF8">6.8s</text>
   <rect x="540" y="278" width="512" height="58" rx="6" fill="#140F11" stroke="#2C1F23"/>
   <text x="734" y="301" text-anchor="end" class="s" font-size="11.5" font-weight="600" fill="#F4EEEC">GLM-5.3 (3× M DF2)</text>
   <text x="734" y="319" text-anchor="end" class="m" font-size="9.2" fill="#6F5E62">9/9 · p4 38.2 · panel 3/7</text>

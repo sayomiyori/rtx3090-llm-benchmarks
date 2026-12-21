@@ -9,7 +9,9 @@ Six inference engines were built and benchmarked on `sm_86` (RTX 3090).
 | **`Project Maya`** | `v1.2.32` (`maya`, `maya-ds4`, `maya-vision`) | GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214 | GLM: `MAYA_GLM_PCIE_SHARE=0.25 --prefill 32768`; DS4: `MAYA_DS4_TP_GGUF_UNEVEN=1 --tp 2`, `--dspark on` (solo) vs `--dspark none` (@8) |
 | **`llama.cpp`** | `b13413` (`cu132`) & **`b13559`** (`cu135`) | Muse Glimmer 1.5 30B | `b13559`: **`381.5` solo**, **`372.0 @8`**, `-ngl 99 -fa on -c 131072 -ctk q8_0 -ctv q8_0 -np 8 -kvu --spec-type draft-dflash2 --spec-draft-n-max 16` |
 | **`llamAmpere`** | `v0.9.0.5` / **`v0.9.1.2`** (`cuda12`) | Qwen4 (`sjkvarn4`), Glimmer 1.5 | Qwen4: `375.5` (`384.4` warm), `360.8` B-tree; Glimmer: **`367.0 @8`**, **`1,343` prefill @91K** |
-| **`Strata`** | `ead3842` | Qwen4 `IQ3_XXS` | `403.1` B-tree, `487K` needle; superseded by `seppia` / `QEngine` |
+| **`qwen4_fast`** | `v0.4.1` (`qwen4_fast_iq`) | Qwen4-35B-A3B (1×3090) | Pack GGUF via `tools/pack_gguf_iq.py`; `--track ud_iq4_xs --mode hybrid --max-seq 262144 --kv int8` (`666.5` HE `off` wall, `510.7` `club` code) |
+| **`glimmer-turbo`** | patched `llama.cpp` (`e922afc6e`) | Muse Glimmer 1.5 30B (1×3090) | Build on CUDA 12.8 (`sm_86`) + `nvml.h`; requires **BF16 drafter** (`SPEC_TREE_N=32 SPEC_TREE_GROW=0.01,0.5,0.8` `-np 1` → **`404.9` solo, `92.1` @91K**, `-np 8 -kvu` → **`207 / 365.7 / 375.4`**) |
+| **`Strata`** | `ead3842` | Qwen4 `IQ3_XXS` | `403.1` B-tree, `487K` needle; superseded by `seppia` / `QEngine` / `qwen4_fast` |
 | **`vLLM`** | `0.34.0` (`W4A16-FP8PLE`) | Qwen4 PP2/TP2 | `1,697.4` @24 (8K); KV caps at 487K (no 1M) |
 
 ## Build Notes

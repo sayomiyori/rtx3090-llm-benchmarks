@@ -12,14 +12,14 @@
   <text x="40" y="64" class="m" font-size="11.5" fill="#948387">Each bar normalized to its own scale · hollow dot = baseline · solid dot = tuned · exact measured delta on right</text>
   <rect x="28" y="82" width="1024" height="42" rx="6" fill="#140F11" stroke="#2C1F23"/>
   <rect x="28" y="82" width="3.5" height="42" rx="1.75" fill="#38BDF8"/>
-  <text x="336" y="100" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4EEEC">Glimmer 1.5 · b13559 + dflash2 n=16</text>
+  <text x="336" y="100" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4EEEC">Glimmer 1.5 · glimmer-turbo + BF16</text>
   <text x="336" y="115" text-anchor="end" class="m" font-size="9.3" fill="#6F5E62">1×3090 UD-IQ4_XS (short_code)</text>
   <line x1="352" y1="103" x2="916" y2="103" stroke="#21181B" stroke-width="6" stroke-linecap="round"/>
-  <line x1="384.6" y1="103" x2="576.1" y2="103" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="384.6" y1="103" x2="589.9" y2="103" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
   <circle cx="384.6" cy="103" r="5" fill="#0D0A0B" stroke="#C6B8BB" stroke-width="2"/>
-  <circle cx="576.1" cy="103" r="6" fill="#38BDF8" stroke="#F4EEEC" stroke-width="1.2"/>
-  <text x="930" y="99" class="m" font-size="11.5" font-weight="700" fill="#38BDF8">6.9×</text>
-  <text x="930" y="114" class="m" font-size="9" fill="#948387">55.5 → 381.5 tok/s</text>
+  <circle cx="589.9" cy="103" r="6" fill="#38BDF8" stroke="#F4EEEC" stroke-width="1.2"/>
+  <text x="930" y="99" class="m" font-size="11.5" font-weight="700" fill="#38BDF8">7.3×</text>
+  <text x="930" y="114" class="m" font-size="9" fill="#948387">55.5 → 404.9 tok/s</text>
   <rect x="28" y="131" width="1024" height="42" rx="6" fill="#140F11" stroke="#2C1F23"/>
   <rect x="28" y="131" width="3.5" height="42" rx="1.75" fill="#EF4444"/>
   <text x="336" y="149" text-anchor="end" class="s" font-size="12.5" font-weight="600" fill="#F4EEEC">Qwen4 · BAR1 P2P + QEngine 2.4 TP3</text>

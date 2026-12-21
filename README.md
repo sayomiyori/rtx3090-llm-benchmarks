@@ -29,7 +29,7 @@
 <p>
   <a href="assets/dashboard/badge-giant-moe.svg"><img src="assets/dashboard/badge-giant-moe.svg" alt="748B DeepSeek-V4.1-Flash-1214 running at 97-118 tok/s on 2x RTX 3090" width="32%" /></a>
   <a href="assets/dashboard/badge-context-1m.svg"><img src="assets/dashboard/badge-context-1m.svg" alt="1M verified context on Qwen4 seal2 KV (10,407 tok/s prefill @104K)" width="32%" /></a>
-  <a href="assets/dashboard/badge-speculative.svg"><img src="assets/dashboard/badge-speculative.svg" alt="6.9x DFlash2 speedup on Glimmer 1.5 b13559 (55.5 to 381.5 tok/s)" width="32%" /></a>
+  <a href="assets/dashboard/badge-speculative.svg"><img src="assets/dashboard/badge-speculative.svg" alt="7.3x draft-tree speedup on Glimmer 1.5 glimmer-turbo (55.5 to 404.9 tok/s)" width="32%" /></a>
 </p>
 
 </div>
@@ -48,9 +48,9 @@
 
 | Goal | Hardware | Winner | Key Verified Numbers | Exact Setup |
 | :--- | :---: | :--- | :--- | :--- |
-| **Fastest solo coding & agents** | 1× 3090 | **Qwen4-35B-A3B** | **691.2 tok/s** (`seppia d1d7b4f`) · **697.1 warm** (`QE 2.5`) · **10,407 prefill** (`v0.8.2`) | `seppia` + DFlash2 or `QEngine 2.5.0` `B` INT4 |
+| **Fastest solo coding & agents** | 1× 3090 | **Qwen4-35B-A3B** | **691.2 tok/s** (`seppia d1d7b4f`) · **666.5 HE wall** (`qwen4_fast`) · **10,407 prefill** (`v0.8.2`) | `seppia` / `qwen4_fast v0.4.1` / `QEngine 2.5.0` |
 | **Highest HumanEval accuracy** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **162/164 (98.8 %)** in 424 s, **97.0 tok/s** (`115.9` warm) | `maya-ds4` `tp2 uneven` + DSpark, `enable_thinking=false` |
-| **Best 1× 3090 quality + format** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98.2 %)** HE `low`, **7/7** `panel`, **381.5 tok/s** (`372.0 @8`) | `llama.cpp b13559` `UD-IQ4_XS` + `dflash2 n_max=16` `-kvu` |
+| **Best 1× 3090 quality + format** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98.2 %)** HE `low`, **7/7** `panel`, **404.9 tok/s** (`426.9` warm, **92.1** @91K) | **`glimmer-turbo`** `IQ4_XS` + `dflash-BF16` tree (`207 @1 / 375.4 @8`) |
 | **1M context on one card** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1,021K**, **136–166 tok/s**, 2/2 needles, **9,622 prefill** (`v0.8.2`) | `seppia` + **`seal2` KV** (`int8` crashes at 1M) |
 | **Giant 321B MoE on 2 cards** | 2× 3090 | **GLM-5.3-Flash `Maya-S24`** | **69.3 tok/s** (+41 % vs `Maya-M` 2×), **153/164** HE, 2,088 prefill | `maya` v1.2.32 MTP `--prefill 32768` |
 | **Giant 748B MoE high batch** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **117.8 tok/s** @8 (`109.0` w/ DSpark `tp2u`), **6/7** `panel`, 0/10 refusals | `maya-ds4` `tp1` **`--dspark none`** (or `tp2u` for solo) |
@@ -137,7 +137,25 @@ All refresh runs ran on **GPU 1 (stock 0 MHz)** except `QEngine v2.5.0 TP2` on G
 | **`seppia`** | `d1d7b4f` / `v0.7.0` → **`v0.8.2`** (`cu134`) | Qwen4 `UD-IQ4_XS` + DF2 | Solo `int8` `691.2 → 475.1` (`474.5` `--max-batch 1`); **`104K` cold prefill `7,688 → 10,407` (+35 %)** / `seal2` **`9,622` (+36 %)**; **`seal2 512K batch @8`: `791.9 tok/s` (0 err, fixes `@4` crash!)**; `agent_serial` `9/9, 5.4 s`; `HE low` `151/164` | Huge prefill & batch fix; solo decode regressed |
 | **`QEngine`** | `2.2.0` / `2.4.0` → **`2.5.0`** (`2cfbac7`) | Qwen4 `B` & `A-KF` | `1× B`: `522.7 → 674.3 →` **`680.7` (`697.1` warm)**, `1,198.2 @8`, `1,655.5 @32`, `104K` cold **`8,337 / 259.6`**; `1× A-KF`: `571.1 → 576.9` (`586.6` warm), `104K` cold **`9,315 / 270.6`** (*171K `17,055–17,199` hit prefix cache*). Stage 32 `2.4.0` holds **`915.9` TP3 B** & **`4,729.0 @48` stock** | **New 1× QEngine best**; `TP2 [1,2]` hit P2P data-check fail → host-staged (`676.9` / `2,065.5 @32`) |
 | **`llamAmpere`** | `v0.9.0.5` → **`v0.9.1.2`** (`cuda12`) | Qwen4 & Glimmer 1.5 | Qwen4: `369.0 → 375.5` (`384.4` warm), B-tree `351.5 → 360.8`, `104K` `3,319 / 208.2`. Glimmer: `311.1` solo, **`367.0 @8` (+13.6 % vs `b13413`)**, **`91K` prefill `1,343` (+6 %)** | Modest Qwen4 lift; strong Glimmer batch & prefill |
-| **`llama.cpp`** | `b13413` (`cu132`) → **`b13559`** (`cu135`) | Glimmer 1.5 `IQ4_XS` + df2 | **`short_code`: `363.1 → 381.5 tok/s`** (**6.9×** over 55.5), B-tree `266.1` (`True`), **`batch 1/4/8`: `159.9 / 338.5 / 372.0` (+15.1 % @8)**, `91K` `1,268 / 66.3` | **New Glimmer 1.5 solo & batch champion** |
+| **`llama.cpp`** | `b13413` (`cu132`) → **`b13559`** (`cu135`) | Glimmer 1.5 `IQ4_XS` + df2 | **`short_code`: `363.1 → 381.5 tok/s`** (**6.9×** over 55.5), B-tree `266.1` (`True`), **`batch 1/4/8`: `159.9 / 338.5 / 372.0` (+15.1 % @8)**, `91K` `1,268 / 66.3` | Strong upstream jump (surpassed by `glimmer-turbo`) |
+
+## New Dec 2026 Engines Tested (`last30days` Discovery)
+
+Raw sanitized logs live in [`results/new-engines-dec21/`](results/new-engines-dec21/). Both engines ran cleanly on **1× RTX 3090 (GPU 1, stock 0 MHz)** using our existing `UD-IQ4_XS` weights (zero duplicate model downloads; only `dflash2_q4.q4iq` 402 MB and `dflash-BF16.gguf` 5.2 GB drafters were fetched).
+
+| New Engine | Model | `short_code` | `btree` | `club` T=.6 / T=0 | `batch 1/4/8` | `realdepth` (~91–104K) | `agent_serial` / HE | Verdict |
+| :--- | :--- | ---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **[`qwen4_fast v0.4.1`](https://github.com/chenwainuo/qwen4_fast)** | Qwen4 `UD-IQ4_XS` (`.q4iq`, `262K int8`, `hybrid`) | `633.5 off` / `455.6 low` | `466.8` (`True`, 10 cls) | **`308.3/505.2`** · **`299.5/510.7`** | **`564.9`** / `563.8` / `564.2` (1-slot) | `5,096 / 280.8` | `9/9, 6.0s` · **`155/164 off` (`666.5` wall!)** | **New 1× Qwen4 HE `off` & `club` champion** (+15.5 % HE wall, +19–25 % `club`) |
+| **[`glimmer-turbo`](https://github.com/NevermindNilas/glimmer-turbo)** | Glimmer 1.5 `IQ4_XS` + `dflash-BF16` (`tree` `-np 1` / `df2` `-np 8`) | **`404.9`** (`426.9` warm) / `396.5` | **`301.9`** (`True`, 10 cls) | **`90.8/171.2`** · **`97.7/154.1`** | **`207.0 / 365.7 / 375.4`** | `1,233` / **`92.1`** (+39 %!) | **`9/9, 6.8s`** (-13 %) | **New Glimmer 1.5 champion on EVERY 1× metric** (**7.3×** over 55.5) |
+
+Other Dec 2026 engines reviewed via `/last30days` (not benchmarked on this rig yet):
+- [`Indras-Mirror/Xolotl`](https://github.com/Indras-Mirror/Xolotl) (634★) — Strata fork with custom XQ-EXL3 weights for DS4.1-1214 (126 GiB) & Qwen4 (29 GB).
+- [`satellitedown/qwengine`](https://github.com/satellitedown/qwengine) (275★, v2.2) — C++20/CUDA NVFP4 engine for Qwen4-35B-A3B (requires NVFP4 checkpoint; claims 506 tok/s on 3090).
+- [`jesdga95/basalt`](https://github.com/jesdga95/basalt) (8.9K★, v0.10.0) — Blackwell-only (`sm_120`/`sm_121`); community Ampere fork exists separately.
+- [`V3sr/chonk.cpp`](https://github.com/V3sr/chonk.cpp) (293★, v1.2.2) — targets `NemoChonk-Nano-95B-A7B`.
+- [`ashalliants/ninfer-3090`](https://github.com/ashalliants/ninfer-3090) (145★) — targets Qwen3.8-27B (`.ninfer` format).
+- [`StuartRiffle/Flashbang`](https://github.com/StuartRiffle/Flashbang) (v0.17.0) — Windows-only installer currently (`Flashbang-Setup-0.17.0.exe`).
+- [`freriadoc/Avalon`](https://github.com/freriadoc/Avalon) (661★) & [`lxe/dsx`](https://github.com/lxe/dsx) (126★) — RAM-tiering / T16 engines superseded on our 24 GB VRAM-resident / Maya `maya-ds4` setups.
 
 ## Long Context & 9-Task Tool-Calling Agents
 
@@ -187,7 +205,7 @@ MAYA_GLM_PCIE_SHARE=0.25 python maya.py --config maya-glm-m-p32k.json --port 809
 ## Deep-Dive Docs & Sibling Repos
 
 - **Docs:** [`docs/methodology.md`](docs/methodology.md) · [`docs/engines.md`](docs/engines.md) · [`docs/negative-results.md`](docs/negative-results.md) · [`benchmarks/results.json`](benchmarks/results.json) · [`llms.txt`](llms.txt)
-- **Raw Data:** [`results/glimmer15/`](results/glimmer15/) (111 files: Glimmer 1.5 + fair 128K Qwen4) · [`results/moe-flash/`](results/moe-flash/) (94 files: GLM-5.3-Flash + DeepSeek-V4.1-Flash-1214) · [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/) (48 files: Dec 20–21 refresh across `seppia v0.8.2`, `QEngine v2.5.0`, `llamAmpere v0.9.1.2`, `llama.cpp b13559`)
+- **Raw Data:** [`results/glimmer15/`](results/glimmer15/) (111 files) · [`results/moe-flash/`](results/moe-flash/) (94 files) · [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/) (48 files) · [`results/new-engines-dec21/`](results/new-engines-dec21/) (`qwen4_fast v0.4.1` & `glimmer-turbo`)
 - **Sibling Labs:**
   - [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) — full 30-stage Qwen4 log, BAR1 P2P DKMS scripts, 1M `seal2`, `QEngine --replicas 3`
   - [`glimmer15-lab`](https://github.com/sayomiyori/glimmer15-lab) — full Muse Glimmer 1.5 sweep (`n_max=3..32`, `Q4_K_XL`, `Q8_0`, reasoning levels)

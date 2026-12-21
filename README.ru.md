@@ -20,7 +20,7 @@
 <p>
   <a href="assets/dashboard/badge-giant-moe.svg"><img src="assets/dashboard/badge-giant-moe.svg" alt="748B DeepSeek-V4.1-Flash-1214 на 2x RTX 3090 (97-118 tok/s)" width="32%" /></a>
   <a href="assets/dashboard/badge-context-1m.svg"><img src="assets/dashboard/badge-context-1m.svg" alt="1M контекст на Qwen4 seal2 KV (префилл 10,407 tok/s @104K)" width="32%" /></a>
-  <a href="assets/dashboard/badge-speculative.svg"><img src="assets/dashboard/badge-speculative.svg" alt="Ускорение 6.9x от DFlash2 на Glimmer 1.5 b13559" width="32%" /></a>
+  <a href="assets/dashboard/badge-speculative.svg"><img src="assets/dashboard/badge-speculative.svg" alt="Ускорение 7.3x на Glimmer 1.5 glimmer-turbo (55.5 -> 404.9 tok/s)" width="32%" /></a>
 </p>
 
 </div>
@@ -41,7 +41,7 @@
 | :--- | :---: | :--- | :--- | :--- |
 | **Самый быстрый кодинг и агенты** | 1× 3090 | **Qwen4-35B-A3B** | **691,2 tok/s** (`seppia d1d7b4f`) · **697,1 warm** (`QE 2.5`) · **10 407 префилл** (`v0.8.2`) | `seppia` + DFlash2 или `QEngine 2.5.0` `B` INT4 |
 | **Максимум HumanEval** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **162/164 (98,8 %)** за 424 с, **97,0 tok/s** (`115,9` warm) | `maya-ds4` `tp2 uneven` + DSpark, `enable_thinking=false` |
-| **Лучшее качество + формат на 1 карте** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98,2 %)** HE `low`, **7/7** `panel`, **381,5 tok/s** (`372,0 @8`) | `llama.cpp b13559` `UD-IQ4_XS` + `dflash2 n_max=16` `-kvu` |
+| **Лучшее качество + формат на 1 карте** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98,2 %)** HE `low`, **7/7** `panel`, **404,9 tok/s** (`426,9` warm, **92,1** @91K) | **`glimmer-turbo`** `IQ4_XS` + `dflash-BF16` tree (`207 @1 / 375,4 @8`) |
 | **Контекст 1M на одной карте** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1 021K**, **136–166 tok/s**, 2/2 иголки, **префилл 9 622** (`v0.8.2`) | `seppia` + **`seal2` KV** (`int8` падает на 1M) |
 | **321B MoE на двух картах** | 2× 3090 | **GLM-5.3-Flash `Maya-S24`** | **69,3 tok/s** (+41 % к `Maya-M` 2×), **153/164** HE, префилл 2 088 | `maya` v1.2.32 MTP `--prefill 32768` |
 | **748B MoE высокий батч** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **117,8 tok/s** @8 (`109,0` с DSpark `tp2u`), **6/7** `panel`, 0/10 отказов | `maya-ds4` `tp1` **`--dspark none`** (или `tp2u` для solo) |
@@ -108,7 +108,16 @@
 | **`seppia`** | `d1d7b4f` / `v0.7.0` → **`v0.8.2`** (`cu134`) | Qwen4 `UD-IQ4_XS` + DF2 | Solo `int8`: `691,2 → 475,1` (`474,5` `--max-batch 1`); **холодный префилл 104K: `7 688 → 10 407` (+35 %)** / `seal2` **`9 622` (+36 %)**; **`seal2 512K @8`: `791,9 tok/s` (0 ошибок, починен краш `@4`!)**; `agent_serial` `9/9, 5,4 с`; `HE low` `151/164` | Мощный префилл и починка батча; регресс solo-декода |
 | **`QEngine`** | `2.2.0` / `2.4.0` → **`2.5.0`** (`2cfbac7`) | Qwen4 `B` и `A-KF` | `1× B`: `522,7 → 674,3 →` **`680,7` (`697,1` warm)**, `1 198,2 @8`, `1 655,5 @32`, 104K cold **`8 337 / 259,6`**; `1× A-KF`: `571,1 → 576,9` (`586,6` warm), 104K cold **`9 315 / 270,6`** (*171K `17 055–17 199` попал в prefix cache*). Из Stage 32 (`2.4.0`): **`915,9` TP3 B** и **`4 729,0 @48` сток** | **Новый лучший 1× QEngine**; `TP2 [1,2]` поймал ошибку P2P → откат на host-staged (`676,9` / `2 065,5 @32`) |
 | **`llamAmpere`** | `v0.9.0.5` → **`v0.9.1.2`** (`cuda12`) | Qwen4 и Glimmer 1.5 | Qwen4: `369,0 → 375,5` (`384,4` warm), B-tree `351,5 → 360,8`, 104K `3 319 / 208,2`. Glimmer: `311,1` solo, **`367,0 @8` (+13,6 % к `b13413`)**, **префилл 91K `1 343` (+6 %)** | Небольшой плюс на Qwen4; отличный батч и префилл на Glimmer |
-| **`llama.cpp`** | `b13413` (`cu132`) → **`b13559`** (`cu135`) | Glimmer 1.5 `IQ4_XS` + df2 | **`short_code`: `363,1 → 381,5 tok/s`** (**6,9×** к 55,5), B-tree `266,1` (`True`), **`batch 1/4/8`: `159,9 / 338,5 / 372,0` (+15,1 % @8)**, 91K `1 268 / 66,3` | **Новый чемпион Glimmer 1.5 (solo и @8)** |
+| **`llama.cpp`** | `b13413` (`cu132`) → **`b13559`** (`cu135`) | Glimmer 1.5 `IQ4_XS` + df2 | **`short_code`: `363,1 → 381,5 tok/s`** (**6,9×** к 55,5), B-tree `266,1` (`True`), **`batch 1/4/8`: `159,9 / 338,5 / 372,0` (+15,1 % @8)**, 91K `1 268 / 66,3` | Сильный апстрим-рост (побит `glimmer-turbo`) |
+
+## Новые движки декабря 2026 (найдено через `/last30days`)
+
+Сырые логи: [`results/new-engines-dec21/`](results/new-engines-dec21/). Оба прогона — **1× RTX 3090 (GPU 1, сток 0 MHz)** на уже скачанных `UD-IQ4_XS` весах.
+
+| Движок | Модель | `short_code` | `btree` | `club` T=.6 / T=0 | `batch 1/4/8` | `realdepth` (~91–104K) | `agent_serial` / HE | Вердикт |
+| :--- | :--- | ---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **[`qwen4_fast v0.4.1`](https://github.com/chenwainuo/qwen4_fast)** | Qwen4 `UD-IQ4_XS` (`.q4iq`, `262K int8`, `hybrid`) | `633,5 off` / `455,6 low` | `466,8` (`True`, 10 кл.) | **`308,3/505,2`** · **`299,5/510,7`** | **`564,9`** / `563,8` / `564,2` (1 слот) | `5 096 / 280,8` | `9/9, 6,0 с` · **`155/164 off` (`666,5` wall!)** | **Новый чемпион Qwen4 HE `off` и `club`** (+15,5 % HE wall, +19–25 % `club`) |
+| **[`glimmer-turbo`](https://github.com/NevermindNilas/glimmer-turbo)** | Glimmer 1.5 `IQ4_XS` + `dflash-BF16` (`tree` `-np 1` / `df2` `-np 8`) | **`404,9`** (`426,9` warm) / `396,5` | **`301,9`** (`True`, 10 кл.) | **`90,8/171,2`** · **`97,7/154,1`** | **`207,0 / 365,7 / 375,4`** | `1 233` / **`92,1`** (+39 %!) | **`9/9, 6,8 с`** (-13 %) | **Новый чемпион Glimmer 1.5 по всем 1× метрикам** (**7,3×** к 55,5) |
 
 ## Негативные результаты и ловушки замеров
 
