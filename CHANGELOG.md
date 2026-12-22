@@ -2,6 +2,14 @@
 
 All notable benchmark refreshes, engine additions, and repository changes are tracked here. Every headline metric links to sanitized raw probe output under `results/`.
 
+## 2026-12-22
+
+- **ReBAR 3× 32 GiB, ACS fix & `52.1 GB/s` BAR1 P2P (`docs/ds41-maya1235-rebar-p2p-dec22.md`, `results/ds41-dec22/`):**
+  - Enabled permanent **32 GiB BAR1** on GPU 1 (`0000:82:00.0`) via `geforce-bar1-resize` (`0fe3e4b2`, `--layout off --driver-option off`), fixed ACS root-port typo `0000:c0:01.1` → `0000:c0:03.1`, and set `memlock unlimited`.
+  - `p2pBandwidthLatencyTest`: **`26.30–26.40 GB/s`** uni (vs `11.26–11.77`), **`51.96–52.14 GB/s`** bi (vs `14.92–16.55`), **`1.03–1.06 us`** GPU-GPU latency (vs `11.44–16.02`), `owner_verify --peer` **6/6 PASS**, clean `dmesg`.
+- **DeepSeek-V4.1-Flash-1214 on `Project Maya v1.2.35` (`3× RTX 3090 TP3`):** Baseline `p8` **`148.6`** `short_code off`, **`3,314 / 80.8`** @102K, **`142.9` @8** (`182.2` @8 DSpark OFF), **161/164 (98.2 %)** HE `off` / **159/164 (97.0 %)** HE `low`, `9/9` agent (`p4` `79.0 tok/s`). Hypotheses `H1–H6` + `DS4_AR_P2P=1`: `p8` `reserve=600` **`154.5` @8 (+8.1 %)** & `club` T=0 **`93.7 / 132.8`**; `p1` `reserve=1700` full-VRAM P2P (`1,347.5 MB` GPU 0) **`174.8` peak** & **`2,972 / 84.5`** @83.6K.
+- **Qwen4-35B-A3B on `seppia v0.8.2` (`ddf065c`, CUDA 13.4, GPU 0):** Upgraded from `v0.6.4` (`cu132`) to **`Tree-DFlash2 int8 + Suffix`** (`l2_hints=ON`, `moe_mma=ON`, `mega_graph=ON`, PR #507, 40/40 VRAM): **`514.8 / 469.8`** code (**+17.3 %** vs `438.8`), **`242.0 / 246.1`** @40K think (`22.02 GiB`, `320 W` runtime PL).
+
 ## 2026-12-21
 
 - **Extended 1× RTX 3090 models & engine upgrades (`docs/new-models-dec21.md`, `results/new-models-dec21/`):**
