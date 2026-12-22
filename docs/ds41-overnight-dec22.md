@@ -18,4 +18,4 @@ Maya speed rows use the DSpark and full BAR1 P2P configuration (`reserve=1700`, 
 - **llamAmpere** offloaded routed experts to host RAM and allocated 35,169 MiB of GPU expert cache. It did not reach the 35 tok/s screening threshold, so the extended suite was skipped.
 - **llama.cpp** hit two configuration failures. Its fitter rejected `-kvu`. Its server logged that `-ngl 99` prevented auto-fitting, then failed to allocate 37,534 MiB on CUDA0. Performance was unmeasured.
 
-[Sanitized log excerpts](../results/ds41-dec22/overnight/) · [Earlier Maya and ReBAR results](ds41-maya1235-rebar-p2p-dec22.md) · [Full overnight report and probes](https://github.com/sayomiyori/3x3090-moe-flash-lab/blob/main/results/ds4_dec22/overnight/README.md)
+[Sanitized log excerpts](../results/ds41-dec22/overnight/) · [December 23 GGUF timeline and expert transfers](ds41-gguf-dec23.md) · [Earlier Maya and ReBAR results](ds41-maya1235-rebar-p2p-dec22.md) · [Full overnight report and probes](https://github.com/sayomiyori/3x3090-moe-flash-lab/blob/main/results/ds4_dec22/overnight/README.md)
