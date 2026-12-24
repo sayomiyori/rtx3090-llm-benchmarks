@@ -2,6 +2,10 @@
 
 All notable benchmark refreshes, engine additions, and repository changes are tracked here. Every headline metric links to sanitized raw probe output under `results/`.
 
+## 2026-12-23
+
+- **DeepSeek-V4.1-Flash-1214 overnight on 3× RTX 3090.** NInfer-all completed the extended suite (120.4 tok/s short code, 156.7 tok/s at eight streams, 162/164 HumanEval `low`). llamAmpere reached 22.7 tok/s short code and completed screening. llama.cpp failed to start due to a CUDA allocation error. [Comparison and timing notes](docs/ds41-overnight-dec22.md).
+
 ## 2026-12-22
 
 - **ReBAR 3× 32 GiB, ACS fix & `52.1 GB/s` BAR1 P2P (`docs/ds41-maya1235-rebar-p2p-dec22.md`, `results/ds41-dec22/`):**

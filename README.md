@@ -42,6 +42,7 @@
 - **Interactive web dashboard & filterable tables:** [sayomiyori.github.io/rtx3090-llm-benchmarks](https://sayomiyori.github.io/rtx3090-llm-benchmarks/)
 - **Machine-readable dataset:** [`benchmarks/results.json`](benchmarks/results.json) · **AI agent index:** [`llms.txt`](llms.txt)
 - **Honest rules:** Every number carries exact GPU count, engine, weights, drafter, reasoning effort, context depth, and counting method. Stock clocks and reversible `+1000 MHz` GDDR6X OC are strictly separated. Negative results, crashes, and discarded contaminated runs are published openly.
+- **Dec 22–23 overnight on 3× RTX 3090.** NInfer-all reached 156.7 tok/s at eight streams and 162/164 on HumanEval `low`. Maya led short-code decode (144.2 vs 120.4 tok/s) and the ~83.6K request (32.1 vs 60.6 s, different reasoning settings). llamAmpere scored 22.7 tok/s short code; llama.cpp hit CUDA OOM during startup. [Report and logs](docs/ds41-overnight-dec22.md).
 - **Latest (2026-12-22):** Permanent **3× 32 GiB BAR1** + ACS `0000:c0:03.1` fix → **`51.96–52.14 GB/s` bi / `1.03–1.06 us`** P2P; **DeepSeek-V4.1-Flash-1214** on `Maya v1.2.35` TP3 (`154.5 @8` / `182.2` no-DSpark / `174.8` peak full-VRAM P2P); **Qwen4** on `seppia v0.8.2` `ddf065c` `Tree-DFlash2 int8` (`514.8` code, +17.3 %). Details: [`docs/ds41-maya1235-rebar-p2p-dec22.md`](docs/ds41-maya1235-rebar-p2p-dec22.md).
 
 ---
