@@ -2,6 +2,10 @@
 
 All notable benchmark refreshes, engine additions, and repository changes are tracked here. Every headline metric links to sanitized raw probe output under `results/`.
 
+## 2026-12-24
+
+- **Three-GPU llama.cpp retest.** The corrected b13598 profile reached 29.6 tok/s on short code. b13683 reached 58.1 tok/s, 87.7 tok/s at eight streams and 7/7 panel with an automatically sized 20,626 MiB expert cache. [Timings and comparison with Maya](docs/ds41-llama-fit-dec24.md).
+
 ## 2026-12-23
 
 - **DeepSeek-V4.1-Flash-1214 overnight on 3× RTX 3090.** NInfer-all completed the extended suite (120.4 tok/s short code, 156.7 tok/s at eight streams, 162/164 HumanEval `low`). llamAmpere reached 22.7 tok/s short code and completed screening. llama.cpp failed to start due to a CUDA allocation error. [Comparison and timing notes](docs/ds41-overnight-dec22.md).
