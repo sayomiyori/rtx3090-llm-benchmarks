@@ -5,6 +5,7 @@ All notable benchmark refreshes, engine additions, and repository changes are tr
 ## 2026-12-24
 
 - **Three-GPU llama.cpp retest.** The corrected b13598 profile reached 29.6 tok/s on short code. b13683 reached 58.1 tok/s, 87.7 tok/s at eight streams and 7/7 panel with an automatically sized 20,626 MiB expert cache. [Timings and comparison with Maya](docs/ds41-llama-fit-dec24.md).
+- **DeepSeek engine updates.** NInfer-all 2026-12-24.5 reached 172.0 tok/s at eight streams (+9.8%). Maya v1.2.39 produced 148.3 tok/s short code and finished the ~83.6K request in 32.0 s. llamAmpere v0.9.3 reached 22.6 tok/s short code and 62.4 tok/s at eight streams. [Comparison and probe logs](docs/ds41-llama-fit-dec24.md).
 
 ## 2026-12-23
 
