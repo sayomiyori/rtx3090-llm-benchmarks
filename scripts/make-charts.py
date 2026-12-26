@@ -121,7 +121,7 @@ def make_hero() -> None:
         out.append(f'    <text x="16" y="{my + 22}" class="s" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(m["name"])}</text>')
         out.append(f'    <text x="16" y="{my + 40}" class="m" font-size="10" fill="{MUTED}">{esc(m["meta"])}</text>')
         out.append(f'    <text x="364" y="{my + 31}" text-anchor="end" class="m" font-size="12" font-weight="600" fill="{m["color"]}">{esc(m["stat"])}</text>')
-    out.append(f'    <text x="189" y="294" text-anchor="middle" class="m" font-size="8.4" fill="{DIM}">seppia · QEngine 2.5 · qwen4_fast · glimmer-turbo · Maya</text>')
+    out.append(f'    <text x="189" y="294" text-anchor="middle" class="m" font-size="8.4" fill="{DIM}">seppia v0.8.6 · QEngine 2.5 · qwen4_fast · Maya · NInfer</text>')
     out.append("  </g>")
     out.append("</svg>")
     (ASSETS / "hero-banner.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -154,7 +154,7 @@ def make_social_preview() -> None:
   </g>""",
         f'  <text x="64" y="168" class="m" font-size="60" font-weight="700" letter-spacing="-2" fill="{TEXT}">rtx3090-llm-benchmarks</text>',
         f'  <text x="64" y="218" class="s" font-size="24" fill="{SUB}">Qwen4 · Glimmer 1.5 · GLM-5.3-Flash · DeepSeek-V4.1-Flash-1214</text>',
-        f'  <text x="64" y="254" class="m" font-size="16" fill="{MUTED}">1×, 2× &amp; 3× RTX 3090 (sm_86) · BAR1 P2P 26.4 GB/s · EPYC 7543 · 503 GiB RAM</text>',
+        f'  <text x="64" y="254" class="m" font-size="16" fill="{MUTED}">1×, 2× &amp; 3× RTX 3090 (sm_86) · 3×32 GiB BAR1 P2P (52.1 GB/s bi) · EPYC 7543 · 503 GiB RAM</text>',
     ]
     cards = [
         ("915.9", "tok/s", "PEAK SOLO", "Qwen4 TP3 P2P", "#EF4444"),
@@ -174,10 +174,10 @@ def make_social_preview() -> None:
 
     # Bottom strip of 4 model pills
     pills = [
-        ("Qwen4-35B-A3B", "691 / 916 tok/s", "#EF4444"),
+        ("Qwen4-35B-A3B", "691 / 916 · 1,330 @8", "#EF4444"),
         ("Glimmer 1.5 30B", "404.9 tok/s · 375 @8", "#38BDF8"),
         ("GLM-5.3-Flash 321B", "69.3 S24 · 95.5 @8", "#A78BFA"),
-        ("DS4.1-Flash 748B", "98.8% HE · 118 @8", "#F59E0B"),
+        ("DS4.1-Flash 748B", "98.8% HE · 182 @8 TP3", "#F59E0B"),
     ]
     pw, pg = 256, 16
     for i, (name, stat, col) in enumerate(pills):
@@ -187,7 +187,7 @@ def make_social_preview() -> None:
         out.append(f'  <text x="{px + 36}" y="{py + 25}" class="s" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(name)}</text>')
         out.append(f'  <text x="{px + 36}" y="{py + 44}" class="m" font-size="11.5" fill="{MUTED}">{esc(stat)}</text>')
 
-    out.append(f'  <text x="64" y="606" class="m" font-size="12.2" fill="{DIM}">seppia · QEngine 2.4/2.5 · qwen4_fast v0.4.1 · glimmer-turbo · Maya v1.2.32 · llama.cpp b13559 · MIT</text>')
+    out.append(f'  <text x="64" y="606" class="m" font-size="12.2" fill="{DIM}">seppia v0.8.6-pre · QEngine 2.4/2.5 · qwen4_fast · glimmer-turbo · Maya v1.2.35–39 · NInfer-all · MIT</text>')
     out.append("</svg>")
     (ASSETS / "social-preview.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 

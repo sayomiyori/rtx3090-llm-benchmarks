@@ -28,13 +28,13 @@
 
 ---
 
-**Опорный хаб бенчмарков локальных LLM на RTX 3090 — посмотри сюда до того, как крутить первый флаг.** Четыре открытые модели — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)** и **DeepSeek-V4.1-Flash-1214 (748B)** — замерены в лоб на **1×, 2× и 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, BAR1 P2P 26.37 GB/s, без NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** на семи движках (`seppia d1d7b4f & v0.8.2`, `QEngine 2.2.0 / 2.4.0 / 2.5.0`, `Project Maya v1.2.32`, `llama.cpp b13413 & b13559`, `llamAmpere v0.9.0.5 / v0.9.1.2`, `Strata`, `vLLM 0.34.0`).
+**Опорный хаб бенчмарков локальных LLM на RTX 3090 — посмотри сюда до того, как крутить первый флаг.** Четыре открытые модели — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)** и **DeepSeek-V4.1-Flash-1214 (748B)** — замерены в лоб на **1×, 2× и 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, 3×32 GiB BAR1 P2P 52,1 GB/s bi / 26,4 GB/s uni, без NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** более чем на 10 движках (`seppia d1d7b4f–v0.8.6-pre`, `QEngine 2.2.0–2.5.0`, `qwen4_fast v0.4.1`, `Project Maya v1.2.32–1.2.39`, `NInfer-all`, `glimmer-turbo`, `chonk.cpp v1.2.2`, `llama.cpp b13413–b13683`, `llamAmpere v0.9.0.5–v0.9.2.2`, `Strata`, `vLLM 0.34.0`).
 
 - **Интерактивный сайт с фильтрами:** [sayomiyori.github.io/rtx3090-llm-benchmarks](https://sayomiyori.github.io/rtx3090-llm-benchmarks/)
 - **Машиночитаемые данные:** [`benchmarks/results.json`](benchmarks/results.json) · **Индекс для AI-агентов:** [`llms.txt`](llms.txt)
 - **Честные правила:** рядом с каждой цифрой указаны число GPU, движок, веса, драфтер, уровень рассуждений, глубина контекста и способ подсчёта. Сток и обратимый разгон памяти `+1000 MHz` разделены. Все негативные результаты и отброшенные прогоны опубликованы открыто.
-- **Ночной прогон 22–23 декабря на 3× RTX 3090.** NInfer-all показал 156,7 tok/s на восьми потоках и 162/164 в HumanEval `low`. Maya быстрее на коротком коде (144,2 против 120,4 tok/s) и запросе на ~83,6K (32,1 против 60,6 с, разные режимы мышления). llamAmpere показал 22,7 tok/s на коротком коде. llama.cpp столкнулся с CUDA OOM при старте. [Отчёт и логи](docs/ds41-overnight-dec22.md).
-- **Свежее (22.12.2026):** постоянный **BAR1 3× 32 GiB** и фикс ACS `0000:c0:03.1` (**`51,96–52,14 GB/s` bi / `1,03–1,06 мкс`** P2P); **DeepSeek-V4.1-Flash-1214** на `Maya v1.2.35` TP3 (`154,5 @8` / `182,2` без DSpark / пик `174,8` при полном P2P в VRAM); **Qwen4** на `seppia v0.8.2` `ddf065c` `Tree-DFlash2 int8` (`514,8` код, +17,3 %). Подробности: [`docs/ds41-maya1235-rebar-p2p-dec22.md`](docs/ds41-maya1235-rebar-p2p-dec22.md).
+- **Свежее по Qwen4 (`25–26.12.2026`, `seppia v0.8.5` и `v0.8.6-pre`):** на 1× RTX 3090 `seppia v0.8.5` вышел на **`1 330,4 tok/s @8`** (`int8` 262K, выше 1-GPU `QEngine 2.5.0 B @8`) и **`155/164 (94,5 %)` HumanEval `off` за `41,1 с` (`800,4` agg wall)**, но словил 9,4× регрессию префилла SealKV (`#605`). `seppia v0.8.6-pre` (`62c734ba`, `cu135`) **починил `#605`** (`7 665` @104K `seal2` / `6 295` @214K `1M`) и поднял батч `seal2 512K` до **`1 255,2 @4` / `1 206,2 @8`**. Полный 35-этапный лог: [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab).
+- **Свежее по DS4.1 на 3× RTX 3090 TP3 (`22–24.12.2026`):** постоянный **BAR1 3× 32 GiB** и фикс ACS `0000:c0:03.1` дали **`51,96–52,14 GB/s` bi / `1,03–1,06 мкс`** P2P. **DeepSeek-V4.1-Flash-1214** на `Maya v1.2.35–1.2.39` TP3 показал **`157,9` соло (`175,6` пик)**, **`154,5 @8` с DSpark / `182,2 @8` без DSpark**, **`3 452 / 81,6` @102K**, **`161/164` HE `off` за `291,9 с`** и **`32,0 с` @83,6K**; **`NInfer-all 2026-12-24.5`** — **`172,0 @8`** и **`162/164` HE `low`**; исправленный **`llama.cpp b13683`** — `58,1 tok/s`. Подробности: [`docs/ds41-maya1235-rebar-p2p-dec22.md`](docs/ds41-maya1235-rebar-p2p-dec22.md), [`docs/ds41-overnight-dec22.md`](docs/ds41-overnight-dec22.md), [`docs/ds41-llama-fit-dec24.md`](docs/ds41-llama-fit-dec24.md).
 
 ---
 
@@ -42,12 +42,12 @@
 
 | Задача | Железо | Победитель | Ключевые цифры | Конфиг |
 | :--- | :---: | :--- | :--- | :--- |
-| **Самый быстрый кодинг и агенты** | 1× 3090 | **Qwen4-35B-A3B** | **691,2 tok/s** (`seppia d1d7b4f`) · **697,1 warm** (`QE 2.5`) · **10 407 префилл** (`v0.8.2`) | `seppia` + DFlash2 или `QEngine 2.5.0` `B` INT4 |
-| **Максимум HumanEval** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **162/164 (98,8 %)** за 424 с, **97,0 tok/s** (`115,9` warm) | `maya-ds4` `tp2 uneven` + DSpark, `enable_thinking=false` |
+| **Самый быстрый кодинг и агенты** | 1× 3090 | **Qwen4-35B-A3B** | **691,2 tok/s** (`seppia d1d7b4f`) · **1 330,4 @8** и **800,4 HE wall (41,1 с)** (`v0.8.5`) · **10 407 префилл** (`v0.8.2`) | `seppia` (`v0.8.2`–`v0.8.6-pre`) / `qwen4_fast v0.4.1` / `QEngine 2.5.0` |
+| **Максимум HumanEval** | 2× / 3× 3090 | **DeepSeek-V4.1-Flash-1214** | **162/164 (98,8 %)** (`Maya 2× off` 424 с и `NInfer 3× low`), **157,9 соло / 182,2 @8** (`Maya TP3`) | `maya-ds4` `tp3` (`DS4_AR_P2P=1`) или `tp2u`, `NInfer-all` |
 | **Лучшее качество + формат на 1 карте** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98,2 %)** HE `low`, **7/7** `panel`, **404,9 tok/s** (`426,9` warm, **92,1** @91K) | **`glimmer-turbo`** `IQ4_XS` + `dflash-BF16` tree (`207 @1 / 375,4 @8`) |
 | **Контекст 1M на одной карте** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1 021K**, **136–166 tok/s**, 2/2 иголки, **префилл 9 622** (`v0.8.2`) | `seppia` + **`seal2` KV** (`int8` падает на 1M) |
 | **321B MoE на двух картах** | 2× 3090 | **GLM-5.3-Flash `Maya-S24`** | **69,3 tok/s** (+41 % к `Maya-M` 2×), **153/164** HE, префилл 2 088 | `maya` v1.2.32 MTP `--prefill 32768` |
-| **748B MoE высокий батч** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **117,8 tok/s** @8 (`109,0` с DSpark `tp2u`), **6/7** `panel`, 0/10 отказов | `maya-ds4` `tp1` **`--dspark none`** (или `tp2u` для solo) |
+| **748B MoE высокий батч** | 2× / 3× 3090 | **DeepSeek-V4.1-Flash-1214** | **182,2 @8** (`Maya TP3` без DSpark) · **172,0 @8** (`NInfer TP3`) · **117,8 @8** (2× `tp1`) | `maya-ds4` TP3 (`DS4_TP_UNEVEN_HEADS=1`) / `NInfer-all` |
 | **Максимум TP3 и мультиагентного флота** | 3× 3090 | **Qwen4-35B-A3B** | **915,9** TP3 P2P (`953,2` пик) · **4 729,0 tok/s @48 сток** | `QEngine 2.4.0` `--replicas 0` (TP3) или `--replicas 3` (`B`) |
 
 ---
@@ -152,7 +152,7 @@
 
 ## Соседние репозитории
 
-- [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) — 30 этапов Qwen4, скрипты BAR1 P2P DKMS, `1M seal2`, `QEngine --replicas 3`
+- [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) — 35 этапов Qwen4 (8 движков, `seppia v0.8.5`/`v0.8.6-pre`), скрипты BAR1 P2P DKMS, `1M seal2`, `QEngine --replicas 3`
 - [`glimmer15-lab`](https://github.com/sayomiyori/glimmer15-lab) — полный свип Muse Glimmer 1.5 (`n_max=3..32`, `Q4_K_XL`, `Q8_0`)
 - [`3x3090-moe-flash-lab`](https://github.com/sayomiyori/3x3090-moe-flash-lab) — GLM-5.3-Flash (`Maya-M` + `Maya-S24`) и DeepSeek-V4.1-Flash-1214 (`Maya-XS`)
 - [`rtx3090-videogen-lab`](https://github.com/sayomiyori/rtx3090-videogen-lab) · [`3x3090-ai-lab`](https://github.com/sayomiyori/3x3090-ai-lab)

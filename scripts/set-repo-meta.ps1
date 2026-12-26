@@ -1,4 +1,4 @@
-# Sets SEO About description, homepage URL, and 20 topics across the 3 benchmark repos via `gh api`.
+# Sets SEO About description, homepage URL, and 20 topics across the 4 benchmark repos via `gh api`.
 $ErrorActionPreference = "Stop"
 
 function Set-RepoSeo {
@@ -8,6 +8,8 @@ function Set-RepoSeo {
     [string]$Homepage,
     [string[]]$Topics
   )
+  if ($Description.Length -gt 350) { throw "$Repo description exceeds 350 chars ($($Description.Length))" }
+  if ($Topics.Count -gt 20) { throw "$Repo topics exceed GitHub limit of 20 ($($Topics.Count))" }
   Write-Host "=== $Repo ==="
   if ($Homepage) {
     gh api -X PATCH "repos/$Repo" -f description="$Description" -f homepage="$Homepage" | Out-Null
@@ -31,13 +33,24 @@ function Set-RepoSeo {
 
 Set-RepoSeo `
   -Repo "sayomiyori/rtx3090-llm-benchmarks" `
-  -Description "RTX 3090 (1x-3x, BAR1 P2P) LLM benchmarks: Qwen4-35B-A3B (916 TP3, 4,729 @48 stock, 10.4K prefill, 666 HE wall), Glimmer 1.5 (404.9/426.9 glimmer-turbo, 375 @8), GLM-5.3-Flash 321B & DeepSeek-V4.1-Flash-1214 748B (98.8% HE off)." `
+  -Description "RTX 3090 (1x-3x, 3x32 GiB BAR1 P2P) LLM benchmarks: Qwen4-35B-A3B (916 TP3, 4,729 @48, 1,330 @8 1x), Glimmer 1.5 (404.9 glimmer-turbo), GLM-5.3-Flash 321B & DeepSeek-V4.1-Flash 748B (158 solo / 182 @8 TP3, 98.8% HE)." `
   -Homepage "https://sayomiyori.github.io/rtx3090-llm-benchmarks/" `
   -Topics @(
     "rtx-3090", "rtx3090", "local-llm", "llm-benchmarks", "llm-inference",
     "inference-benchmark", "qwen4", "glimmer", "glm-5", "deepseek-v4",
     "mixture-of-experts", "moe", "speculative-decoding", "dflash2", "llama-cpp",
     "seppia", "qengine", "project-maya", "pcie-p2p", "long-context"
+  )
+
+Set-RepoSeo `
+  -Repo "sayomiyori/qwen4-35b-a3b-lab" `
+  -Description "Qwen4-35B-A3B on 1x-3x RTX 3090 (35 stages, 8 engines, 3x32 GiB BAR1 P2P): 691 tok/s 1x, 1,330 @8 seppia v0.8.5, #605 fix in v0.8.6-pre, 916 TP3, 4,729 @48 stock, 94.5% HumanEval (41s), 1M seal2 KV." `
+  -Homepage "https://sayomiyori.github.io/rtx3090-llm-benchmarks/" `
+  -Topics @(
+    "qwen4", "qwen4-35b-a3b", "rtx-3090", "rtx3090", "local-llm",
+    "llm-benchmarks", "llm-inference", "seppia", "qengine", "dflash2",
+    "sealkv", "speculative-decoding", "pcie-p2p", "rebar", "long-context",
+    "1m-context", "humaneval", "quantization", "gguf", "cuda"
   )
 
 Set-RepoSeo `
@@ -53,7 +66,7 @@ Set-RepoSeo `
 
 Set-RepoSeo `
   -Repo "sayomiyori/3x3090-moe-flash-lab" `
-  -Description "GLM-5.3-Flash (321B-A18B: Maya-M 95.5 @8 & Maya-S24 69.3 tok/s on 2x3090) and DeepSeek-V4.1-Flash-1214 (748B: 98.8% HE off, 97-118 tok/s on 2x3090) on Project Maya v1.2.32." `
+  -Description "GLM-5.3-Flash (321B-A18B: Maya-M 95.5 @8 & S24 69.3 2x) and DeepSeek-V4.1-Flash-1214 (748B: Maya TP3 158 solo / 182 @8, NInfer 172 @8, 98.8% HE) on 1x-3x RTX 3090 (3x32 GiB BAR1 P2P)." `
   -Homepage "https://github.com/sayomiyori/rtx3090-llm-benchmarks" `
   -Topics @(
     "glm-5", "glm-5-3-flash", "deepseek-v4", "deepseek", "project-maya",

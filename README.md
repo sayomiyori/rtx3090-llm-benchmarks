@@ -37,13 +37,13 @@
 
 ---
 
-**The reference RTX 3090 local LLM benchmark hub before you tune a single flag.** Four frontier open-weight models — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)**, and **DeepSeek-V4.1-Flash-1214 (748B)** — measured head-to-head on **1×, 2×, and 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, BAR1 P2P at 26.37 GB/s, no NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** across seven inference engines (`seppia d1d7b4f & v0.8.2`, `QEngine 2.2.0 / 2.4.0 / 2.5.0`, `Project Maya v1.2.32`, `llama.cpp b13413 & b13559`, `llamAmpere v0.9.0.5 / v0.9.1.2`, `Strata`, `vLLM 0.34.0`).
+**The reference RTX 3090 local LLM benchmark hub before you tune a single flag.** Four frontier open-weight models — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)**, and **DeepSeek-V4.1-Flash-1214 (748B)** — measured head-to-head on **1×, 2×, and 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, 3×32 GiB BAR1 P2P at 52.1 GB/s bi / 26.4 GB/s uni, no NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** across 10+ inference engines (`seppia d1d7b4f–v0.8.6-pre`, `QEngine 2.2.0–2.5.0`, `qwen4_fast v0.4.1`, `Project Maya v1.2.32–1.2.39`, `NInfer-all`, `glimmer-turbo`, `chonk.cpp v1.2.2`, `llama.cpp b13413–b13683`, `llamAmpere v0.9.0.5–v0.9.2.2`, `Strata`, `vLLM 0.34.0`).
 
 - **Interactive web dashboard & filterable tables:** [sayomiyori.github.io/rtx3090-llm-benchmarks](https://sayomiyori.github.io/rtx3090-llm-benchmarks/)
 - **Machine-readable dataset:** [`benchmarks/results.json`](benchmarks/results.json) · **AI agent index:** [`llms.txt`](llms.txt)
 - **Honest rules:** Every number carries exact GPU count, engine, weights, drafter, reasoning effort, context depth, and counting method. Stock clocks and reversible `+1000 MHz` GDDR6X OC are strictly separated. Negative results, crashes, and discarded contaminated runs are published openly.
-- **Dec 22–23 overnight on 3× RTX 3090.** NInfer-all reached 156.7 tok/s at eight streams and 162/164 on HumanEval `low`. Maya led short-code decode (144.2 vs 120.4 tok/s) and the ~83.6K request (32.1 vs 60.6 s, different reasoning settings). llamAmpere scored 22.7 tok/s short code; llama.cpp hit CUDA OOM during startup. [Report and logs](docs/ds41-overnight-dec22.md).
-- **Latest (2026-12-22):** Permanent **3× 32 GiB BAR1** + ACS `0000:c0:03.1` fix → **`51.96–52.14 GB/s` bi / `1.03–1.06 us`** P2P; **DeepSeek-V4.1-Flash-1214** on `Maya v1.2.35` TP3 (`154.5 @8` / `182.2` no-DSpark / `174.8` peak full-VRAM P2P); **Qwen4** on `seppia v0.8.2` `ddf065c` `Tree-DFlash2 int8` (`514.8` code, +17.3 %). Details: [`docs/ds41-maya1235-rebar-p2p-dec22.md`](docs/ds41-maya1235-rebar-p2p-dec22.md).
+- **Latest Qwen4 (`2026-12-25 / 2026-12-26`, `seppia v0.8.5` & `v0.8.6-pre`):** On 1× RTX 3090, `seppia v0.8.5` reached **`1,330.4 tok/s @8`** (`int8` 262K, beating 1-card `QEngine 2.5.0 B @8`) and **`155/164 (94.5 %)` HumanEval `off` in `41.1 s` (`800.4` agg wall)**, while hitting the 9.4× SealKV prefill regression (`#605`). `seppia v0.8.6-pre` (`62c734ba`, `cu135`) **fixed `#605`** (`7,665` @104K `seal2` / `6,295` @214K `1M`) and lifted `seal2 512K` batch to **`1,255.2 @4` / `1,206.2 @8`**. Full 35-stage log: [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab).
+- **Latest DS4.1 on 3× RTX 3090 TP3 (`2026-12-22 / 2026-12-24`):** Permanent **3× 32 GiB BAR1** + ACS `0000:c0:03.1` fix delivered **`51.96–52.14 GB/s` bi / `1.03–1.06 us`** P2P. **DeepSeek-V4.1-Flash-1214** on `Maya v1.2.35–1.2.39` TP3 reached **`157.9` solo (`175.6` peak)**, **`154.5 @8` DSpark / `182.2 @8` DSpark OFF**, **`3,452 / 81.6` @102K**, **`161/164` HE `off` in `291.9 s`**, and **`32.0 s` @83.6K**; **`NInfer-all 2026-12-24.5`** hit **`172.0 @8`** and **`162/164` HE `low`**; corrected **`llama.cpp b13683`** reached `58.1 tok/s`. Details: [`docs/ds41-maya1235-rebar-p2p-dec22.md`](docs/ds41-maya1235-rebar-p2p-dec22.md), [`docs/ds41-overnight-dec22.md`](docs/ds41-overnight-dec22.md), [`docs/ds41-llama-fit-dec24.md`](docs/ds41-llama-fit-dec24.md).
 
 ---
 
@@ -51,12 +51,12 @@
 
 | Goal | Hardware | Winner | Key Verified Numbers | Exact Setup |
 | :--- | :---: | :--- | :--- | :--- |
-| **Fastest solo coding & agents** | 1× 3090 | **Qwen4-35B-A3B** | **691.2 tok/s** (`seppia d1d7b4f`) · **666.5 HE wall** (`qwen4_fast`) · **10,407 prefill** (`v0.8.2`) | `seppia` / `qwen4_fast v0.4.1` / `QEngine 2.5.0` |
-| **Highest HumanEval accuracy** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **162/164 (98.8 %)** in 424 s, **97.0 tok/s** (`115.9` warm) | `maya-ds4` `tp2 uneven` + DSpark, `enable_thinking=false` |
+| **Fastest solo coding & agents** | 1× 3090 | **Qwen4-35B-A3B** | **691.2 tok/s** (`seppia d1d7b4f`) · **1,330.4 @8** &amp; **800.4 HE wall (41.1 s)** (`v0.8.5`) · **10,407 prefill** (`v0.8.2`) | `seppia` (`v0.8.2`–`v0.8.6-pre`) / `qwen4_fast v0.4.1` / `QEngine 2.5.0` |
+| **Highest HumanEval accuracy** | 2× / 3× 3090 | **DeepSeek-V4.1-Flash-1214** | **162/164 (98.8 %)** (`Maya 2× off` 424 s &amp; `NInfer 3× low`), **157.9 solo / 182.2 @8** (`Maya TP3`) | `maya-ds4` `tp3` (`DS4_AR_P2P=1`) or `tp2u`, `NInfer-all` |
 | **Best 1× 3090 quality + format** | 1× 3090 | **Muse Glimmer 1.5 30B** | **161/164 (98.2 %)** HE `low`, **7/7** `panel`, **404.9 tok/s** (`426.9` warm, **92.1** @91K) | **`glimmer-turbo`** `IQ4_XS` + `dflash-BF16` tree (`207 @1 / 375.4 @8`) |
 | **1M context on one card** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1,021K**, **136–166 tok/s**, 2/2 needles, **9,622 prefill** (`v0.8.2`) | `seppia` + **`seal2` KV** (`int8` crashes at 1M) |
 | **Giant 321B MoE on 2 cards** | 2× 3090 | **GLM-5.3-Flash `Maya-S24`** | **69.3 tok/s** (+41 % vs `Maya-M` 2×), **153/164** HE, 2,088 prefill | `maya` v1.2.32 MTP `--prefill 32768` |
-| **Giant 748B MoE high batch** | 2× 3090 | **DeepSeek-V4.1-Flash-1214** | **117.8 tok/s** @8 (`109.0` w/ DSpark `tp2u`), **6/7** `panel`, 0/10 refusals | `maya-ds4` `tp1` **`--dspark none`** (or `tp2u` for solo) |
+| **Giant 748B MoE high batch** | 2× / 3× 3090 | **DeepSeek-V4.1-Flash-1214** | **182.2 @8** (`Maya TP3` DSpark OFF) · **172.0 @8** (`NInfer TP3`) · **117.8 @8** (2× `tp1`) | `maya-ds4` TP3 (`DS4_TP_UNEVEN_HEADS=1`) / `NInfer-all` |
 | **Max solo TP3 & multi-agent fleet** | 3× 3090 | **Qwen4-35B-A3B** | **915.9** TP3 P2P (`953.2` peak) · **4,729.0 tok/s @48 stock** | `QEngine 2.4.0` `--replicas 0` (TP3) or `--replicas 3` (`B`) |
 
 ---
@@ -193,9 +193,10 @@ Full engineering ledger: [`docs/negative-results.md`](docs/negative-results.md).
 5. **`ngram-mod` memorization:** Printed 363.7 tok/s (100 % acceptance) on repeated `short_code` prompts — discarded.
 6. **`realdepth_probe.py` TTFT bug:** Previously ignored `reasoning_content` tokens, inflating no-drafter Glimmer to 185 tok/s. Fixed in [`bench/realdepth_probe.py`](bench/realdepth_probe.py) and re-measured.
 7. **`DS4_YOCO_CONE=1`:** No prefill gain at 102K (`1,880` vs `1,886` tok/s).
-8. **3×3090 `tp2` fails & `tp3` untested:** `3` GPUs cannot divide `tp=2`. `tp3` requires `DS4_TP_UNEVEN_HEADS=1` (`64` heads / `8` groups).
-9. **Discarded GPU 0 conflict runs:** Two mid-session 3×3090 DS4 runs collided with an unrelated agent process on GPU 0 and were excluded completely; all published DS4 probes ran cleanly on GPUs `[1,2]`.
-10. **Third-party 1,039 tok/s claim:** Did not reproduce on its own `c1json` harness (`553.9` max copy-heavy, `205–217` tool/free).
+8. **3×3090 `tp2` fails (`tp3` needs `DS4_TP_UNEVEN_HEADS=1`):** `3` GPUs cannot divide `tp=2`. `tp3` requires `DS4_TP_UNEVEN_HEADS=1` (`64` heads / `8` groups) and was verified Dec 22–24 at `157.9` solo / `154.5–182.2 @8` on `Maya v1.2.35–1.2.39`.
+9. **Discarded Dec 20 GPU 0 conflict runs:** Two mid-session Dec 20 3×3090 DS4 runs collided with an unrelated agent process on GPU 0 and were excluded completely; Dec 20 DS4 probes ran cleanly on GPUs `[1,2]`, and Dec 22–24 3×3090 TP3 runs used all 3 GPUs cleanly with GPU 0 idle.
+10. **`seppia v0.8.5` `#605` SealKV prefill regression (fixed in `v0.8.6-pre`):** `v0.8.5` slowed SealKV 104K prefill 9.4× (`102.6 s` / `1,017 tok/s`) across `seal2`/`seal3`/`seal4`/`seal42` while `int8` stayed fast (`10.6 s`). `v0.8.6-pre` (`62c734ba`) restored `13.6 s` (`7,665 tok/s`, 7.5× fix) and lifted `seal2 @4` to `1,255.2`; `--gpu-plan` pinning (`#639`) remains open.
+11. **Third-party 1,039 tok/s claim:** Did not reproduce on its own `c1json` harness (`553.9` max copy-heavy, `205–217` tool/free).
 
 ---
 
@@ -224,7 +225,7 @@ MAYA_GLM_PCIE_SHARE=0.25 python maya.py --config maya-glm-m-p32k.json --port 809
 - **Docs:** [`docs/methodology.md`](docs/methodology.md) · [`docs/engines.md`](docs/engines.md) · [`docs/negative-results.md`](docs/negative-results.md) · [`benchmarks/results.json`](benchmarks/results.json) · [`llms.txt`](llms.txt)
 - **Raw Data:** [`results/glimmer15/`](results/glimmer15/) (111 files) · [`results/moe-flash/`](results/moe-flash/) (94 files) · [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/) (48 files) · [`results/new-engines-dec21/`](results/new-engines-dec21/) (`qwen4_fast v0.4.1` & `glimmer-turbo`)
 - **Sibling Labs:**
-  - [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) — full 30-stage Qwen4 log, BAR1 P2P DKMS scripts, 1M `seal2`, `QEngine --replicas 3`
+  - [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) — full 35-stage Qwen4 log (8 engines, `seppia v0.8.5`/`v0.8.6-pre`), BAR1 P2P DKMS scripts, 1M `seal2`, `QEngine --replicas 3`
   - [`glimmer15-lab`](https://github.com/sayomiyori/glimmer15-lab) — full Muse Glimmer 1.5 sweep (`n_max=3..32`, `Q4_K_XL`, `Q8_0`, reasoning levels)
   - [`3x3090-moe-flash-lab`](https://github.com/sayomiyori/3x3090-moe-flash-lab) — GLM-5.3-Flash (`Maya-M` + `Maya-S24`) & DeepSeek-V4.1-Flash-1214 (`Maya-XS`)
   - [`rtx3090-videogen-lab`](https://github.com/sayomiyori/rtx3090-videogen-lab) · [`3x3090-ai-lab`](https://github.com/sayomiyori/3x3090-ai-lab)

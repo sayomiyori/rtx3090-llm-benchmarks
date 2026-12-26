@@ -11,5 +11,5 @@
   <text x="36" y="64" class="m" font-size="38" font-weight="700" letter-spacing="-1" fill="#F4EEEC">1M<tspan font-size="14" font-weight="400" letter-spacing="0" dx="7" fill="#A78BFA">ctx</tspan></text>
   <text x="36" y="90" class="s" font-size="13" font-weight="600" fill="#F4EEEC">Verified Long Context</text>
   <text x="36" y="110" class="m" font-size="10.2" fill="#C6B8BB">Qwen4 seal2 974K–1,021K · 2/2</text>
-  <text x="36" y="125" class="m" font-size="9.6" fill="#6F5E62">10,407 tok/s prefill @104K (v0.8.2)</text>
+  <text x="36" y="125" class="m" font-size="9.6" fill="#6F5E62">10,407 prefill (v0.8.2) · #605 fixed</text>
 </svg>

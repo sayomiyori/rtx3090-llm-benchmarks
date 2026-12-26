@@ -11,5 +11,5 @@
   <text x="36" y="64" class="m" font-size="38" font-weight="700" letter-spacing="-1" fill="#F4EEEC">915.9<tspan font-size="14" font-weight="400" letter-spacing="0" dx="7" fill="#EF4444">tok/s</tspan></text>
   <text x="36" y="90" class="s" font-size="13" font-weight="600" fill="#F4EEEC">Peak Solo Decode (TP3)</text>
   <text x="36" y="110" class="m" font-size="10.2" fill="#C6B8BB">QEngine 2.4 B TP3 P2P (953.2 peak)</text>
-  <text x="36" y="125" class="m" font-size="9.6" fill="#6F5E62">691.2 1× seppia · 697.1 QE2.5 warm</text>
+  <text x="36" y="125" class="m" font-size="9.6" fill="#6F5E62">691.2 1× seppia · 1,330 @8 v0.8.5</text>
 </svg>

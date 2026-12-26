@@ -3,7 +3,7 @@
     "repo": "https://github.com/sayomiyori/rtx3090-llm-benchmarks",
     "pages_url": "https://sayomiyori.github.io/rtx3090-llm-benchmarks/",
     "author": "sayomiyori",
-    "measured": "2026-12-08 / 2026-12-21",
+    "measured": "2026-12-08 / 2026-12-26",
     "description": "Single source of truth for all measured RTX 3090 local LLM benchmarks across Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.3-Flash (321B-A18B), and DeepSeek-V4.1-Flash-1214 (748B). Every record specifies GPU count, engine, weights, drafter, reasoning effort, context depth, and counting method.",
     "units": {
       "decode_tps": "honest wall-clock decode tok/s (TTFT excluded where streaming is unbuffered)",
@@ -18,26 +18,28 @@
       "1M context on int8 KV for Qwen4 (crashes in qsa_indexer.cu:1409; verified on seal2 KV at 974K-1,021K)",
       "Official Meta Muse-Glimmer-1.5-30B-INT4 (HTTP 403 regional block on Hugging Face; not bypassed)",
       "llama.cpp -sm tensor on Glimmer 1.5 (crashes at startup in b13413; only -sm layer was measured)",
-      "DeepSeek-V4.1-Flash-1214 3x3090 TP modes (tp2 cannot divide 3 GPUs; tp3 with DS4_TP_UNEVEN_HEADS=1 unmeasured due to live GPU 0 workload)",
-      "Contaminated 3x3090 DS4 rows from 19:06-19:15 UTC GPU 0 conflict (discarded, excluded from repo)",
+      "DeepSeek-V4.1-Flash-1214 3x3090 tp2 (3 GPUs cannot divide tp=2; 3x3090 TP3 with DS4_TP_UNEVEN_HEADS=1 was measured Dec 22-24 on Maya v1.2.35-1.2.39 & NInfer-all)",
+      "Contaminated Dec 20 3x3090 DS4 rows from 19:06-19:15 UTC GPU 0 conflict (discarded, excluded from repo)",
       "Third-party 1,039 tok/s single-card Qwen4 claim on alesha-pro/Strata (did not reproduce on its own c1json harness)"
     ]
   },
   "environment": {
-    "gpus": "3x NVIDIA RTX 3090 24 GiB (sm_86, 350 W TDP, 32 GiB Resizable BAR, stock clocks unless labeled OC +1000 MHz mem)",
-    "interconnect": "PCIe 4.0 x16 (no NVLink); GPU0<->GPU1 PHB, GPU2 NODE in NUMA 0; bare-metal BAR1 P2P OK 6/6 pairs at 26.37 GB/s",
+    "gpus": "3x NVIDIA RTX 3090 24 GiB (sm_86, 350 W TDP, 3x 32 GiB Resizable BAR, stock clocks unless labeled OC +1000 MHz mem)",
+    "interconnect": "PCIe 4.0 x16 (no NVLink); GPU0<->GPU1 PHB, GPU2 NODE in NUMA 0; bare-metal 3x32 GiB BAR1 P2P OK 6/6 pairs (26.30-26.40 GB/s uni, 51.96-52.14 GB/s bi, 1.03-1.06 us)",
     "cpu": "AMD EPYC 7543 (64 threads, NUMA 0)",
     "ram_gib": 503,
     "os": "Ubuntu 24.04.5 (kernel 6.8.0-151), NVIDIA driver 580.196.07, CUDA 12.8-13.5",
     "engines": [
-      "seppia main d1d7b4f (CUDA 13.5) / v0.8.2 (cu134)",
+      "seppia main d1d7b4f (cu135) / v0.8.2 (ddf065c, cu134) / v0.8.5 (cu134) / v0.8.6-pre (62c734ba, cu135)",
       "QEngine 2.2.0 / 2.4.0 (b6e103c) / 2.5.0 (2cfbac7, BAR1 P2P)",
-      "Project Maya v1.2.32 (maya + maya-ds4 + maya-vision)",
-      "llama.cpp b13413 (b8d32bd4f, CUDA 13.2) & b13559 (cu135)",
-      "llamAmpere v0.9.0.5 / v0.9.1.2 (cuda12)",
+      "Project Maya v1.2.32 / v1.2.35 / v1.2.39 (maya + maya-ds4 + maya-ik2 + maya-vision)",
+      "NInfer-all 2026-12-22.2 / 2026-12-24.5 (WaveCut IQ2_XXS + Engram IQ4_NL)",
+      "llama.cpp b13413 (CUDA 13.2) / b13559 (cu135) / b13598 / b13683",
+      "llamAmpere v0.9.0.5 / v0.9.1.2 / v0.9.2.2 (cuda12)",
       "qwen4_fast v0.4.1 (qwen4_fast_iq, UD-IQ4_XS + DFlash2 + SamLookup)",
       "glimmer-turbo (patched llama.cpp, dflash-BF16 + draft tree)",
-      "Strata (ead3842)",
+      "chonk.cpp v1.2.2 (NemoChonk-Nano-95B)",
+      "Strata (ead3842 & feat/looped-qwen4exp)",
       "vLLM 0.34.0 (W4A16-FP8PLE)"
     ]
   },
@@ -54,7 +56,7 @@
       "color": "#EF4444",
       "arch": "35B MoE (~3B active)",
       "peak_single_gpu_short": 691.2,
-      "peak_single_gpu_note": "seppia d1d7b4f int8 262K (716.2 OC; QEngine 2.5.0 B 680.7 / 697.1 warm; seppia v0.8.2 10,407 prefill)",
+      "peak_single_gpu_note": "seppia d1d7b4f int8 262K (716.2 OC; QEngine 2.5.0 B 680.7 / 697.1 warm; seppia v0.8.2 10,407 prefill; v0.8.5 1,330.4 @8 int8 & 155/164 HE in 41.1s; v0.8.6-pre 1,255.2 @4 seal2 & #605 fix 7,665 @104K)",
       "peak_multi_gpu_solo": 915.9,
       "peak_multi_gpu_note": "QEngine 2.4.0 B TP3 BAR1 P2P stock (953.2 peak)",
       "peak_fleet_batch": 4729.0,
@@ -439,6 +441,54 @@
       "he_label": "151/164 (low)",
       "panel": "—",
       "agent_s": 5.4,
+      "ctx": "512K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "seppia v0.8.5 + Tree-DFlash2 (int8 262K)",
+      "short_tps": 621.7,
+      "batch1": 593.9,
+      "batch8": 1330.4,
+      "prefill_100k": 9800,
+      "decode_100k": 221.3,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "262K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "seppia v0.8.5 + Tree-DFlash2 (seal2 512K, #605)",
+      "short_tps": 631.8,
+      "batch1": 584.1,
+      "batch8": 882.0,
+      "prefill_100k": 1017,
+      "decode_100k": 238.9,
+      "he_pct": 94.5,
+      "he_label": "155/164 (off, 41.1s)",
+      "panel": "—",
+      "agent_s": 6.3,
+      "ctx": "512K"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "id": "qwen4-35b-a3b",
+      "gpus": 1,
+      "config": "seppia v0.8.6-pre + Tree-DFlash2 (seal2 512K, #605 fix)",
+      "short_tps": 614.3,
+      "batch1": 593.9,
+      "batch8": 1206.2,
+      "prefill_100k": 7665,
+      "decode_100k": 204.5,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
       "ctx": "512K"
     },
     {
@@ -888,6 +938,54 @@
       "panel": "—",
       "agent_s": null,
       "ctx": "128K"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "id": "deepseek-v4.1-flash-1214",
+      "gpus": 3,
+      "config": "Maya v1.2.35 TP3 BAR1 P2P (DSpark on)",
+      "short_tps": 157.9,
+      "batch1": 102.0,
+      "batch8": 154.5,
+      "prefill_100k": 3452,
+      "decode_100k": 81.6,
+      "he_pct": 98.2,
+      "he_label": "161/164 (off, 292s)",
+      "panel": "7/7",
+      "agent_s": 23.4,
+      "ctx": "128K"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "id": "deepseek-v4.1-flash-1214",
+      "gpus": 3,
+      "config": "Maya v1.2.35 TP3 (DSpark OFF)",
+      "short_tps": null,
+      "batch1": 60.0,
+      "batch8": 182.2,
+      "prefill_100k": null,
+      "decode_100k": null,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "—",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "id": "deepseek-v4.1-flash-1214",
+      "gpus": 3,
+      "config": "NInfer-all 2026-12-24.5 TP3 (IQ2_XXS)",
+      "short_tps": 120.4,
+      "batch1": 97.7,
+      "batch8": 172.0,
+      "prefill_100k": 1492,
+      "decode_100k": 66.6,
+      "he_pct": 98.8,
+      "he_label": "162/164 (low)",
+      "panel": "7/7",
+      "agent_s": null,
+      "ctx": "128K"
     }
   ],
   "optimizations": [
@@ -1170,9 +1268,9 @@
       "title": "rtx3090-llm-benchmarks — 4 frontier models on 1×–3× RTX 3090",
       "aria": "Hardware telemetry banner for rtx3090-llm-benchmarks showing Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.3-Flash, and DeepSeek-V4.1-Flash-1214 on 3x RTX 3090",
       "headline": "rtx3090-llm-benchmarks",
-      "subhead": "4 frontier open-weight models · 7 engines · 1×, 2× & 3× RTX 3090 (sm_86)",
+      "subhead": "4 frontier open-weight models · 10+ engines · 1×, 2× & 3× RTX 3090 (sm_86)",
       "meta": "Qwen4-35B-A3B · Glimmer 1.5 30B · GLM-5.3-Flash 321B · DeepSeek-V4.1-Flash-1214 748B",
-      "footer": "AMD EPYC 7543 · 503 GiB RAM · PCIe 4.0 ×16 BAR1 P2P (26.4 GB/s) · No NVLink · Raw logs + stdlib probes",
+      "footer": "AMD EPYC 7543 · 503 GiB RAM · 3×32 GiB BAR1 P2P (52.1 GB/s bi) · No NVLink · Raw logs + stdlib probes",
       "kpis": [
         {
           "label": "PEAK SOLO",
@@ -1190,7 +1288,7 @@
           "label": "BEST HE",
           "value": "98.8%",
           "unit": "162/164",
-          "note": "DS4.1-1214 2× · off"
+          "note": "DS4.1-1214 2× off · NInfer 3×"
         },
         {
           "label": "MAX CTX",
@@ -1203,7 +1301,7 @@
         {
           "name": "Qwen4-35B-A3B",
           "meta": "35B-A3B · 1×/3×",
-          "stat": "691 / 916 tok/s",
+          "stat": "691 / 916 · 1,330 @8",
           "color": "#EF4444"
         },
         {
@@ -1220,8 +1318,8 @@
         },
         {
           "name": "DeepSeek-V4.1-1214",
-          "meta": "748B MoE · 2×",
-          "stat": "98.8% HE · 118 @8",
+          "meta": "748B MoE · 2×/3×",
+          "stat": "98.8% HE · 182 @8 TP3",
           "color": "#F59E0B"
         }
       ]
@@ -1233,7 +1331,7 @@
         "unit": "tok/s",
         "title": "Peak Solo Decode (TP3)",
         "line1": "QEngine 2.4 B TP3 P2P (953.2 peak)",
-        "line2": "691.2 1× seppia · 697.1 QE2.5 warm",
+        "line2": "691.2 1× seppia · 1,330 @8 v0.8.5",
         "accent": "#EF4444"
       },
       {
@@ -1250,7 +1348,7 @@
         "value": "98.8%",
         "unit": "162/164",
         "title": "Top HumanEval pass@1",
-        "line1": "DS4.1-1214 2× tp2u · thinking off",
+        "line1": "DS4.1-1214 2× off · NInfer 3× low",
         "line2": "Glimmer 161 · Qwen4 xhigh 160",
         "accent": "#F59E0B"
       },
@@ -1258,9 +1356,9 @@
         "filename": "badge-giant-moe.svg",
         "value": "748B",
         "unit": "MoE",
-        "title": "Runs on 2× RTX 3090",
-        "line1": "DS4.1-1214 Maya-XS · 97 tok/s off",
-        "line2": "109 @8 TP2u · 117.8 DSpark OFF",
+        "title": "Runs on 2×–3× RTX 3090",
+        "line1": "DS4.1 Maya TP3: 158 solo / 182 @8",
+        "line2": "NInfer TP3: 172 @8 · 2× TP2u: 97/118",
         "accent": "#F59E0B"
       },
       {
@@ -1269,7 +1367,7 @@
         "unit": "ctx",
         "title": "Verified Long Context",
         "line1": "Qwen4 seal2 974K–1,021K · 2/2",
-        "line2": "10,407 tok/s prefill @104K (v0.8.2)",
+        "line2": "10,407 prefill (v0.8.2) · #605 fixed",
         "accent": "#A78BFA"
       },
       {
@@ -1277,7 +1375,7 @@
         "value": "7.3×",
         "unit": "boost",
         "title": "Draft Tree Speedup (1×)",
-        "line1": "glimmer-turbo: 55.5 → 404.9 tok/s",
+        "line1": "glimmer-turbo: 55.5 to 404.9 tok/s",
         "line2": "426.9 warm · 207 @1 · 375.4 @8",
         "accent": "#38BDF8"
       }
