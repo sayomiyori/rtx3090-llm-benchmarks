@@ -19,10 +19,10 @@ TARGETS = [
     (ROOT / "assets" / "social-preview.svg", ROOT / "assets" / "social-preview.png", 1200, 640),
     (ROOT / "assets" / "hero-banner.svg", QA_DIR / "hero-banner.png", 1200, 360),
     (ROOT / "assets" / "dashboard" / "chart-4model-frontier.svg", QA_DIR / "chart-4model-frontier.png", 1080, 520),
-    (ROOT / "assets" / "dashboard" / "chart-4model-throughput.svg", QA_DIR / "chart-4model-throughput.png", 1080, 480),
+    (ROOT / "assets" / "dashboard" / "chart-4model-throughput.svg", QA_DIR / "chart-4model-throughput.png", 1080, 560),
     (ROOT / "assets" / "dashboard" / "chart-effort-scaling.svg", QA_DIR / "chart-effort-scaling.png", 1080, 460),
     (ROOT / "assets" / "dashboard" / "chart-optimization-deltas.svg", QA_DIR / "chart-optimization-deltas.png", 1080, 470),
-    (ROOT / "assets" / "dashboard" / "chart-depth-and-agents.svg", QA_DIR / "chart-depth-and-agents.png", 1080, 490),
+    (ROOT / "assets" / "dashboard" / "chart-depth-and-agents.svg", QA_DIR / "chart-depth-and-agents.png", 1080, 560),
 ]
 
 

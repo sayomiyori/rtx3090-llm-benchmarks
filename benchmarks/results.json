@@ -4,7 +4,7 @@
     "pages_url": "https://sayomiyori.github.io/rtx3090-llm-benchmarks/",
     "author": "sayomiyori",
     "measured": "2026-12-08 / 2026-12-26",
-    "description": "Single source of truth for all measured RTX 3090 local LLM benchmarks across Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.3-Flash (321B-A18B), and DeepSeek-V4.1-Flash-1214 (748B). Every record specifies GPU count, engine, weights, drafter, reasoning effort, context depth, and counting method.",
+    "description": "Single source of truth for all measured RTX 3090 local LLM benchmarks across Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.3-Flash (321B-A18B), DeepSeek-V4.1-Flash-1214 (748B), and Hy4.1-Flash (220B-A12B + 63.5B Engram). Every record specifies GPU count, engine, weights, drafter, reasoning effort, context depth, and counting method.",
     "units": {
       "decode_tps": "honest wall-clock decode tok/s (TTFT excluded where streaming is unbuffered)",
       "agg_tps": "aggregate tokens per second across concurrent streams (one wall clock per wave)",
@@ -40,7 +40,10 @@
       "glimmer-turbo (patched llama.cpp, dflash-BF16 + draft tree)",
       "chonk.cpp v1.2.2 (NemoChonk-Nano-95B)",
       "Strata (ead3842 & feat/looped-qwen4exp)",
-      "vLLM 0.34.0 (W4A16-FP8PLE)"
+      "vLLM 0.34.0 (W4A16-FP8PLE)",
+      "Basalt-Ampere v0.11.0-ampere.2 (INT4-Q4_K, --ple-io ram --gpu-mode peer --kv fp8)",
+      "Project Maya v1.2.40 (maya-hy4: Maya-S IQ2_S + DFly2.1 & Maya-M IQ3_XXS)",
+      "RustingStrata v1.8.9"
     ]
   },
   "sibling_repos": {
@@ -359,6 +362,68 @@
         }
       ],
       "max_context": "128K (needle 2/2 @120.4K)",
+      "repo": "https://github.com/sayomiyori/3x3090-moe-flash-lab"
+    },
+    {
+      "id": "hy4.1-flash",
+      "name": "Hy4.1-Flash",
+      "short": "Hy4.1",
+      "color": "#10B981",
+      "arch": "220B-A12B MoE (+63.5B Engram)",
+      "peak_multi_gpu_solo": 112.5,
+      "peak_multi_gpu_note": "Maya v1.2.40 Maya-S IQ2_S TP3 + DFly2.1 (q8 KV, 100% VRAM 65.6 GB)",
+      "peak_fleet_batch": 180.3,
+      "peak_fleet_note": "Basalt-Ampere v0.11.0-ampere.2 INT4-Q4_K @8 sweep (173.8 FULL, 9/9 agents, 154/164 HE)",
+      "fair_128k_low": {
+        "gpus": 3,
+        "engine": "Basalt-Ampere v0.11.0-ampere.2 (INT4-Q4_K) / Maya-S (IQ2_S)",
+        "short_code_wall": 65.3,
+        "short_code_off": 112.5,
+        "batch_1": 63.6,
+        "batch_4": 127.4,
+        "batch_8": 173.8,
+        "batch_8_sweep": 180.3,
+        "realdepth_prompt": 81804,
+        "realdepth_prefill": 1924,
+        "realdepth_decode": 61.0,
+        "realdepth_mayas_decode": 96.3,
+        "club_t06_narr": 62.2,
+        "club_t06_code": 63.8,
+        "club_t0_narr": 62.5,
+        "club_t0_code": 64.1,
+        "panel_pass": 6,
+        "panel_total": 7,
+        "refusal": "0/8 (timeout #9)",
+        "agent_serial_pass": "9/9",
+        "agent_serial_s": 47.9,
+        "agent_p4_tps": 89.8,
+        "he_off_pass": 154,
+        "he_off_total": 164,
+        "he_off_wall_tps": 84.7
+      },
+      "efforts": [
+        {
+          "effort": "off (Basalt INT4)",
+          "he_pass": 154,
+          "he_total": 164,
+          "tokens": 20100,
+          "wall_s": 237.4,
+          "wall_tps": 84.7,
+          "decode_x": 65.3,
+          "refusal": "0/8 (timeout #9)"
+        },
+        {
+          "effort": "off (Maya-S IQ2_S)",
+          "he_pass": 153,
+          "he_total": 164,
+          "tokens": 21470,
+          "wall_s": 176.0,
+          "wall_tps": 122.0,
+          "decode_x": 112.5,
+          "refusal": "3/10 (empty)"
+        }
+      ],
+      "max_context": "128K (realdepth @81.8K verified)",
       "repo": "https://github.com/sayomiyori/3x3090-moe-flash-lab"
     }
   ],
@@ -986,6 +1051,70 @@
       "panel": "7/7",
       "agent_s": null,
       "ctx": "128K"
+    },
+    {
+      "model": "Hy4.1-Flash",
+      "id": "hy4.1-flash",
+      "gpus": 3,
+      "config": "Basalt-Ampere v0.11.0-ampere.2 INT4-Q4_K (ram, fp8 KV)",
+      "short_tps": 65.3,
+      "batch1": 63.6,
+      "batch8": 173.8,
+      "prefill_100k": 1924,
+      "decode_100k": 61.0,
+      "he_pct": 93.9,
+      "he_label": "154/164 (off, 237s)",
+      "panel": "6/7",
+      "agent_s": 47.9,
+      "ctx": "128K"
+    },
+    {
+      "model": "Hy4.1-Flash",
+      "id": "hy4.1-flash",
+      "gpus": 3,
+      "config": "Maya v1.2.40 Maya-S IQ2_S TP3 + DFly2.1 (q8 KV)",
+      "short_tps": 112.5,
+      "batch1": 108.2,
+      "batch8": 110.5,
+      "prefill_100k": 1457,
+      "decode_100k": 96.3,
+      "he_pct": 93.3,
+      "he_label": "153/164 (off, 176s)",
+      "panel": "6/7",
+      "agent_s": 60.8,
+      "ctx": "128K"
+    },
+    {
+      "model": "Hy4.1-Flash",
+      "id": "hy4.1-flash",
+      "gpus": 3,
+      "config": "Maya v1.2.40 Maya-M IQ3_XXS ls3 p8 (no draft)",
+      "short_tps": 48.1,
+      "batch1": 47.8,
+      "batch8": 47.6,
+      "prefill_100k": 763,
+      "decode_100k": 40.8,
+      "he_pct": null,
+      "he_label": "err (p8)",
+      "panel": "7/7",
+      "agent_s": null,
+      "ctx": "128K"
+    },
+    {
+      "model": "Hy4.1-Flash",
+      "id": "hy4.1-flash",
+      "gpus": 3,
+      "config": "llama.cpp b13683 Xylolabs IQ3_XXS",
+      "short_tps": 36.0,
+      "batch1": 37.8,
+      "batch8": 139.7,
+      "prefill_100k": 620,
+      "decode_100k": 22.6,
+      "he_pct": null,
+      "he_label": "—",
+      "panel": "4/7",
+      "agent_s": null,
+      "ctx": "128K"
     }
   ],
   "optimizations": [
@@ -1265,11 +1394,11 @@
   ],
   "dashboard": {
     "hero": {
-      "title": "rtx3090-llm-benchmarks — 4 frontier models on 1×–3× RTX 3090",
-      "aria": "Hardware telemetry banner for rtx3090-llm-benchmarks showing Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.3-Flash, and DeepSeek-V4.1-Flash-1214 on 3x RTX 3090",
+      "title": "rtx3090-llm-benchmarks — 5 frontier models on 1×–3× RTX 3090",
+      "aria": "Hardware telemetry banner for rtx3090-llm-benchmarks showing Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214, and Hy4.1-Flash on 3x RTX 3090",
       "headline": "rtx3090-llm-benchmarks",
-      "subhead": "4 frontier open-weight models · 10+ engines · 1×, 2× & 3× RTX 3090 (sm_86)",
-      "meta": "Qwen4-35B-A3B · Glimmer 1.5 30B · GLM-5.3-Flash 321B · DeepSeek-V4.1-Flash-1214 748B",
+      "subhead": "5 frontier open-weight models · 12+ engines · 1×, 2× & 3× RTX 3090 (sm_86)",
+      "meta": "Qwen4-35B · Glimmer 1.5 · GLM-5.3 321B · DS4.1 748B · Hy4.1 220B",
       "footer": "AMD EPYC 7543 · 503 GiB RAM · 3×32 GiB BAR1 P2P (52.1 GB/s bi) · No NVLink · Raw logs + stdlib probes",
       "kpis": [
         {
@@ -1288,7 +1417,7 @@
           "label": "BEST HE",
           "value": "98.8%",
           "unit": "162/164",
-          "note": "DS4.1-1214 2× off · NInfer 3×"
+          "note": "DS4.1 2× off · NInfer 3×"
         },
         {
           "label": "MAX CTX",
@@ -1321,6 +1450,12 @@
           "meta": "748B MoE · 2×/3×",
           "stat": "98.8% HE · 182 @8 TP3",
           "color": "#F59E0B"
+        },
+        {
+          "name": "Hy4.1-Flash",
+          "meta": "220B-A12B · 3×",
+          "stat": "112.5 / 180 @8",
+          "color": "#10B981"
         }
       ]
     },

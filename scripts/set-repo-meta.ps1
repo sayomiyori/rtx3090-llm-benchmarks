@@ -17,7 +17,8 @@ function Set-RepoSeo {
     gh api -X PATCH "repos/$Repo" -f description="$Description" | Out-Null
   }
   $payload = @{ names = $Topics } | ConvertTo-Json -Compress
-  $tmp = [System.IO.Path]::GetTempFileName()
+  New-Item -ItemType Directory -Force -Path "E:\Work\Temp" | Out-Null
+  $tmp = "E:\Work\Temp\gh-topics.json"
   [System.IO.File]::WriteAllText($tmp, $payload, [System.Text.UTF8Encoding]::new($false))
   try {
     gh api -X PUT "repos/$Repo/topics" --input $tmp | Out-Null
@@ -33,7 +34,7 @@ function Set-RepoSeo {
 
 Set-RepoSeo `
   -Repo "sayomiyori/rtx3090-llm-benchmarks" `
-  -Description "RTX 3090 (1x-3x, 3x32 GiB BAR1 P2P) LLM benchmarks: Qwen4-35B-A3B (916 TP3, 4,729 @48, 1,330 @8 1x), Glimmer 1.5 (404.9 glimmer-turbo), GLM-5.3-Flash 321B & DeepSeek-V4.1-Flash 748B (158 solo / 182 @8 TP3, 98.8% HE)." `
+  -Description "RTX 3090 (1x-3x, 3x32 GiB BAR1 P2P) LLM benchmarks: Qwen4-35B-A3B (916 TP3, 4,729 @48, 1,330 @8 1x), Glimmer 1.5 (404.9), GLM-5.3 321B, DeepSeek-V4.1 748B (158 / 182 @8, 98.8% HE) & Hy4.1-Flash 220B (112.5 / 180 @8)." `
   -Homepage "https://sayomiyori.github.io/rtx3090-llm-benchmarks/" `
   -Topics @(
     "rtx-3090", "rtx3090", "local-llm", "llm-benchmarks", "llm-inference",
@@ -66,7 +67,7 @@ Set-RepoSeo `
 
 Set-RepoSeo `
   -Repo "sayomiyori/3x3090-moe-flash-lab" `
-  -Description "GLM-5.3-Flash (321B-A18B: Maya-M 95.5 @8 & S24 69.3 2x) and DeepSeek-V4.1-Flash-1214 (748B: Maya TP3 158 solo / 182 @8, NInfer 172 @8, 98.8% HE) on 1x-3x RTX 3090 (3x32 GiB BAR1 P2P)." `
+  -Description "GLM-5.3-Flash (321B: 95.5 @8), DeepSeek-V4.1-Flash (748B: Maya TP3 158 / 182 @8, NInfer 172 @8, 98.8% HE) & Hy4.1-Flash (220B: Basalt INT4 180 @8 & 9/9 agents, Maya-S 112.5 solo) on 1x-3x RTX 3090." `
   -Homepage "https://github.com/sayomiyori/rtx3090-llm-benchmarks" `
   -Topics @(
     "glm-5", "glm-5-3-flash", "deepseek-v4", "deepseek", "project-maya",

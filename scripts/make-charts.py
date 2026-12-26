@@ -85,9 +85,10 @@ def make_hero() -> None:
     <rect x="14" y="2" width="10" height="10" rx="2" fill="#38BDF8"/>
     <rect x="28" y="2" width="10" height="10" rx="2" fill="#A78BFA"/>
     <rect x="42" y="2" width="10" height="10" rx="2" fill="#F59E0B"/>
-    <text x="64" y="11" class="m" font-size="13" font-weight="500" fill="{SUB}">sayomiyori</text>
-    <text x="150" y="11" class="m" font-size="13" fill="{DIM}">/</text>
-    <text x="164" y="11" class="m" font-size="12.5" fill="{MUTED}">3× RTX 3090 sm_86 benchmark hub</text>
+    <rect x="56" y="2" width="10" height="10" rx="2" fill="#10B981"/>
+    <text x="78" y="11" class="m" font-size="13" font-weight="500" fill="{SUB}">sayomiyori</text>
+    <text x="164" y="11" class="m" font-size="13" fill="{DIM}">/</text>
+    <text x="178" y="11" class="m" font-size="12.5" fill="{MUTED}">3× RTX 3090 sm_86 benchmark hub</text>
   </g>""",
         f'  <text x="48" y="112" class="m" font-size="40" font-weight="700" letter-spacing="-1.2" fill="{TEXT}">{esc(h["headline"])}</text>',
         f'  <text x="48" y="148" class="s" font-size="16" fill="{SUB}">{esc(h["subhead"])}</text>',
@@ -109,19 +110,19 @@ def make_hero() -> None:
 
     out.append(f'  <text x="48" y="330" class="m" font-size="10.8" fill="{DIM}">{esc(h["footer"])}</text>')
 
-    # Right panel: 4 model telemetry cards
-    out.append('  <g transform="translate(778, 38)">')
-    out.append(f'    <text x="0" y="12" class="m" font-size="10" font-weight="600" fill="{MUTED}">FLAGSHIP 4-MODEL ROSTER</text>')
+    # Right panel: 5 model telemetry cards
+    out.append('  <g transform="translate(778, 34)">')
+    out.append(f'    <text x="0" y="12" class="m" font-size="10" font-weight="600" fill="{MUTED}">FLAGSHIP 5-MODEL ROSTER</text>')
     out.append(f'    <rect x="294" y="-1" width="84" height="19" rx="4" fill="#1F1114" stroke="{STROKE_HI}"/>')
     out.append(f'    <text x="336" y="12" text-anchor="middle" class="m" font-size="9.2" font-weight="600" fill="{ACCENT_HI}">BAR1 P2P</text>')
     for i, m in enumerate(h["models"]):
-        my = 30 + i * 62
-        out.append(f'    <rect x="0" y="{my}" width="378" height="52" rx="6" fill="#130E10" stroke="{STROKE}"/>')
-        out.append(f'    <rect x="0" y="{my}" width="4" height="52" rx="2" fill="{m["color"]}"/>')
-        out.append(f'    <text x="16" y="{my + 22}" class="s" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(m["name"])}</text>')
-        out.append(f'    <text x="16" y="{my + 40}" class="m" font-size="10" fill="{MUTED}">{esc(m["meta"])}</text>')
-        out.append(f'    <text x="364" y="{my + 31}" text-anchor="end" class="m" font-size="12" font-weight="600" fill="{m["color"]}">{esc(m["stat"])}</text>')
-    out.append(f'    <text x="189" y="294" text-anchor="middle" class="m" font-size="8.4" fill="{DIM}">seppia v0.8.6 · QEngine 2.5 · qwen4_fast · Maya · NInfer</text>')
+        my = 26 + i * 51
+        out.append(f'    <rect x="0" y="{my}" width="378" height="44" rx="6" fill="#130E10" stroke="{STROKE}"/>')
+        out.append(f'    <rect x="0" y="{my}" width="4" height="44" rx="2" fill="{m["color"]}"/>')
+        out.append(f'    <text x="15" y="{my + 19}" class="s" font-size="12.8" font-weight="600" fill="{TEXT}">{esc(m["name"])}</text>')
+        out.append(f'    <text x="15" y="{my + 35}" class="m" font-size="9.6" fill="{MUTED}">{esc(m["meta"])}</text>')
+        out.append(f'    <text x="364" y="{my + 26}" text-anchor="end" class="m" font-size="11.5" font-weight="600" fill="{m["color"]}">{esc(m["stat"])}</text>')
+    out.append(f'    <text x="189" y="298" text-anchor="middle" class="m" font-size="8.3" fill="{DIM}">seppia v0.8.6 · QEngine 2.5 · Basalt · Maya · NInfer</text>')
     out.append("  </g>")
     out.append("</svg>")
     (ASSETS / "hero-banner.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -150,10 +151,11 @@ def make_social_preview() -> None:
     <rect x="17" y="0" width="12" height="12" rx="2.5" fill="#38BDF8"/>
     <rect x="34" y="0" width="12" height="12" rx="2.5" fill="#A78BFA"/>
     <rect x="51" y="0" width="12" height="12" rx="2.5" fill="#F59E0B"/>
-    <text x="78" y="11" class="m" font-size="16" font-weight="600" fill="{SUB}">github.com/sayomiyori</text>
+    <rect x="68" y="0" width="12" height="12" rx="2.5" fill="#10B981"/>
+    <text x="94" y="11" class="m" font-size="16" font-weight="600" fill="{SUB}">github.com/sayomiyori</text>
   </g>""",
         f'  <text x="64" y="168" class="m" font-size="60" font-weight="700" letter-spacing="-2" fill="{TEXT}">rtx3090-llm-benchmarks</text>',
-        f'  <text x="64" y="218" class="s" font-size="24" fill="{SUB}">Qwen4 · Glimmer 1.5 · GLM-5.3-Flash · DeepSeek-V4.1-Flash-1214</text>',
+        f'  <text x="64" y="218" class="s" font-size="22.5" fill="{SUB}">Qwen4 · Glimmer 1.5 · GLM-5.3-Flash · DeepSeek-V4.1-Flash · Hy4.1-Flash</text>',
         f'  <text x="64" y="254" class="m" font-size="16" fill="{MUTED}">1×, 2× &amp; 3× RTX 3090 (sm_86) · 3×32 GiB BAR1 P2P (52.1 GB/s bi) · EPYC 7543 · 503 GiB RAM</text>',
     ]
     cards = [
@@ -172,22 +174,23 @@ def make_social_preview() -> None:
         out.append(f'  <text x="{cx + 22}" y="{cy + 124}" class="m" font-size="14" font-weight="600" fill="{col}">{esc(unit)}</text>')
         out.append(f'  <text x="{cx + 22}" y="{cy + 144}" class="m" font-size="12" fill="{DIM}">{esc(note)}</text>')
 
-    # Bottom strip of 4 model pills
+    # Bottom strip of 5 model pills
     pills = [
         ("Qwen4-35B-A3B", "691 / 916 · 1,330 @8", "#EF4444"),
-        ("Glimmer 1.5 30B", "404.9 tok/s · 375 @8", "#38BDF8"),
-        ("GLM-5.3-Flash 321B", "69.3 S24 · 95.5 @8", "#A78BFA"),
-        ("DS4.1-Flash 748B", "98.8% HE · 182 @8 TP3", "#F59E0B"),
+        ("Glimmer 1.5 30B", "404.9 · 375 @8", "#38BDF8"),
+        ("GLM-5.3 321B", "69.3 S24 · 95.5 @8", "#A78BFA"),
+        ("DS4.1 748B", "98.8% HE · 182 @8", "#F59E0B"),
+        ("Hy4.1 220B", "112.5 · 180 @8", "#10B981"),
     ]
-    pw, pg = 256, 16
+    pw, pg = 204, 13
     for i, (name, stat, col) in enumerate(pills):
         px, py = 64 + i * (pw + pg), 506
         out.append(f'  <rect x="{px}" y="{py}" width="{pw}" height="56" rx="8" fill="#130E10" stroke="{STROKE}"/>')
-        out.append(f'  <circle cx="{px + 20}" cy="{py + 28}" r="5" fill="{col}"/>')
-        out.append(f'  <text x="{px + 36}" y="{py + 25}" class="s" font-size="13.5" font-weight="600" fill="{TEXT}">{esc(name)}</text>')
-        out.append(f'  <text x="{px + 36}" y="{py + 44}" class="m" font-size="11.5" fill="{MUTED}">{esc(stat)}</text>')
+        out.append(f'  <circle cx="{px + 16}" cy="{py + 28}" r="4.5" fill="{col}"/>')
+        out.append(f'  <text x="{px + 29}" y="{py + 25}" class="s" font-size="12.5" font-weight="600" fill="{TEXT}">{esc(name)}</text>')
+        out.append(f'  <text x="{px + 29}" y="{py + 44}" class="m" font-size="10.8" fill="{MUTED}">{esc(stat)}</text>')
 
-    out.append(f'  <text x="64" y="606" class="m" font-size="12.2" fill="{DIM}">seppia v0.8.6-pre · QEngine 2.4/2.5 · qwen4_fast · glimmer-turbo · Maya v1.2.35–39 · NInfer-all · MIT</text>')
+    out.append(f'  <text x="64" y="606" class="m" font-size="12" fill="{DIM}">seppia v0.8.6-pre · QEngine 2.4/2.5 · Basalt-Ampere · Maya v1.2.40 · NInfer-all · MIT</text>')
     out.append("</svg>")
     (ASSETS / "social-preview.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -240,38 +243,42 @@ def chart_frontier() -> None:
     out.append(f'  <text x="{(x0 + x1) / 2:.1f}" y="{y1 + 46}" text-anchor="middle" class="m" font-size="11" fill="{MUTED}">Honest Decode / Wall Speed (tok/s, log scale)</text>')
 
     # Shaded Pareto quadrant hint
-    out.append(f'  <text x="{x1 - 6}" y="{y0 + 18}" text-anchor="end" class="m" font-size="10" fill="{DIM}">BETTER (FASTER + MORE ACCURATE) ↗</text>')
+    out.append(f'  <text x="{x1 - 6}" y="{y0 + 18}" text-anchor="end" class="m" font-size="10" fill="{DIM}">BETTER (FASTER + MORE ACCURATE)</text>')
 
     # Points grouped per model with carefully chosen non-overlapping label offsets
     series = [
-        ("Qwen4-35B-A3B (1×3090 seppia)", "#EF4444", [
+        ("Qwen4 (1× seppia)", "#EF4444", [
             (577.1, 93.3, "off · 153", 0, 18, "middle"),
             (492.9, 93.9, "low · 154", -12, 16, "end"),
             (498.6, 95.7, "high · 157", 12, 4, "start"),
             (498.0, 97.6, "xhigh · 160 (97.6%)", 12, -4, "start"),
         ]),
-        ("Glimmer 1.5 30B (1×3090 df2)", "#38BDF8", [
+        ("Glimmer 1.5 (1× df2)", "#38BDF8", [
             (144.2, 98.2, "low · 161 (98.2%)", 12, -6, "start"),
             (144.2, 97.6, "med · 160", 12, 4, "start"),
             (144.2, 97.0, "high/xhigh · 159", 12, 14, "start"),
         ]),
-        ("GLM-5.3-Flash (Maya-M 3× / S24 2×)", "#A78BFA", [
+        ("GLM-5.3 (3× M / 2× S24)", "#A78BFA", [
             (56.8, 95.7, "M low · 157", -12, 4, "end"),
             (60.8, 96.3, "M high · 158", 12, -6, "start"),
-            (50.9, 93.3, "S24 2× · 153", 12, 4, "start"),
+            (50.9, 93.3, "S24 2× · 153", -12, 4, "end"),
         ]),
-        ("DeepSeek-V4.1-1214 (2×3090 tp2u)", "#F59E0B", [
+        ("DS4.1-1214 (2×/3× Maya)", "#F59E0B", [
             (91.5, 95.1, "low · 156", 12, 12, "start"),
             (97.0, 98.8, "off · 162 (98.8% BEST)", 12, -8, "start"),
         ]),
+        ("Hy4.1-Flash (3× Basalt/Maya-S)", "#10B981", [
+            (65.3, 93.9, "Basalt INT4 · 154", 12, -8, "start"),
+            (112.5, 93.3, "Maya-S IQ2 · 153", 12, 14, "start"),
+        ]),
     ]
 
-    # Legend row
+    # Legend row (5 items cleanly spaced across 1000px)
     lx = 40
     for name, col, _ in series:
-        out.append(f'  <circle cx="{lx + 6}" cy="90" r="5" fill="{col}"/>')
-        out.append(f'  <text x="{lx + 17}" y="94" class="m" font-size="10.5" fill="{SUB}">{esc(name)}</text>')
-        lx += 252
+        out.append(f'  <circle cx="{lx + 5}" cy="90" r="4.5" fill="{col}"/>')
+        out.append(f'  <text x="{lx + 14}" y="94" class="m" font-size="9.8" fill="{SUB}">{esc(name)}</text>')
+        lx += 200
 
     # Dashed trajectory lines + dots
     for _, col, pts in series:
@@ -298,14 +305,14 @@ def chart_frontier() -> None:
     # Also mark B TP3 solo speed (915.9)
     qbx, qby = px(915.9), py(92.0)
     out.append(f'  <line x1="{qbx:.1f}" y1="{y0}" x2="{qbx:.1f}" y2="{y1}" stroke="#EF4444" stroke-opacity="0.28" stroke-dasharray="2 3"/>')
-    out.append(f'  <text x="{qbx - 5:.1f}" y="{y0 + 36}" text-anchor="end" class="m" font-size="9.2" fill="#EF4444">915.9 TP3 B →</text>')
+    out.append(f'  <text x="{qbx - 5:.1f}" y="{y0 + 36}" text-anchor="end" class="m" font-size="9.2" fill="#EF4444">915.9 TP3 B</text>')
 
     out.append("</svg>")
     (DASH / "chart-4model-frontier.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def chart_throughput() -> None:
-    W, H = 1080, 480
+    W, H = 1080, 560
     x0, x1 = 312, 1006
     vmax = 620.0
     px = lambda v: x0 + (x1 - x0) * (v / vmax)
@@ -317,8 +324,11 @@ def chart_throughput() -> None:
         ("Glimmer 1.5 30B", "1× glimmer-turbo + BF16 tree/df2", "#38BDF8", [
             ("short_code", 404.9), ("batch @8", 375.4), ("batch @1", 207.0), ("club code T=0", 154.1)
         ]),
-        ("DeepSeek-V4.1-1214", "2× Maya-XS tp2u (DSpark off @8*)", "#F59E0B", [
-            ("short_code", 97.0), ("batch @8", 117.8), ("batch @1", 91.5), ("club code T=0", 92.3)
+        ("DeepSeek-V4.1-1214", "3× Maya TP3 P2P (DSpark off @8*)", "#F59E0B", [
+            ("short_code", 157.9), ("batch @8", 182.2), ("batch @1", 102.0), ("club code T=0", 132.8)
+        ]),
+        ("Hy4.1-Flash", "3× Maya-S solo / Basalt INT4 @8*", "#10B981", [
+            ("short_code", 112.5), ("batch @8", 173.8), ("batch @1", 108.2), ("club code T=0", 110.5)
         ]),
         ("GLM-5.3-Flash", "3× Maya-M MTP p32k cal", "#A78BFA", [
             ("short_code", 64.6), ("batch @8", 95.5), ("batch @1", 56.8), ("club code T=0", 75.5)
@@ -329,10 +339,10 @@ def chart_throughput() -> None:
     bar_labels = ["short_code (honest)", "batch @8 (agg)", "batch @1 (solo)", "club code (T=0)"]
 
     out = [
-        svg_head(W, H, "4-Model Honest Throughput Comparison", "Grouped horizontal bar chart of short_code, batch @8, batch @1, and club code across all 4 models"),
+        svg_head(W, H, "5-Model Honest Throughput Comparison", "Grouped horizontal bar chart of short_code, batch @8, batch @1, and club code across all 5 models"),
         f'  <rect x="40" y="0" width="180" height="2.5" fill="{ACCENT}"/>',
-        f'  <text x="40" y="42" class="s" font-size="20" font-weight="700" fill="{TEXT}">Throughput Comparison Across 4 Models (tok/s, honest wall)</text>',
-        f'  <text x="40" y="64" class="m" font-size="11.5" fill="{MUTED}">128K context · DS4 short_code uses enable_thinking=false (97.0); *DS4 batch @8 = tp1 DSpark OFF (117.8 vs 109.0 tp2u)</text>',
+        f'  <text x="40" y="42" class="s" font-size="20" font-weight="700" fill="{TEXT}">Throughput Comparison Across 5 Models (tok/s, honest wall)</text>',
+        f'  <text x="40" y="64" class="m" font-size="11.2" fill="{MUTED}">128K context · DS4 TP3 DSpark OFF @8 = 182.2 (154.5 w/ DSpark) · Hy4.1 @8 = Basalt INT4 173.8 (180.3 sweep)</text>',
     ]
     lx = x0
     for lbl, col in zip(bar_labels, bar_colors):
@@ -340,7 +350,7 @@ def chart_throughput() -> None:
         out.append(f'  <text x="{lx + 16}" y="92" class="m" font-size="10.2" fill="{SUB}">{esc(lbl)}</text>')
         lx += 174
 
-    y_top, y_bot = 112, 434
+    y_top, y_bot = 112, 514
     for tick in range(0, 601, 100):
         x = px(float(tick))
         out.append(f'  <line x1="{x:.1f}" y1="{y_top}" x2="{x:.1f}" y2="{y_bot}" stroke="{TRACK}" stroke-width="1"/>')
@@ -486,14 +496,14 @@ def chart_optimizations() -> None:
 
 
 def chart_depth_agents() -> None:
-    W, H = 1080, 490
+    W, H = 1080, 560
     out = [
-        svg_head(W, H, "Long Context Prefill/Decode and 9-Task Agent Loop", "Dual panel showing 91K-104K realdepth prefill/decode and 9-task tool-calling agent mean latency across 4 models"),
+        svg_head(W, H, "Long Context Prefill/Decode and 9-Task Agent Loop", "Dual panel showing 82K-104K realdepth prefill/decode and 9-task tool-calling agent mean latency across 5 models"),
         f'  <rect x="40" y="0" width="180" height="2.5" fill="{ACCENT}"/>',
-        f'  <text x="40" y="42" class="s" font-size="20" font-weight="700" fill="{TEXT}">Long Context (~91K–104K) &amp; 9-Task Tool-Calling Agent Loop</text>',
-        f'  <text x="40" y="64" class="m" font-size="11.5" fill="{MUTED}">Every model passes 9/9 agent tasks and 2/2 needles · speed gap comes from active params per token (3B → 30B → 18B+offload → 748B)</text>',
+        f'  <text x="40" y="42" class="s" font-size="20" font-weight="700" fill="{TEXT}">Long Context (~82K–104K) &amp; 9-Task Tool-Calling Agent Loop</text>',
+        f'  <text x="40" y="64" class="m" font-size="11.2" fill="{MUTED}">All 5 models pass 9/9 agent tasks on their recommended engine (active params: 3B, 30B, 12B, 18B+offload, 748B)</text>',
         # Left panel: realdepth prefill
-        f'  <text x="40" y="106" class="m" font-size="12" font-weight="600" fill="{TEXT}">Cold Prefill @ ~91K–104K Real Text (tok/s)</text>',
+        f'  <text x="40" y="106" class="m" font-size="12" font-weight="600" fill="{TEXT}">Cold Prefill @ ~82K–104K Real Text (tok/s)</text>',
         # Right panel: agent serial
         f'  <text x="540" y="106" class="m" font-size="12" font-weight="600" fill="{TEXT}">9-Task Agent Loop · Serial Mean Latency (s/task)</text>',
     ]
@@ -501,14 +511,15 @@ def chart_depth_agents() -> None:
     prefill = [
         ("Qwen4 (seppia v0.8.2)", 10407, "288.1 dec · +35% cold", "#EF4444"),
         ("Qwen4 (QE 2.5 A-KF)", 9315, "270.6 dec @104K cold", "#F87171"),
+        ("DS4.1 (3× Maya TP3)", 3452, "81.6 dec @102K (p1)", "#F59E0B"),
         ("GLM-5.3 (3× M MTP)", 2378, "64.5 dec @97.8K", "#A78BFA"),
         ("GLM-5.3 (2× S24 MTP)", 2088, "60.1 dec @97.8K", "#8B5CF6"),
-        ("DS4.1 (3× tp1)", 2032, "68.9 dec @102K", "#F59E0B"),
+        ("Hy4.1 (3× Basalt INT4)", 1924, "61.0 dec (Maya-S: 96.3)", "#10B981"),
         ("Glimmer (1× la v0.9.1.2)", 1343, "49.9 dec (turbo: 92.1 dec)", "#38BDF8"),
     ]
     lx0, lx1 = 192, 470
     for i, (lbl, val, note, col) in enumerate(prefill):
-        y = 132 + i * 52
+        y = 126 + i * 53
         bw = (lx1 - lx0) * (val / 11500.0)
         out.append(f'  <text x="{lx0 - 10}" y="{y + 14}" text-anchor="end" class="s" font-size="11.5" font-weight="500" fill="{TEXT}">{esc(lbl)}</text>')
         out.append(f'  <text x="{lx0 - 10}" y="{y + 29}" text-anchor="end" class="m" font-size="9.2" fill="{DIM}">{esc(note)}</text>')
@@ -520,11 +531,12 @@ def chart_depth_agents() -> None:
         ("Qwen4 (1× seppia)", 3.4, "9/9 · p4 331.2 · panel 5/7", "#EF4444"),
         ("Glimmer 1.5 (1× turbo)", 6.8, "9/9 · 92.1 dec @91K · 7/7", "#38BDF8"),
         ("GLM-5.3 (3× M DF2)", 15.5, "9/9 · p4 38.2 · panel 3/7", "#A78BFA"),
-        ("DS4.1 (2× tp2u)", 47.7, "9/9 · p4 58.0 · panel 6/7", "#F59E0B"),
+        ("DS4.1 (3× Maya TP3)", 23.4, "9/9 · p4 79.0 · panel 7/7", "#F59E0B"),
+        ("Hy4.1 (3× Basalt INT4)", 47.9, "9/9 · p4 89.8 · panel 6/7", "#10B981"),
     ]
     rx0, rx1 = 748, 998
     for i, (lbl, val, note, col) in enumerate(agents):
-        y = 138 + i * 74
+        y = 132 + i * 73
         bw = (rx1 - rx0) * (val / 55.0)
         out.append(f'  <rect x="540" y="{y - 8}" width="512" height="58" rx="6" fill="{SURFACE}" stroke="{STROKE}"/>')
         out.append(f'  <text x="{rx0 - 14}" y="{y + 15}" text-anchor="end" class="s" font-size="11.5" font-weight="600" fill="{TEXT}">{esc(lbl)}</text>')
@@ -533,8 +545,8 @@ def chart_depth_agents() -> None:
         out.append(f'  <rect x="{rx0}" y="{y + 11}" width="{bw:.1f}" height="16" rx="3" fill="{col}"/>')
         out.append(f'  <text x="{rx0 + bw + 7:.1f}" y="{y + 23}" class="m" font-size="11" font-weight="700" fill="{col}">{val:.1f}s</text>')
 
-    out.append(f'  <text x="40" y="450" class="m" font-size="9.5" fill="{MUTED}">Lower latency is faster. On DS4 serial, task a3 burned 15.8K thinking tokens (212s); the other 8 tasks finished in 13–53s each.</text>')
-    out.append(f'  <text x="40" y="469" class="m" font-size="9.5" fill="{DIM}">Qwen4 is the only model verified at 1M context (seal2 KV, 974K–1,021K, 2/2 needles, 136–166 tok/s in 20–23 GiB VRAM).</text>')
+    out.append(f'  <text x="40" y="518" class="m" font-size="9.5" fill="{MUTED}">Lower latency is faster. DS4 3× TP3 cut serial mean from 47.7s (2×) to 23.4s; Hy4.1 Basalt INT4 passed 9/9 vs Maya-S IQ2 6/9.</text>')
+    out.append(f'  <text x="40" y="538" class="m" font-size="9.5" fill="{DIM}">Qwen4 is the only model verified at 1M context (seal2 KV, 974K–1,021K, 2/2 needles, 136–166 tok/s in 20–23 GiB VRAM).</text>')
     out.append("</svg>")
     (DASH / "chart-depth-and-agents.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 

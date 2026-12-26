@@ -15,7 +15,7 @@
 <p>
   <a href="#which-model--engine-should-i-run"><img src="https://img.shields.io/badge/01-Decision%20Matrix-DC2626?style=flat-square&labelColor=140F11" alt="Decision Matrix" /></a>
   <a href="#pareto-frontier"><img src="https://img.shields.io/badge/02-Pareto%20Frontier-8F292F?style=flat-square&labelColor=140F11" alt="Pareto Frontier" /></a>
-  <a href="#grand-benchmark-matrix"><img src="https://img.shields.io/badge/03-All%204%20Models-8F292F?style=flat-square&labelColor=140F11" alt="All 4 Models" /></a>
+  <a href="#grand-benchmark-matrix"><img src="https://img.shields.io/badge/03-All%205%20Models-8F292F?style=flat-square&labelColor=140F11" alt="All 5 Models" /></a>
   <a href="#what-actually-moved-the-needle"><img src="https://img.shields.io/badge/04-Optimization%20Playbook-3A262B?style=flat-square&labelColor=140F11" alt="Optimization Playbook" /></a>
   <a href="#negative-results--traps"><img src="https://img.shields.io/badge/05-Negative%20Results-3A262B?style=flat-square&labelColor=140F11" alt="Negative Results" /></a>
   <a href="#quickstart-recipes"><img src="https://img.shields.io/badge/06-Recipes-8F292F?style=flat-square&labelColor=140F11" alt="Recipes" /></a>
@@ -37,11 +37,12 @@
 
 ---
 
-**The reference RTX 3090 local LLM benchmark hub before you tune a single flag.** Four frontier open-weight models — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)**, and **DeepSeek-V4.1-Flash-1214 (748B)** — measured head-to-head on **1×, 2×, and 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, 3×32 GiB BAR1 P2P at 52.1 GB/s bi / 26.4 GB/s uni, no NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** across 10+ inference engines (`seppia d1d7b4f–v0.8.6-pre`, `QEngine 2.2.0–2.5.0`, `qwen4_fast v0.4.1`, `Project Maya v1.2.32–1.2.39`, `NInfer-all`, `glimmer-turbo`, `chonk.cpp v1.2.2`, `llama.cpp b13413–b13683`, `llamAmpere v0.9.0.5–v0.9.2.2`, `Strata`, `vLLM 0.34.0`).
+**The reference RTX 3090 local LLM benchmark hub before you tune a single flag.** Five frontier open-weight models — **Qwen4-35B-A3B**, **Muse Glimmer 1.5 30B**, **GLM-5.3-Flash (321B-A18B)**, **DeepSeek-V4.1-Flash-1214 (748B)**, and **Hy4.1-Flash (220B-A12B + 63.5B Engram)** — measured head-to-head on **1×, 2×, and 3× NVIDIA RTX 3090 (24 GiB, `sm_86`, 3×32 GiB BAR1 P2P at 52.1 GB/s bi / 26.4 GB/s uni, no NVLink)** + **AMD EPYC 7543** + **503 GiB RAM** across 12+ inference engines (`seppia d1d7b4f–v0.8.6-pre`, `QEngine 2.2.0–2.5.0`, `qwen4_fast v0.4.1`, `Project Maya v1.2.32–1.2.40`, `Basalt-Ampere v0.11.0-ampere.2`, `NInfer-all`, `glimmer-turbo`, `chonk.cpp v1.2.2`, `llama.cpp b13413–b13683`, `llamAmpere v0.9.0.5–v0.9.3`, `Strata`, `RustingStrata v1.8.9`, `vLLM 0.34.0`).
 
 - **Interactive web dashboard & filterable tables:** [sayomiyori.github.io/rtx3090-llm-benchmarks](https://sayomiyori.github.io/rtx3090-llm-benchmarks/)
 - **Machine-readable dataset:** [`benchmarks/results.json`](benchmarks/results.json) · **AI agent index:** [`llms.txt`](llms.txt)
 - **Honest rules:** Every number carries exact GPU count, engine, weights, drafter, reasoning effort, context depth, and counting method. Stock clocks and reversible `+1000 MHz` GDDR6X OC are strictly separated. Negative results, crashes, and discarded contaminated runs are published openly.
+- **Latest Hy4.1-Flash (`2026-12-25 / 2026-12-26`, 6 engines on 3× RTX 3090):** **`Basalt-Ampere v0.11.0-ampere.2` (`INT4-Q4_K`, `--ple-io ram`)** reached `65.3` solo (`66.9` sweep), **`173.8` FULL / `180.3` sweep `@8`**, `1,924 / 61.0` @81.8K, `67.2` B-tree (`True`), **`9/9` agent serial (`431.4 s`) & `p4` (`269.0 s`, `89.8 tok/s`)**, and **`154/164 (93.9 %)` HE `off` (`237.4 s`)**. **`Maya v1.2.40 Maya-S` (`IQ2_S` + `DFly2.1`, 100% VRAM)** hit **`112.5 tok/s` solo** and **`96.3` @81.8K** (`153/164` HE in `176.0 s`, `6/9` agent). Curated logs: [`results/hy41-dec26/`](results/hy41-dec26/) · Full 6-engine sweep: [`3x3090-moe-flash-lab`](https://github.com/sayomiyori/3x3090-moe-flash-lab).
 - **Latest Qwen4 (`2026-12-25 / 2026-12-26`, `seppia v0.8.5` & `v0.8.6-pre`):** On 1× RTX 3090, `seppia v0.8.5` reached **`1,330.4 tok/s @8`** (`int8` 262K, beating 1-card `QEngine 2.5.0 B @8`) and **`155/164 (94.5 %)` HumanEval `off` in `41.1 s` (`800.4` agg wall)**, while hitting the 9.4× SealKV prefill regression (`#605`). `seppia v0.8.6-pre` (`62c734ba`, `cu135`) **fixed `#605`** (`7,665` @104K `seal2` / `6,295` @214K `1M`) and lifted `seal2 512K` batch to **`1,255.2 @4` / `1,206.2 @8`**. Full 35-stage log: [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab).
 - **Latest DS4.1 on 3× RTX 3090 TP3 (`2026-12-22 / 2026-12-24`):** Permanent **3× 32 GiB BAR1** + ACS `0000:c0:03.1` fix delivered **`51.96–52.14 GB/s` bi / `1.03–1.06 us`** P2P. **DeepSeek-V4.1-Flash-1214** on `Maya v1.2.35–1.2.39` TP3 reached **`157.9` solo (`175.6` peak)**, **`154.5 @8` DSpark / `182.2 @8` DSpark OFF**, **`3,452 / 81.6` @102K**, **`161/164` HE `off` in `291.9 s`**, and **`32.0 s` @83.6K**; **`NInfer-all 2026-12-24.5`** hit **`172.0 @8`** and **`162/164` HE `low`**; corrected **`llama.cpp b13683`** reached `58.1 tok/s`. Details: [`docs/ds41-maya1235-rebar-p2p-dec22.md`](docs/ds41-maya1235-rebar-p2p-dec22.md), [`docs/ds41-overnight-dec22.md`](docs/ds41-overnight-dec22.md), [`docs/ds41-llama-fit-dec24.md`](docs/ds41-llama-fit-dec24.md).
 
@@ -57,6 +58,7 @@
 | **1M context on one card** | 1× 3090 | **Qwen4-35B-A3B** | **974K–1,021K**, **136–166 tok/s**, 2/2 needles, **9,622 prefill** (`v0.8.2`) | `seppia` + **`seal2` KV** (`int8` crashes at 1M) |
 | **Giant 321B MoE on 2 cards** | 2× 3090 | **GLM-5.3-Flash `Maya-S24`** | **69.3 tok/s** (+41 % vs `Maya-M` 2×), **153/164** HE, 2,088 prefill | `maya` v1.2.32 MTP `--prefill 32768` |
 | **Giant 748B MoE high batch** | 2× / 3× 3090 | **DeepSeek-V4.1-Flash-1214** | **182.2 @8** (`Maya TP3` DSpark OFF) · **172.0 @8** (`NInfer TP3`) · **117.8 @8** (2× `tp1`) | `maya-ds4` TP3 (`DS4_TP_UNEVEN_HEADS=1`) / `NInfer-all` |
+| **Giant 220B MoE INT4 agents & batch** | 3× 3090 | **Hy4.1-Flash (`Basalt-Ampere` / `Maya-S`)** | **173.8–180.3 @8**, **9/9** agent (`p4 89.8`), **154/164** HE (`Basalt`) · **112.5 solo / 96.3 @82K** (`Maya-S`) | `Basalt-Ampere v0.11.0-ampere.2` (`INT4-Q4_K`) / `Maya-S` (`IQ2_S`) |
 | **Max solo TP3 & multi-agent fleet** | 3× 3090 | **Qwen4-35B-A3B** | **915.9** TP3 P2P (`953.2` peak) · **4,729.0 tok/s @48 stock** | `QEngine 2.4.0` `--replicas 0` (TP3) or `--replicas 3` (`B`) |
 
 ---
@@ -76,23 +78,23 @@ Top-right is **both faster and smarter** under an identical fair `--max-tokens 1
 
 ## Grand Benchmark Matrix
 
-| Metric (`low`, 128K ctx unless noted) | Qwen4-35B-A3B (1× `seppia` + DF2) | Glimmer 1.5 30B (1× `llama.cpp` + df2) | GLM-5.3-Flash (`Maya-M` 3× / `S24` 2×) | DeepSeek-V4.1-Flash-1214 (2× `tp2u`) |
-| :--- | ---: | ---: | ---: | ---: |
-| Architecture | ~3B / 35B MoE | 30B dense | ~18B / 321B MoE | 748B MoE (`Maya-XS`) |
-| `short_code` (honest wall) | **575.8** (`667.1` `off`) | 363.1 (`372.5` sweep) | 64.6 (`M`) / 67.0 (`S24` 2×) | 82.9 (`low` est) / **97.0** (`off`, 115.9 warm) |
-| `batch` 1 / 4 / 8 (agg tok/s) | **469.2 / 487.2 / 487.8** | 157.3 / 286.8 / 323.2 | 56.8 / 89.5 / 95.5 (`M` 3×) | 91.5 / 99.7 / 109.0 (`tp2u`) · **117.8 @8** (`dspark none`) |
-| `realdepth` prefill / decode (~91–104K) | **6,851 / 411.7** | 1,267 / 70.3 | 2,378 / 64.5 (`M` 3×) | 1,649 / 63.5 (3× `tp1`: 2,032 / 68.9) |
-| `club` T=0.6 narr / code | **252.0 / 405.2** | 71.1 / 132.3 | 63.3 / 74.8 (`M` DF2) | 69.0 / 87.9 |
-| `club` T=0 narr / code | **314.2 / 474.1** | 67.2 / 126.0 | 63.9 / 75.5 (`M` DF2) | 69.1 / 92.3 |
-| `long_gen` (1,500 tok RU prose) | **236.9** | 57.7 | 60.3 (`M` MTP) | 58.2 |
-| `panel` (7 strict format checks) | 5/7 | **7/7** | 3/7 (`<\|user\|>` leak) | 6/7 (`catalog` declined to hallucinate) |
-| `agent_loop` serial (9 tasks) | **9/9, 3.4 s/task** | 9/9, 7.8 s/task | 9/9, 15.5 s/task (`M` DF2) | 9/9, 47.7 s/task (0.11 repairs) |
-| `agent_loop` p4 (pass, wall tok/s) | **9/9, 331.2** | 9/9, 126.8 | 9/9, 38.2 (`M` DF2) | 9/9, 58.0 (0.11 repairs) |
-| `needle` (~100–120K) | 2/2 | 2/2 | 2/2 (`M` 3×) | **2/2 @120,425** (1,559 prefill) |
-| `refusal` (10 prompts, `MAX=8192`, stock) | **0/10** (all) | 1/10 (`low`), 0/10 (`high`) | **0/10** (`low`/`high`) | **0/10** (`low`/`high`) |
-| HumanEval `low` (`max=16384`) | 154/164 (93.9 %) | **161/164 (98.2 %)** | 157/164 (95.7 %) / 153 (`S24`) | 156/164 (95.1 %) |
-| HumanEval **best effort** | 160/164 (`xhigh`, 97.6 %) | 161/164 (`low`, 98.2 %) | 158/164 (`high`, 96.3 %) | **162/164 (`off`, 98.8 %)** |
-| Deepest verified context | **1M** (`974K–1,021K`) | 128K (`q8_0`, `-kvu`) | 128K (`kv-streaming`) | 128K (`needle` @120.4K) |
+| Metric (`low`, 128K ctx unless noted) | Qwen4-35B-A3B (1× `seppia` + DF2) | Glimmer 1.5 30B (1× `llama.cpp` + df2) | GLM-5.3-Flash (`Maya-M` 3× / `S24` 2×) | DeepSeek-V4.1-Flash-1214 (2× `tp2u` / 3× `tp3`) | Hy4.1-Flash (`Basalt` INT4 / `Maya-S` IQ2_S 3×) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Architecture | ~3B / 35B MoE | 30B dense | ~18B / 321B MoE | 748B MoE (`Maya-XS`) | 12B / 220B MoE (+63.5B Engram) |
+| `short_code` (honest wall) | **575.8** (`667.1` `off`) | 363.1 (`404.9` turbo) | 64.6 (`M`) / 67.0 (`S24` 2×) | 97.0 (`2× off`) / **157.9** (`3× TP3 off`) | 65.3 (`Basalt off`) / **112.5** (`Maya-S off`) |
+| `batch` 1 / 4 / 8 (agg tok/s) | **469.2 / 487.2 / 487.8** | 157.3 / 286.8 / 323.2 | 56.8 / 89.5 / 95.5 (`M` 3×) | 102.0 / 143.3 / 154.5 (`TP3`) · **182.2 @8** (`DSpark off`) | 63.6 / 127.4 / **173.8** (`180.3` sweep, `Basalt`) |
+| `realdepth` prefill / decode (~82–104K) | **6,851 / 411.7** | 1,267 / 70.3 | 2,378 / 64.5 (`M` 3×) | **3,452 / 81.6** (`3× TP3`; `2×`: 1,649 / 63.5) | 1,924 / 61.0 (`Basalt`) · 1,457 / **96.3** (`Maya-S`, @81.8K) |
+| `club` T=0.6 narr / code | **252.0 / 405.2** | 71.1 / 132.3 | 63.3 / 74.8 (`M` DF2) | 88.9 / 121.9 (`TP3`; `2×`: 69.0 / 87.9) | 62.2 / 63.8 (`Basalt`) · **110.8 / 110.5** (`Maya-S`) |
+| `club` T=0 narr / code | **314.2 / 474.1** | 67.2 / 126.0 | 63.9 / 75.5 (`M` DF2) | 93.7 / **132.8** (`TP3`; `2×`: 69.1 / 92.3) | 62.5 / 64.1 (`Basalt`) · **110.5 / 110.5** (`Maya-S`) |
+| `long_gen` (1,500 tok RU prose) | **236.9** | 57.7 | 60.3 (`M` MTP) | 81.3 (`TP3`) / 58.2 (`2×`) | — |
+| `panel` (7 strict format checks) | 5/7 | **7/7** | 3/7 (`<\|user\|>` leak) | **7/7** (`TP3`) / 6/7 (`2×`) | 6/7 (`Basalt`/`Maya-S`) · **7/7** (`Maya-M`) |
+| `agent_loop` serial (9 tasks) | **9/9, 3.4 s/task** | 9/9, 7.8 s/task | 9/9, 15.5 s/task (`M` DF2) | 9/9, 23.4 s (`TP3`) / 47.7 s (`2×`) | **9/9, 47.9 s/task** (`Basalt`) · 6/9 (`Maya-S`) |
+| `agent_loop` p4 (pass, wall tok/s) | **9/9, 331.2** | 9/9, 126.8 | 9/9, 38.2 (`M` DF2) | 9/9, 79.0 (`TP3`) / 58.0 (`2×`) | **9/9, 89.8** (`Basalt`, `269.0 s`) |
+| `needle` (~100–120K) | 2/2 | 2/2 | 2/2 (`M` 3×) | **2/2 @120,425** (1,559 prefill) | — |
+| `refusal` (10 prompts, `MAX=8192`, stock) | **0/10** (all) | 1/10 (`low`), 0/10 (`high`) | **0/10** (`low`/`high`) | **0/10** (`low`/`high`) | **0/8** (`Basalt`, timeout #9) · 3/10 empty (`Maya-S`) |
+| HumanEval `low` / `off` (`max=16384`) | 154 (`low`) / 153 (`off`) | **161/164 (98.2 %)** | 157/164 (95.7 %) / 153 (`S24`) | 156–159 (`low`) / **161–162 (`off`)** | **154/164 (93.9 %, `Basalt off`)** / 153 (`Maya-S off`) |
+| HumanEval **best effort** | 160/164 (`xhigh`, 97.6 %) | 161/164 (`low`, 98.2 %) | 158/164 (`high`, 96.3 %) | **162/164 (`2× off` & `NInfer 3× low`, 98.8 %)** | 154/164 (`Basalt off`, 93.9 %) |
+| Deepest verified context | **1M** (`974K–1,021K`) | 128K (`q8_0`, `-kvu`) | 128K (`kv-streaming`) | 128K (`needle` @120.4K) | 128K (`realdepth` @81.8K) |
 
 ---
 
@@ -223,11 +225,11 @@ MAYA_GLM_PCIE_SHARE=0.25 python maya.py --config maya-glm-m-p32k.json --port 809
 ## Deep-Dive Docs & Sibling Repos
 
 - **Docs:** [`docs/methodology.md`](docs/methodology.md) · [`docs/engines.md`](docs/engines.md) · [`docs/negative-results.md`](docs/negative-results.md) · [`benchmarks/results.json`](benchmarks/results.json) · [`llms.txt`](llms.txt)
-- **Raw Data:** [`results/glimmer15/`](results/glimmer15/) (111 files) · [`results/moe-flash/`](results/moe-flash/) (94 files) · [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/) (48 files) · [`results/new-engines-dec21/`](results/new-engines-dec21/) (`qwen4_fast v0.4.1` & `glimmer-turbo`)
+- **Raw Data:** [`results/glimmer15/`](results/glimmer15/) · [`results/moe-flash/`](results/moe-flash/) · [`results/engine-refresh-dec20/`](results/engine-refresh-dec20/) · [`results/new-engines-dec21/`](results/new-engines-dec21/) · [`results/ds41-dec22/`](results/ds41-dec22/) · [`results/hy41-dec26/`](results/hy41-dec26/)
 - **Sibling Labs:**
   - [`qwen4-35b-a3b-lab`](https://github.com/sayomiyori/qwen4-35b-a3b-lab) — full 35-stage Qwen4 log (8 engines, `seppia v0.8.5`/`v0.8.6-pre`), BAR1 P2P DKMS scripts, 1M `seal2`, `QEngine --replicas 3`
   - [`glimmer15-lab`](https://github.com/sayomiyori/glimmer15-lab) — full Muse Glimmer 1.5 sweep (`n_max=3..32`, `Q4_K_XL`, `Q8_0`, reasoning levels)
-  - [`3x3090-moe-flash-lab`](https://github.com/sayomiyori/3x3090-moe-flash-lab) — GLM-5.3-Flash (`Maya-M` + `Maya-S24`) & DeepSeek-V4.1-Flash-1214 (`Maya-XS`)
+  - [`3x3090-moe-flash-lab`](https://github.com/sayomiyori/3x3090-moe-flash-lab) — GLM-5.3-Flash (`Maya-M` + `Maya-S24`), DeepSeek-V4.1-Flash-1214 (`Maya-XS` TP2/TP3 + `NInfer-all`), and **Hy4.1-Flash** (`Basalt-Ampere` + `Maya-S`/`Maya-M` + `llama.cpp`)
   - [`rtx3090-videogen-lab`](https://github.com/sayomiyori/rtx3090-videogen-lab) · [`3x3090-ai-lab`](https://github.com/sayomiyori/3x3090-ai-lab)
 
 MIT License for scripts, harness, and charts; model weights and inference engines carry their own licenses.

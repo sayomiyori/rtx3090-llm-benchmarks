@@ -1,12 +1,13 @@
 # Engines & Tuning Reference
 
-Ten+ inference engines and variants were built and benchmarked on `sm_86` (RTX 3090).
+Twelve+ inference engines and variants were built and benchmarked on `sm_86` (RTX 3090).
 
 | Engine | Version / Build | Best Model(s) | Winning Flags / Env Vars |
 |---|---|---|---|
 | **`seppia`** | `d1d7b4f` (`cu135`) / `v0.8.2` (`ddf065c`, `cu134`) / `v0.8.5` (`cu134`) / `v0.8.6-pre` (`62c734ba`, `cu135`) | Qwen4-35B-A3B (1×3090) | `d1d7b4f` holds solo `691.2`; `v0.8.2` holds `10,407` prefill @104K; `v0.8.5` hits **`1,330.4 @8`** `int8` &amp; **`155/164 HE` in `41.1 s`** (`#605` SealKV regression); `v0.8.6-pre` fixes `#605` (`7,665` @104K) &amp; hits **`1,255.2 @4` `seal2`** |
 | **`QEngine`** | `2.2.0` / `2.4.0` (`b6e103c`) / `2.5.0` (`2cfbac7`) | Qwen4-35B-A3B (1×–3×3090) | `2.5.0` 1× `B`: **`680.7` (`697.1` warm)**, `1,198.2 @8`, `1,655.5 @32`; `2.4.0`: **`915.9` TP3 B P2P**, **`4,729.0 @48` stock** (`--replicas 3`) |
-| **`Project Maya`** | `v1.2.32` / `v1.2.35` / `v1.2.39` (`maya`, `maya-ds4`, `maya-vision`) | GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214 | GLM: `MAYA_GLM_PCIE_SHARE=0.25 --prefill 32768`; DS4 2×: `MAYA_DS4_TP_GGUF_UNEVEN=1 --tp 2`; DS4 3× TP3 BAR1 P2P (`v1.2.35`–`v1.2.39`): `DS4_TP_UNEVEN_HEADS=1 DS4_AR_P2P=1` (**157.9** solo / **154.5 @8** DSpark / **182.2 @8** DSpark OFF) |
+| **`Basalt-Ampere`** | `v0.11.0-ampere.2` (`dunkman/Basalt-Ampere`) | Hy4.1-Flash `INT4-Q4_K` (3×3090) | `--ple-io ram --gpu-mode peer --kv fp8`: `65.3` solo, **`173.8` (`180.3` sweep) `@8`**, `1,924 / 61.0` @81.8K, **`9/9` agent serial &amp; `p4` (`89.8`)**, **`154/164` HE `off`** |
+| **`Project Maya`** | `v1.2.32`–`v1.2.40` (`maya`, `maya-ds4`, `maya-hy4`, `maya-vision`) | GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214, Hy4.1-Flash | GLM: `MAYA_GLM_PCIE_SHARE=0.25 --prefill 32768`; DS4 3× TP3 BAR1 P2P: `DS4_TP_UNEVEN_HEADS=1 DS4_AR_P2P=1` (**157.9** solo / **154.5–182.2 @8**); Hy4.1 `Maya-S` `IQ2_S` + `DFly2.1` `--tp 3 --parallel 1 --kv q8` (**112.5** solo, **96.3** @81.8K) |
 | **`NInfer-all`** | `2026-12-22.2` / `2026-12-24.5` | DeepSeek-V4.1-Flash-1214 (3×3090 TP3) | WaveCut `IQ2_XXS` + `Engram IQ4_NL`: **120.4** short `off`, **172.0 @8** (`2026-12-24.5`), **162/164 HE `low`**, **7/7** panel |
 | **`llama.cpp`** | `b13413` / `b13559` / `b13598` / `b13683` | Muse Glimmer 1.5 30B, Gemma 4, DS4.1 GGUF | Glimmer `b13559`: **`381.5` solo**, **`372.0 @8`** (`-np 8 -kvu --spec-type draft-dflash2 --spec-draft-n-max 16`); DS4.1 `b13683` fit profile: `58.1 tok/s` |
 | **`llamAmpere`** | `v0.9.0.5` / **`v0.9.1.2`** (`cuda12`) | Qwen4 (`sjkvarn4`), Glimmer 1.5 | Qwen4: `375.5` (`384.4` warm), `360.8` B-tree; Glimmer: **`367.0 @8`**, **`1,343` prefill @91K** |

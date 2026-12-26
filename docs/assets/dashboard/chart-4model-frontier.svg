@@ -39,15 +39,17 @@
   <line x1="942.2" y1="118" x2="942.2" y2="444" stroke="#21181B" stroke-width="1" stroke-dasharray="3 4"/>
   <text x="942.2" y="466" text-anchor="middle" class="m" font-size="11" fill="#6F5E62">800</text>
   <text x="558.0" y="490" text-anchor="middle" class="m" font-size="11" fill="#948387">Honest Decode / Wall Speed (tok/s, log scale)</text>
-  <text x="1014" y="136" text-anchor="end" class="m" font-size="10" fill="#6F5E62">BETTER (FASTER + MORE ACCURATE) ↗</text>
-  <circle cx="46" cy="90" r="5" fill="#EF4444"/>
-  <text x="57" y="94" class="m" font-size="10.5" fill="#C6B8BB">Qwen4-35B-A3B (1×3090 seppia)</text>
-  <circle cx="298" cy="90" r="5" fill="#38BDF8"/>
-  <text x="309" y="94" class="m" font-size="10.5" fill="#C6B8BB">Glimmer 1.5 30B (1×3090 df2)</text>
-  <circle cx="550" cy="90" r="5" fill="#A78BFA"/>
-  <text x="561" y="94" class="m" font-size="10.5" fill="#C6B8BB">GLM-5.3-Flash (Maya-M 3× / S24 2×)</text>
-  <circle cx="802" cy="90" r="5" fill="#F59E0B"/>
-  <text x="813" y="94" class="m" font-size="10.5" fill="#C6B8BB">DeepSeek-V4.1-1214 (2×3090 tp2u)</text>
+  <text x="1014" y="136" text-anchor="end" class="m" font-size="10" fill="#6F5E62">BETTER (FASTER + MORE ACCURATE)</text>
+  <circle cx="45" cy="90" r="4.5" fill="#EF4444"/>
+  <text x="54" y="94" class="m" font-size="9.8" fill="#C6B8BB">Qwen4 (1× seppia)</text>
+  <circle cx="245" cy="90" r="4.5" fill="#38BDF8"/>
+  <text x="254" y="94" class="m" font-size="9.8" fill="#C6B8BB">Glimmer 1.5 (1× df2)</text>
+  <circle cx="445" cy="90" r="4.5" fill="#A78BFA"/>
+  <text x="454" y="94" class="m" font-size="9.8" fill="#C6B8BB">GLM-5.3 (3× M / 2× S24)</text>
+  <circle cx="645" cy="90" r="4.5" fill="#F59E0B"/>
+  <text x="654" y="94" class="m" font-size="9.8" fill="#C6B8BB">DS4.1-1214 (2×/3× Maya)</text>
+  <circle cx="845" cy="90" r="4.5" fill="#10B981"/>
+  <text x="854" y="94" class="m" font-size="9.8" fill="#C6B8BB">Hy4.1-Flash (3× Basalt/Maya-S)</text>
   <polyline points="862.5,391.0 824.0,366.6 826.8,293.2 826.5,215.8" fill="none" stroke="#EF4444" stroke-width="1.6" stroke-opacity="0.55" stroke-dasharray="4 3"/>
   <circle cx="862.5" cy="391.0" r="5.2" fill="#EF4444" stroke="#0D0A0B" stroke-width="1.6"/>
   <text x="862.5" y="409.0" text-anchor="middle" class="m" font-size="9.8" font-weight="500" fill="#C6B8BB">off · 153</text>
@@ -72,15 +74,20 @@
   <circle cx="313.0" cy="268.8" r="5.2" fill="#A78BFA" stroke="#0D0A0B" stroke-width="1.6"/>
   <text x="325.0" y="262.8" text-anchor="start" class="m" font-size="9.8" font-weight="500" fill="#C6B8BB">M high · 158</text>
   <circle cx="269.6" cy="391.0" r="5.2" fill="#A78BFA" stroke="#0D0A0B" stroke-width="1.6"/>
-  <text x="281.6" y="395.0" text-anchor="start" class="m" font-size="9.8" font-weight="500" fill="#C6B8BB">S24 2× · 153</text>
+  <text x="257.6" y="395.0" text-anchor="end" class="m" font-size="9.8" font-weight="500" fill="#C6B8BB">S24 2× · 153</text>
   <polyline points="412.8,317.7 427.1,166.9" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-opacity="0.55" stroke-dasharray="4 3"/>
   <circle cx="412.8" cy="317.7" r="5.2" fill="#F59E0B" stroke="#0D0A0B" stroke-width="1.6"/>
   <text x="424.8" y="329.7" text-anchor="start" class="m" font-size="9.8" font-weight="500" fill="#C6B8BB">low · 156</text>
   <circle cx="427.1" cy="166.9" r="12.5" fill="#F59E0B" fill-opacity="0.16"/>
   <circle cx="427.1" cy="166.9" r="7.5" fill="#F59E0B" stroke="#0D0A0B" stroke-width="1.6"/>
   <text x="439.1" y="158.9" text-anchor="start" class="m" font-size="10.8" font-weight="700" fill="#F4EEEC">off · 162 (98.8% BEST)</text>
+  <polyline points="330.4,366.6 463.3,391.0" fill="none" stroke="#10B981" stroke-width="1.6" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+  <circle cx="330.4" cy="366.6" r="5.2" fill="#10B981" stroke="#0D0A0B" stroke-width="1.6"/>
+  <text x="342.4" y="358.6" text-anchor="start" class="m" font-size="9.8" font-weight="500" fill="#C6B8BB">Basalt INT4 · 154</text>
+  <circle cx="463.3" cy="391.0" r="5.2" fill="#10B981" stroke="#0D0A0B" stroke-width="1.6"/>
+  <text x="475.3" y="405.0" text-anchor="start" class="m" font-size="9.8" font-weight="500" fill="#C6B8BB">Maya-S IQ2 · 153</text>
   <rect x="927.8" y="434.9" width="10" height="10" rx="2" fill="#EF4444" stroke="#0D0A0B" stroke-width="1.5"/>
   <text x="932.8" y="427.9" text-anchor="middle" class="m" font-size="9.5" fill="#C6B8BB">TP3 A-KF · 151</text>
   <line x1="975.3" y1="118" x2="975.3" y2="444" stroke="#EF4444" stroke-opacity="0.28" stroke-dasharray="2 3"/>
-  <text x="970.3" y="154" text-anchor="end" class="m" font-size="9.2" fill="#EF4444">915.9 TP3 B →</text>
+  <text x="970.3" y="154" text-anchor="end" class="m" font-size="9.2" fill="#EF4444">915.9 TP3 B</text>
 </svg>

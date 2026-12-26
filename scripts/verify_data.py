@@ -16,7 +16,7 @@ LEAK_RE = re.compile(
 
 def main() -> int:
     data = json.loads((ROOT / "benchmarks" / "results.json").read_text(encoding="utf-8"))
-    assert len(data["models"]) == 4, f"Expected 4 models, got {len(data['models'])}"
+    assert len(data["models"]) == 5, f"Expected 5 models, got {len(data['models'])}"
     assert len(data["matrix_rows"]) >= 15, "Expected >=15 matrix rows"
 
     # Check SVGs mirrored into docs/assets

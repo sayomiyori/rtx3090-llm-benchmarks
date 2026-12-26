@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>RTX 3090 LLM Benchmarks — Qwen4, Glimmer 1.5, GLM-5.3-Flash, DeepSeek-V4.1-Flash-1214</title>
-  <meta name="description" content="Hardware-verified benchmarks of Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.3-Flash (321B), and DeepSeek-V4.1-Flash-1214 (748B) on 1x-3x RTX 3090 (BAR1 P2P, no NVLink). Up to 915.9 tok/s TP3 solo, 4,729 tok/s @48 stock, 10,407 prefill, 98.8% HumanEval, 1M context." />
+  <title>RTX 3090 LLM Benchmarks — Qwen4, Glimmer 1.5, GLM-5.3-Flash, DeepSeek-V4.1-Flash, Hy4.1-Flash</title>
+  <meta name="description" content="Hardware-verified benchmarks of Qwen4-35B-A3B, Muse Glimmer 1.5 30B, GLM-5.3-Flash (321B), DeepSeek-V4.1-Flash-1214 (748B), and Hy4.1-Flash (220B) on 1x-3x RTX 3090 (3x32 GiB BAR1 P2P, no NVLink)." />
   <link rel="canonical" href="https://sayomiyori.github.io/rtx3090-llm-benchmarks/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="rtx3090-llm-benchmarks — 4 Frontier LLMs on 1x–3x RTX 3090" />
-  <meta property="og:description" content="915.9 tok/s TP3 P2P, 4,729 tok/s @48 stock, 10,407 prefill @104K, Glimmer 381.5 tok/s, 98.8% HumanEval (DS4.1-1214 748B), 1M context." />
+  <meta property="og:title" content="rtx3090-llm-benchmarks — 5 Frontier LLMs on 1x–3x RTX 3090" />
+  <meta property="og:description" content="915.9 tok/s TP3 P2P, 4,729 tok/s @48 stock, 10,407 prefill @104K, Glimmer 404.9 tok/s, DS4.1 182 @8 & 98.8% HE, Hy4.1 112.5 solo / 180 @8." />
   <meta property="og:url" content="https://sayomiyori.github.io/rtx3090-llm-benchmarks/" />
   <meta property="og:image" content="https://sayomiyori.github.io/rtx3090-llm-benchmarks/assets/social-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="rtx3090-llm-benchmarks — 4 Frontier LLMs on RTX 3090" />
-  <meta name="twitter:description" content="Qwen4, Glimmer 1.5, GLM-5.3-Flash & DeepSeek-V4.1-Flash-1214 measured across 10+ engines on 1x–3x RTX 3090." />
+  <meta name="twitter:title" content="rtx3090-llm-benchmarks — 5 Frontier LLMs on RTX 3090" />
+  <meta name="twitter:description" content="Qwen4, Glimmer 1.5, GLM-5.3-Flash, DeepSeek-V4.1-Flash & Hy4.1-Flash measured across 12+ engines on 1x–3x RTX 3090." />
   <meta name="twitter:image" content="https://sayomiyori.github.io/rtx3090-llm-benchmarks/assets/social-preview.png" />
   <script type="application/ld+json">
   {
@@ -157,6 +157,7 @@
       <button class="pill" data-model="glimmer-1.5-30b">Glimmer 1.5 30B</button>
       <button class="pill" data-model="glm-5.3-flash">GLM-5.3-Flash</button>
       <button class="pill" data-model="deepseek-v4.1-flash-1214">DeepSeek-V4.1-Flash-1214</button>
+      <button class="pill" data-model="hy4.1-flash">Hy4.1-Flash</button>
     </div>
 
     <div class="table-wrap">
@@ -207,7 +208,8 @@
       "qwen4-35b-a3b": "#EF4444",
       "glimmer-1.5-30b": "#38BDF8",
       "glm-5.3-flash": "#A78BFA",
-      "deepseek-v4.1-flash-1214": "#F59E0B"
+      "deepseek-v4.1-flash-1214": "#F59E0B",
+      "hy4.1-flash": "#10B981"
     };
     const ROWS = [
       { model: "Qwen4-35B-A3B", id: "qwen4-35b-a3b", gpus: 1, config: "seppia main + DFlash2 (int8 262K)", short_tps: 691.2, batch1: null, batch8: null, prefill_100k: 7688, decode_100k: null, he_pct: 93.3, he_label: "153/164 (off)", panel: "5/7", agent_s: 3.4, ctx: "262K" },
@@ -247,7 +249,11 @@
       { model: "DeepSeek-V4.1-Flash-1214", id: "deepseek-v4.1-flash-1214", gpus: 3, config: "Maya-XS tp1 + DSpark (mmap=auto)", short_tps: 77.8, batch1: 77.5, batch8: 88.6, prefill_100k: 2032, decode_100k: 68.9, he_pct: null, he_label: "—", panel: "—", agent_s: null, ctx: "128K" },
       { model: "DeepSeek-V4.1-Flash-1214", id: "deepseek-v4.1-flash-1214", gpus: 3, config: "Maya v1.2.35 TP3 BAR1 P2P (DSpark on)", short_tps: 157.9, batch1: 102.0, batch8: 154.5, prefill_100k: 3452, decode_100k: 81.6, he_pct: 98.2, he_label: "161/164 (off, 292s)", panel: "7/7", agent_s: 23.4, ctx: "128K" },
       { model: "DeepSeek-V4.1-Flash-1214", id: "deepseek-v4.1-flash-1214", gpus: 3, config: "Maya v1.2.35 TP3 (DSpark OFF)", short_tps: null, batch1: 60.0, batch8: 182.2, prefill_100k: null, decode_100k: null, he_pct: null, he_label: "—", panel: "—", agent_s: null, ctx: "128K" },
-      { model: "DeepSeek-V4.1-Flash-1214", id: "deepseek-v4.1-flash-1214", gpus: 3, config: "NInfer-all 2026-12-24.5 TP3 (IQ2_XXS)", short_tps: 120.4, batch1: 97.7, batch8: 172.0, prefill_100k: 1492, decode_100k: 66.6, he_pct: 98.8, he_label: "162/164 (low)", panel: "7/7", agent_s: null, ctx: "128K" }
+      { model: "DeepSeek-V4.1-Flash-1214", id: "deepseek-v4.1-flash-1214", gpus: 3, config: "NInfer-all 2026-12-24.5 TP3 (IQ2_XXS)", short_tps: 120.4, batch1: 97.7, batch8: 172.0, prefill_100k: 1492, decode_100k: 66.6, he_pct: 98.8, he_label: "162/164 (low)", panel: "7/7", agent_s: null, ctx: "128K" },
+      { model: "Hy4.1-Flash", id: "hy4.1-flash", gpus: 3, config: "Basalt-Ampere v0.11.0-ampere.2 INT4-Q4_K (ram, fp8 KV)", short_tps: 65.3, batch1: 63.6, batch8: 173.8, prefill_100k: 1924, decode_100k: 61.0, he_pct: 93.9, he_label: "154/164 (off, 237s)", panel: "6/7", agent_s: 47.9, ctx: "128K" },
+      { model: "Hy4.1-Flash", id: "hy4.1-flash", gpus: 3, config: "Maya v1.2.40 Maya-S IQ2_S TP3 + DFly2.1 (q8 KV)", short_tps: 112.5, batch1: 108.2, batch8: 110.5, prefill_100k: 1457, decode_100k: 96.3, he_pct: 93.3, he_label: "153/164 (off, 176s)", panel: "6/7", agent_s: 60.8, ctx: "128K" },
+      { model: "Hy4.1-Flash", id: "hy4.1-flash", gpus: 3, config: "Maya v1.2.40 Maya-M IQ3_XXS ls3 p8 (no draft)", short_tps: 48.1, batch1: 47.8, batch8: 47.6, prefill_100k: 763, decode_100k: 40.8, he_pct: null, he_label: "err (p8)", panel: "7/7", agent_s: null, ctx: "128K" },
+      { model: "Hy4.1-Flash", id: "hy4.1-flash", gpus: 3, config: "llama.cpp b13683 Xylolabs IQ3_XXS", short_tps: 36.0, batch1: 37.8, batch8: 139.7, prefill_100k: 620, decode_100k: 22.6, he_pct: null, he_label: "—", panel: "4/7", agent_s: null, ctx: "128K" }
     ];
     let gpu = "all", model = "all", sortKey = "short_tps", sortAsc = false;
     const fmt = v => v === null ? "—" : (Number.isInteger(v) ? v.toLocaleString("en-US") : v.toFixed(1));

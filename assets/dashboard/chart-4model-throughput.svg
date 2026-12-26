@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480" role="img" aria-label="Grouped horizontal bar chart of short_code, batch @8, batch @1, and club code across all 4 models">
-  <title>4-Model Honest Throughput Comparison</title>
-  <desc>Grouped horizontal bar chart of short_code, batch @8, batch @1, and club code across all 4 models</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" role="img" aria-label="Grouped horizontal bar chart of short_code, batch @8, batch @1, and club code across all 5 models">
+  <title>5-Model Honest Throughput Comparison</title>
+  <desc>Grouped horizontal bar chart of short_code, batch @8, batch @1, and club code across all 5 models</desc>
   <style>
     .s { font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
     .m { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
   </style>
-  <rect width="1080" height="480" rx="10" fill="#0D0A0B"/>
-  <rect x="0.5" y="0.5" width="1079" height="479" rx="9.5" fill="none" stroke="#2C1F23" stroke-width="1"/>
+  <rect width="1080" height="560" rx="10" fill="#0D0A0B"/>
+  <rect x="0.5" y="0.5" width="1079" height="559" rx="9.5" fill="none" stroke="#2C1F23" stroke-width="1"/>
   <rect x="40" y="0" width="180" height="2.5" fill="#DC2626"/>
-  <text x="40" y="42" class="s" font-size="20" font-weight="700" fill="#F4EEEC">Throughput Comparison Across 4 Models (tok/s, honest wall)</text>
-  <text x="40" y="64" class="m" font-size="11.5" fill="#948387">128K context · DS4 short_code uses enable_thinking=false (97.0); *DS4 batch @8 = tp1 DSpark OFF (117.8 vs 109.0 tp2u)</text>
+  <text x="40" y="42" class="s" font-size="20" font-weight="700" fill="#F4EEEC">Throughput Comparison Across 5 Models (tok/s, honest wall)</text>
+  <text x="40" y="64" class="m" font-size="11.2" fill="#948387">128K context · DS4 TP3 DSpark OFF @8 = 182.2 (154.5 w/ DSpark) · Hy4.1 @8 = Basalt INT4 173.8 (180.3 sweep)</text>
   <rect x="312" y="82" width="11" height="11" rx="2" fill="#EF4444"/>
   <text x="328" y="92" class="m" font-size="10.2" fill="#C6B8BB">short_code (honest)</text>
   <rect x="486" y="82" width="11" height="11" rx="2" fill="#F59E0B"/>
@@ -18,20 +18,20 @@
   <text x="676" y="92" class="m" font-size="10.2" fill="#C6B8BB">batch @1 (solo)</text>
   <rect x="834" y="82" width="11" height="11" rx="2" fill="#A78BFA"/>
   <text x="850" y="92" class="m" font-size="10.2" fill="#C6B8BB">club code (T=0)</text>
-  <line x1="312.0" y1="112" x2="312.0" y2="434" stroke="#21181B" stroke-width="1"/>
-  <text x="312.0" y="454" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">0</text>
-  <line x1="423.9" y1="112" x2="423.9" y2="434" stroke="#21181B" stroke-width="1"/>
-  <text x="423.9" y="454" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">100</text>
-  <line x1="535.9" y1="112" x2="535.9" y2="434" stroke="#21181B" stroke-width="1"/>
-  <text x="535.9" y="454" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">200</text>
-  <line x1="647.8" y1="112" x2="647.8" y2="434" stroke="#21181B" stroke-width="1"/>
-  <text x="647.8" y="454" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">300</text>
-  <line x1="759.7" y1="112" x2="759.7" y2="434" stroke="#21181B" stroke-width="1"/>
-  <text x="759.7" y="454" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">400</text>
-  <line x1="871.7" y1="112" x2="871.7" y2="434" stroke="#21181B" stroke-width="1"/>
-  <text x="871.7" y="454" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">500</text>
-  <line x1="983.6" y1="112" x2="983.6" y2="434" stroke="#21181B" stroke-width="1"/>
-  <text x="983.6" y="454" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">600</text>
+  <line x1="312.0" y1="112" x2="312.0" y2="514" stroke="#21181B" stroke-width="1"/>
+  <text x="312.0" y="534" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">0</text>
+  <line x1="423.9" y1="112" x2="423.9" y2="514" stroke="#21181B" stroke-width="1"/>
+  <text x="423.9" y="534" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">100</text>
+  <line x1="535.9" y1="112" x2="535.9" y2="514" stroke="#21181B" stroke-width="1"/>
+  <text x="535.9" y="534" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">200</text>
+  <line x1="647.8" y1="112" x2="647.8" y2="514" stroke="#21181B" stroke-width="1"/>
+  <text x="647.8" y="534" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">300</text>
+  <line x1="759.7" y1="112" x2="759.7" y2="514" stroke="#21181B" stroke-width="1"/>
+  <text x="759.7" y="534" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">400</text>
+  <line x1="871.7" y1="112" x2="871.7" y2="514" stroke="#21181B" stroke-width="1"/>
+  <text x="871.7" y="534" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">500</text>
+  <line x1="983.6" y1="112" x2="983.6" y2="514" stroke="#21181B" stroke-width="1"/>
+  <text x="983.6" y="534" text-anchor="middle" class="m" font-size="10.5" fill="#6F5E62">600</text>
   <rect x="28" y="116" width="1024" height="70" rx="6" fill="#140F11" stroke="#2C1F23"/>
   <rect x="28" y="116" width="4" height="70" rx="2" fill="#EF4444"/>
   <text x="296" y="146" text-anchor="end" class="s" font-size="13.5" font-weight="600" fill="#F4EEEC">Qwen4-35B-A3B</text>
@@ -59,26 +59,38 @@
   <rect x="28" y="276" width="1024" height="70" rx="6" fill="#140F11" stroke="#2C1F23"/>
   <rect x="28" y="276" width="4" height="70" rx="2" fill="#F59E0B"/>
   <text x="296" y="306" text-anchor="end" class="s" font-size="13.5" font-weight="600" fill="#F4EEEC">DeepSeek-V4.1-1214</text>
-  <text x="296" y="324" text-anchor="end" class="m" font-size="9.8" fill="#948387">2× Maya-XS tp2u (DSpark off @8*)</text>
-  <rect x="312" y="282" width="108.6" height="11.5" rx="2.5" fill="#EF4444"/>
-  <text x="427.6" y="291.5" class="m" font-size="10" fill="#C6B8BB">97.0</text>
-  <rect x="312" y="297" width="131.9" height="11.5" rx="2.5" fill="#F59E0B"/>
-  <text x="450.9" y="306.5" class="m" font-size="10" fill="#C6B8BB">117.8</text>
-  <rect x="312" y="312" width="102.4" height="11.5" rx="2.5" fill="#38BDF8"/>
-  <text x="421.4" y="321.5" class="m" font-size="10" fill="#C6B8BB">91.5</text>
-  <rect x="312" y="327" width="103.3" height="11.5" rx="2.5" fill="#A78BFA"/>
-  <text x="422.3" y="336.5" class="m" font-size="10" fill="#C6B8BB">92.3</text>
+  <text x="296" y="324" text-anchor="end" class="m" font-size="9.8" fill="#948387">3× Maya TP3 P2P (DSpark off @8*)</text>
+  <rect x="312" y="282" width="176.7" height="11.5" rx="2.5" fill="#EF4444"/>
+  <text x="495.7" y="291.5" class="m" font-size="10" fill="#C6B8BB">157.9</text>
+  <rect x="312" y="297" width="203.9" height="11.5" rx="2.5" fill="#F59E0B"/>
+  <text x="522.9" y="306.5" class="m" font-size="10" fill="#C6B8BB">182.2</text>
+  <rect x="312" y="312" width="114.2" height="11.5" rx="2.5" fill="#38BDF8"/>
+  <text x="433.2" y="321.5" class="m" font-size="10" fill="#C6B8BB">102.0</text>
+  <rect x="312" y="327" width="148.7" height="11.5" rx="2.5" fill="#A78BFA"/>
+  <text x="467.7" y="336.5" class="m" font-size="10" fill="#C6B8BB">132.8</text>
   <rect x="28" y="356" width="1024" height="70" rx="6" fill="#140F11" stroke="#2C1F23"/>
-  <rect x="28" y="356" width="4" height="70" rx="2" fill="#A78BFA"/>
-  <text x="296" y="386" text-anchor="end" class="s" font-size="13.5" font-weight="600" fill="#F4EEEC">GLM-5.3-Flash</text>
-  <text x="296" y="404" text-anchor="end" class="m" font-size="9.8" fill="#948387">3× Maya-M MTP p32k cal</text>
-  <rect x="312" y="362" width="72.3" height="11.5" rx="2.5" fill="#EF4444"/>
-  <text x="391.3" y="371.5" class="m" font-size="10" fill="#C6B8BB">64.6</text>
-  <rect x="312" y="377" width="106.9" height="11.5" rx="2.5" fill="#F59E0B"/>
-  <text x="425.9" y="386.5" class="m" font-size="10" fill="#C6B8BB">95.5</text>
-  <rect x="312" y="392" width="63.6" height="11.5" rx="2.5" fill="#38BDF8"/>
-  <text x="382.6" y="401.5" class="m" font-size="10" fill="#C6B8BB">56.8</text>
-  <rect x="312" y="407" width="84.5" height="11.5" rx="2.5" fill="#A78BFA"/>
-  <text x="403.5" y="416.5" class="m" font-size="10" fill="#C6B8BB">75.5</text>
-  <text x="40" y="472" class="m" font-size="9.6" fill="#6F5E62">Note: Qwen4 QEngine 2.4 --replicas 3 hits 4,729 tok/s @48 stock (omitted for scale). qwen4_fast v0.4.1 hits 666.5 HE wall &amp; 510.7 club code.</text>
+  <rect x="28" y="356" width="4" height="70" rx="2" fill="#10B981"/>
+  <text x="296" y="386" text-anchor="end" class="s" font-size="13.5" font-weight="600" fill="#F4EEEC">Hy4.1-Flash</text>
+  <text x="296" y="404" text-anchor="end" class="m" font-size="9.8" fill="#948387">3× Maya-S solo / Basalt INT4 @8*</text>
+  <rect x="312" y="362" width="125.9" height="11.5" rx="2.5" fill="#EF4444"/>
+  <text x="444.9" y="371.5" class="m" font-size="10" fill="#C6B8BB">112.5</text>
+  <rect x="312" y="377" width="194.5" height="11.5" rx="2.5" fill="#F59E0B"/>
+  <text x="513.5" y="386.5" class="m" font-size="10" fill="#C6B8BB">173.8</text>
+  <rect x="312" y="392" width="121.1" height="11.5" rx="2.5" fill="#38BDF8"/>
+  <text x="440.1" y="401.5" class="m" font-size="10" fill="#C6B8BB">108.2</text>
+  <rect x="312" y="407" width="123.7" height="11.5" rx="2.5" fill="#A78BFA"/>
+  <text x="442.7" y="416.5" class="m" font-size="10" fill="#C6B8BB">110.5</text>
+  <rect x="28" y="436" width="1024" height="70" rx="6" fill="#140F11" stroke="#2C1F23"/>
+  <rect x="28" y="436" width="4" height="70" rx="2" fill="#A78BFA"/>
+  <text x="296" y="466" text-anchor="end" class="s" font-size="13.5" font-weight="600" fill="#F4EEEC">GLM-5.3-Flash</text>
+  <text x="296" y="484" text-anchor="end" class="m" font-size="9.8" fill="#948387">3× Maya-M MTP p32k cal</text>
+  <rect x="312" y="442" width="72.3" height="11.5" rx="2.5" fill="#EF4444"/>
+  <text x="391.3" y="451.5" class="m" font-size="10" fill="#C6B8BB">64.6</text>
+  <rect x="312" y="457" width="106.9" height="11.5" rx="2.5" fill="#F59E0B"/>
+  <text x="425.9" y="466.5" class="m" font-size="10" fill="#C6B8BB">95.5</text>
+  <rect x="312" y="472" width="63.6" height="11.5" rx="2.5" fill="#38BDF8"/>
+  <text x="382.6" y="481.5" class="m" font-size="10" fill="#C6B8BB">56.8</text>
+  <rect x="312" y="487" width="84.5" height="11.5" rx="2.5" fill="#A78BFA"/>
+  <text x="403.5" y="496.5" class="m" font-size="10" fill="#C6B8BB">75.5</text>
+  <text x="40" y="552" class="m" font-size="9.6" fill="#6F5E62">Note: Qwen4 QEngine 2.4 --replicas 3 hits 4,729 tok/s @48 stock (omitted for scale). qwen4_fast v0.4.1 hits 666.5 HE wall &amp; 510.7 club code.</text>
 </svg>
