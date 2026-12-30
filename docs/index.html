@@ -212,6 +212,8 @@
       "hy4.1-flash": "#10B981"
     };
     const ROWS = [
+      { model: "Qwen4-35B-A3B", id: "qwen4-35b-a3b", gpus: 1, config: "seppia PR #713 + Tree-DFlash2 (seal2 512K, 320W)", short_tps: 693.5, batch1: 646.5, batch8: 1133.1, prefill_100k: 7327, decode_100k: 227.3, he_pct: 93.3, he_label: "153/164 (off, 47.1s)", panel: "—", agent_s: 4.4, ctx: "512K/1M" },
+      { model: "Qwen4-35B-A3B", id: "qwen4-35b-a3b", gpus: 1, config: "seppia v0.8.7 + Tree-DFlash2 (seal2 512K / int8, 320W)", short_tps: 604.5, batch1: 565.3, batch8: 1197.2, prefill_100k: 9507, decode_100k: 188.0, he_pct: 94.5, he_label: "155/164 (off, 49.8s)", panel: "—", agent_s: 4.6, ctx: "512K/1M" },
       { model: "Qwen4-35B-A3B", id: "qwen4-35b-a3b", gpus: 1, config: "seppia main + DFlash2 (int8 262K)", short_tps: 691.2, batch1: null, batch8: null, prefill_100k: 7688, decode_100k: null, he_pct: 93.3, he_label: "153/164 (off)", panel: "5/7", agent_s: 3.4, ctx: "262K" },
       { model: "Qwen4-35B-A3B", id: "qwen4-35b-a3b", gpus: 1, config: "seppia + DFlash2 (seal2 128K, xhigh)", short_tps: 575.8, batch1: 469.2, batch8: 487.8, prefill_100k: 6851, decode_100k: 411.7, he_pct: 97.6, he_label: "160/164 (xhigh)", panel: "5/7", agent_s: 3.4, ctx: "1M" },
       { model: "Qwen4-35B-A3B", id: "qwen4-35b-a3b", gpus: 1, config: "qwen4_fast v0.4.1 hybrid (int8 262K, off)", short_tps: 633.5, batch1: 564.9, batch8: 564.2, prefill_100k: 5096, decode_100k: 280.8, he_pct: 94.5, he_label: "155/164 (off)", panel: "—", agent_s: 6.0, ctx: "262K" },

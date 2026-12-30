@@ -58,7 +58,7 @@
   <rect x="64" y="506" width="204" height="56" rx="8" fill="#130E10" stroke="#2C1F23"/>
   <circle cx="80" cy="534" r="4.5" fill="#EF4444"/>
   <text x="93" y="531" class="s" font-size="12.5" font-weight="600" fill="#F4EEEC">Qwen4-35B-A3B</text>
-  <text x="93" y="550" class="m" font-size="10.8" fill="#948387">691 / 916 · 1,330 @8</text>
+  <text x="93" y="550" class="m" font-size="10.8" fill="#948387">694 / 916 · 1,330 @8</text>
   <rect x="281" y="506" width="204" height="56" rx="8" fill="#130E10" stroke="#2C1F23"/>
   <circle cx="297" cy="534" r="4.5" fill="#38BDF8"/>
   <text x="310" y="531" class="s" font-size="12.5" font-weight="600" fill="#F4EEEC">Glimmer 1.5 30B</text>
@@ -75,5 +75,5 @@
   <circle cx="948" cy="534" r="4.5" fill="#10B981"/>
   <text x="961" y="531" class="s" font-size="12.5" font-weight="600" fill="#F4EEEC">Hy4.1 220B</text>
   <text x="961" y="550" class="m" font-size="10.8" fill="#948387">112.5 · 180 @8</text>
-  <text x="64" y="606" class="m" font-size="12" fill="#6F5E62">seppia v0.8.6-pre · QEngine 2.4/2.5 · Basalt-Ampere · Maya v1.2.40 · NInfer-all · MIT</text>
+  <text x="64" y="606" class="m" font-size="12" fill="#6F5E62">seppia v0.8.7/#713 · QEngine 2.4/2.5 · Basalt-Ampere · Maya v1.2.40 · NInfer-all · MIT</text>
 </svg>

@@ -37,7 +37,7 @@
   <rect x="48" y="208" width="164" height="2.5" rx="1" fill="#DC2626"/>
   <text x="62" y="232" class="m" font-size="10" font-weight="600" fill="#948387">PEAK SOLO</text>
   <text x="62" y="264" class="m" font-size="24" font-weight="700" fill="#F4EEEC">915.9<tspan font-size="11" font-weight="400" dx="5" fill="#948387">tok/s</tspan></text>
-  <text x="62" y="286" class="m" font-size="9.5" fill="#6F5E62">Qwen4 TP3 P2P · 691.2 1×</text>
+  <text x="62" y="286" class="m" font-size="9.5" fill="#6F5E62">Qwen4 TP3 P2P · 693.5 1×</text>
   <rect x="222" y="208" width="164" height="92" rx="7" fill="#140F11" stroke="#2C1F23" stroke-width="1"/>
   <text x="236" y="232" class="m" font-size="10" font-weight="600" fill="#948387">FLEET @48</text>
   <text x="236" y="264" class="m" font-size="24" font-weight="700" fill="#F4EEEC">4,729<tspan font-size="11" font-weight="400" dx="5" fill="#948387">tok/s</tspan></text>
@@ -59,7 +59,7 @@
     <rect x="0" y="26" width="4" height="44" rx="2" fill="#EF4444"/>
     <text x="15" y="45" class="s" font-size="12.8" font-weight="600" fill="#F4EEEC">Qwen4-35B-A3B</text>
     <text x="15" y="61" class="m" font-size="9.6" fill="#948387">35B-A3B · 1×/3×</text>
-    <text x="364" y="52" text-anchor="end" class="m" font-size="11.5" font-weight="600" fill="#EF4444">691 / 916 · 1,330 @8</text>
+    <text x="364" y="52" text-anchor="end" class="m" font-size="11.5" font-weight="600" fill="#EF4444">694 / 916 · 1,330 @8</text>
     <rect x="0" y="77" width="378" height="44" rx="6" fill="#130E10" stroke="#2C1F23"/>
     <rect x="0" y="77" width="4" height="44" rx="2" fill="#38BDF8"/>
     <text x="15" y="96" class="s" font-size="12.8" font-weight="600" fill="#F4EEEC">Glimmer 1.5 30B</text>
@@ -80,6 +80,6 @@
     <text x="15" y="249" class="s" font-size="12.8" font-weight="600" fill="#F4EEEC">Hy4.1-Flash</text>
     <text x="15" y="265" class="m" font-size="9.6" fill="#948387">220B-A12B · 3×</text>
     <text x="364" y="256" text-anchor="end" class="m" font-size="11.5" font-weight="600" fill="#10B981">112.5 / 180 @8</text>
-    <text x="189" y="298" text-anchor="middle" class="m" font-size="8.3" fill="#6F5E62">seppia v0.8.6 · QEngine 2.5 · Basalt · Maya · NInfer</text>
+    <text x="189" y="298" text-anchor="middle" class="m" font-size="8.3" fill="#6F5E62">seppia v0.8.7/#713 · QEngine 2.5 · Basalt · Maya · NInfer</text>
   </g>
 </svg>

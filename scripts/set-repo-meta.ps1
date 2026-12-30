@@ -45,7 +45,7 @@ Set-RepoSeo `
 
 Set-RepoSeo `
   -Repo "sayomiyori/qwen4-35b-a3b-lab" `
-  -Description "Qwen4-35B-A3B on 1x-3x RTX 3090 (35 stages, 8 engines, 3x32 GiB BAR1 P2P): 691 tok/s 1x, 1,330 @8 seppia v0.8.5, #605 fix in v0.8.6-pre, 916 TP3, 4,729 @48 stock, 94.5% HumanEval (41s), 1M seal2 KV." `
+  -Description "Qwen4-35B-A3B on 1x-3x RTX 3090 (36 stages, 8 engines, 3x32 GiB BAR1 P2P): 694 tok/s 1x (seppia #713 320W), 1,330 @8 v0.8.5, 916 TP3, 4,729 @48 stock, 94.5% HumanEval (41s), 1M seal2 KV." `
   -Homepage "https://sayomiyori.github.io/rtx3090-llm-benchmarks/" `
   -Topics @(
     "qwen4", "qwen4-35b-a3b", "rtx-3090", "rtx3090", "local-llm",

@@ -122,7 +122,7 @@ def make_hero() -> None:
         out.append(f'    <text x="15" y="{my + 19}" class="s" font-size="12.8" font-weight="600" fill="{TEXT}">{esc(m["name"])}</text>')
         out.append(f'    <text x="15" y="{my + 35}" class="m" font-size="9.6" fill="{MUTED}">{esc(m["meta"])}</text>')
         out.append(f'    <text x="364" y="{my + 26}" text-anchor="end" class="m" font-size="11.5" font-weight="600" fill="{m["color"]}">{esc(m["stat"])}</text>')
-    out.append(f'    <text x="189" y="298" text-anchor="middle" class="m" font-size="8.3" fill="{DIM}">seppia v0.8.6 · QEngine 2.5 · Basalt · Maya · NInfer</text>')
+    out.append(f'    <text x="189" y="298" text-anchor="middle" class="m" font-size="8.3" fill="{DIM}">seppia v0.8.7/#713 · QEngine 2.5 · Basalt · Maya · NInfer</text>')
     out.append("  </g>")
     out.append("</svg>")
     (ASSETS / "hero-banner.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
@@ -176,7 +176,7 @@ def make_social_preview() -> None:
 
     # Bottom strip of 5 model pills
     pills = [
-        ("Qwen4-35B-A3B", "691 / 916 · 1,330 @8", "#EF4444"),
+        ("Qwen4-35B-A3B", "694 / 916 · 1,330 @8", "#EF4444"),
         ("Glimmer 1.5 30B", "404.9 · 375 @8", "#38BDF8"),
         ("GLM-5.3 321B", "69.3 S24 · 95.5 @8", "#A78BFA"),
         ("DS4.1 748B", "98.8% HE · 182 @8", "#F59E0B"),
@@ -190,7 +190,7 @@ def make_social_preview() -> None:
         out.append(f'  <text x="{px + 29}" y="{py + 25}" class="s" font-size="12.5" font-weight="600" fill="{TEXT}">{esc(name)}</text>')
         out.append(f'  <text x="{px + 29}" y="{py + 44}" class="m" font-size="10.8" fill="{MUTED}">{esc(stat)}</text>')
 
-    out.append(f'  <text x="64" y="606" class="m" font-size="12" fill="{DIM}">seppia v0.8.6-pre · QEngine 2.4/2.5 · Basalt-Ampere · Maya v1.2.40 · NInfer-all · MIT</text>')
+    out.append(f'  <text x="64" y="606" class="m" font-size="12" fill="{DIM}">seppia v0.8.7/#713 · QEngine 2.4/2.5 · Basalt-Ampere · Maya v1.2.40 · NInfer-all · MIT</text>')
     out.append("</svg>")
     (ASSETS / "social-preview.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
 
